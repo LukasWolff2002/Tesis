@@ -1,0 +1,129 @@
+\cleardoublepage
+\chapter{Prediction of the Final Orientation}
+\label{chap:saturation_test}
+
+% El asterisco (*) asegura que el fondo se aplique SOLO a esta página
+\AddToShipoutPictureBG*{%
+  \AtPageLowerLeft{%
+    \includegraphics[width=\paperwidth,height=\paperheight]{Ilustraciones/ChaterSaturationLaw.png}%
+  }%
+}
+
+\vspace*{\fill}
+
+\begin{minipage}{0.45\textwidth}
+  \raggedright
+  \footnotesize
+  Kernel Density Estimation \\of the angular distribution \\for the Car 05 PTV data.
+\end{minipage}
+
+\newpage
+
+The preceding chapters have established the two facts on which this test rests. Chapter~\ref{partial_results} showed that the fiber content acts on the flow and on the fibers it carries, slowing the carrier where the geometry forces a change in its course and adding to the fibers a rotation that the flow does not supply. Chapter~\ref{fiber_dynamics} reduced the Advani-Tucker description of that reorientation to a single scalar and integrated it against the accumulated strain into a law of exponential approach to equilibrium, governed by two constants. What remains is to confront that law with the orientations measured in the beam, and then to reverse it: to ask whether the same law, fed with the deformation of the flow alone, predicts the angle at which a group of fibers comes to rest. That prediction is the object toward which this work is directed, and it is what the present chapter puts to the test.
+
+\section{Correspondence Between the Models and the Experiment}
+\label{sec:model_correspondence}
+
+The Folgar-Tucker and Advani-Tucker models describe the reorientation of the fibers as a competition between two actions, both made quantitative in Chapter~\ref{fiber_dynamics}. The flow orders the population, tilting each fiber toward the direction along which the material is stretched. The fibers, once close enough to disturb one another, randomize that alignment through a rotary diffusion whose strength is set by an interaction coefficient, and the models tie that coefficient to the fiber content: the denser the population, the more frequent the encounters between fibers, and the stronger the randomizing term relative to the ordering one.
+
+Two predictions of this mechanism are confirmed by the measurements of Chapter~\ref{partial_results}, one during filling and one at rest. A higher fiber content raises the interaction coefficient and with it the rate of change of the orientation tensor $\mathrm{d}\bm{A}/\mathrm{d}t$, so the fibers reorient faster while the flow that carries them does not, which is the separation the global analysis found between the angular velocity of the fibers and the vorticity of the carrier. The same stronger randomizing term balances the flow at a less aligned equilibrium, so the final state grows more disordered with the dosage, which is the rise in angular deviation the arrested fibers showed at fixed rheology. The models therefore apply to the unsteady, viscoplastic, shear-thinning flow studied here, outside the Newtonian dilute setting for which they were derived, and reducing them to a compact law for this flow is warranted rather than assumed.
+
+The consequence the experiment can test most directly, and the one on which the hypothesis of this work rests, is that the alignment the population reaches at equilibrium falls as the fiber content rises, since a stronger randomizing term balances the ordering of the flow at a less aligned state. The strain required to reach that equilibrium is governed by the second constant of the law, whose response to the fiber content is less simple to anticipate and is left to the measurements to settle. The reduction of Chapter~\ref{fiber_dynamics} collects both into a two-parameter law, so that the trend of either constant with the fiber content is a direct reading of the models against the experiment.
+
+In an unsteady viscoplastic shear-thinning flow, then, the saturation law is the form in which the models meet the measurements: it predicts the final angular state of a group of fibers from the strain that group has accumulated, through two constants that the fiber content is expected to displace. The remainder of this chapter fits those constants to the measured orientations and tests the prediction they encode.
+
+\section{Confrontation with the Measured Orientation}
+\label{sec:saturation_confrontation}
+
+Figure~\ref{fig:saturation_trajectories} sets the orientation order measured in each beam cell against the shear strain the fibers of that cell had accumulated when the material arrested, for the three fiber dosages in the softer matrix, Carbopol~0.2\%; the stiffer matrix arrests over too narrow a range of strain to trace a curve and is not fitted here. Each large marker is the arrested state of one cell, positioned at what the population became and at how much deformation it took to become it, and the curves are the fits of the saturation law of Chapter~\ref{fiber_dynamics}, Equation~\eqref{eq:saturation}, one per dosage. The confrontation is read subject to two limitations that bound what five cells can establish.
+
+The first is the number of points. Each curve is fitted to five arrested cells, too few to fix its two constants with precision, which is why the fits are shown with their confidence bands. The trends they reveal are firm; their exact values are not, and this is a law the CFD-DEM simulation these data are gathered to validate can constrain far more tightly, since it can carry a fiber population through deformations no physical casting sustains. The fits reported here are the first measurement of the two constants in a material of this kind, offered as such and not as final values.
+
+The second is the cell farthest downstream, R2C3. It is the cell the flow reaches last and fills least, in which the material is still developing when it arrests against the far wall of the beam, and the one that camera~3 does not see in full, so the orientation recovered there is built from an incomplete view of an incompletely developed flow. Its arrested state is the least reliable of the five, and it is treated with caution throughout, shown on every figure but never relied upon to carry a conclusion on its own; its behavior is examined among the final-state measurements of Appendix~\ref{ap:final_state}.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=1\textwidth]{Ilustraciones/fig_saturacion_trayectorias.png}
+    \caption{Orientation order $\eta_1$ against the shear strain $\Gamma_{beam}$ accumulated between the entry of the material into the beam and its arrest, for the three fiber dosages in Carbopol~0.2\%. Large markers are the arrest points of each beam cell, curves are the fits of Equation~\eqref{eq:saturation} to those points, and shaded bands are the confidence intervals of the fits. Small markers and arrows show the reconstructed Lagrangian passage of the fiber population through the upstream cells of each destination.}
+    \label{fig:saturation_trajectories}
+\end{figure}
+
+Read across the three dosages, the fits displace the equilibrium alignment in the sense the models anticipate. The ceiling $\eta_{1,\max}$ falls as the fiber content rises, from $0.78$ at the lowest dosage to $0.68$ and then to $0.57$, which is the randomizing action of the fibers made visible: a denser population balances the ordering of the flow at a less aligned equilibrium. This is the central prediction of the hypothesis, and the measurements bear it out.
+
+The strain scale $\Gamma^{*}$ is less straightforward. Over the range where both constants are fixed by the data, from the lowest dosage to the middle one, it rises from $15$ to $23$, so the denser population not only aligns less but takes more deformation to approach what it can reach. At the highest dosage the reading cannot be completed: no cell there accumulates enough strain for the population to approach its ceiling, so $\eta_{1,\max}$ is not observed but extrapolated from the two lower dosages, and $\Gamma^{*}$ is then fitted with that ceiling held fixed and is conditional on it. The only cell that reaches into the high-strain range at that dosage is R2C3, the least reliable of the five and the one already set aside, so it cannot anchor what the other cells leave open. The highest dosage therefore confirms the fall of the ceiling but does not fix the strain scale, and its $\Gamma^{*}$ is reported as conditional for that reason.
+
+So far the law predicts the degree of alignment a population reaches, expressed through the order parameter. For the purpose from which this work departs it is the angle itself that matters, since the contribution of a fiber to the strength of a hardened element is governed by its orientation relative to the direction of loading. The same law delivers that angle through a change of variable, developed next.
+
+\subsection{The Angle Predictor}
+\label{subsec:angle_predictor}
+
+The model rests on two facts. First, the orientation order $\eta_1$ of a beam cell approaches its equilibrium exponentially in the accumulated strain $\Gamma$; since the impact at the beam entry resets the fibers to a near-isotropic state ($\eta_{1,0}\!\approx\!0$),
+
+\begin{equation}
+    \eta_1(\Gamma) \;=\; \eta_{1,\max}\,\bigl(1-e^{-\Gamma/\Gamma^{*}}\bigr).
+    \label{eq:eta_sat}
+\end{equation}
+
+Second, the order maps exactly to an angle through the identity $\eta_1=\cos(2\delta_{\mathrm{eff}})$; referred to the beam axis (the loading direction), with $\theta_{\mathrm{eq}}$ the offset of the population director from that axis,
+
+\begin{equation}
+    \cos\!\bigl(2\,\delta_{\mathrm{eff}}^{\,\mathrm{viga}}\bigr)
+    \;=\; \eta_1\,\cos 2\theta_{\mathrm{eq}}.
+    \label{eq:bij_viga}
+\end{equation}
+
+Inserting Equation~\eqref{eq:eta_sat} into Equation~\eqref{eq:bij_viga}, the two constants $\eta_{1,\max}$ and $\cos 2\theta_{\mathrm{eq}}$ merge into a single one, the asymptotic angle $\delta_\infty\equiv\tfrac12\arccos\!\bigl(\eta_{1,\max}\cos 2\theta_{\mathrm{eq}}\bigr)$, and the predictor reduces to two parameters per dosage:
+
+\begin{equation}
+    \;\delta_{\mathrm{eff}}^{\,\mathrm{viga}}(\Gamma)
+    \;=\; \tfrac12\arccos\!\Bigl[\cos(2\delta_\infty)\,\bigl(1-e^{-\Gamma/\Gamma^{*}}\bigr)\Bigr]\;
+    \label{eq:angle_model}
+\end{equation}
+
+Figure~\ref{fig:saturation_angle} shows the predictor fitted to the measured angles, again one curve per dosage. The strain scale $\Gamma^{*}$ is the same constant as before, carried over from the fit of the order, so the reparametrization adds no freedom of its own; what it exposes is the asymptotic angle $\delta_\infty$, the misalignment the population retains as the strain grows without bound. That angle widens with the fiber content, from $19.3^\circ$ to $24.0^\circ$ and then to $27.7^\circ$, the last of these conditional in the same way as the ceiling from which it is computed. Since the principal direction of the deformation is nearly horizontal here, a wider $\delta_\infty$ describes a population that settles further from the flow direction as it is packed more densely, which is the fall of the equilibrium alignment seen once more, now read as an angle.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=1\textwidth]{Ilustraciones/M4_ley_angular_viga.png}
+    \caption{Effective misalignment $\delta_{\mathrm{eff}}$ of the arrested fiber population against the accumulated shear strain $\Gamma_{beam}$, for the three fiber dosages in Carbopol~0.2\%. The curves are the angle predictor of Equation~\eqref{eq:angle_model}, obtained by reparametrizing the fits of Figure~\ref{fig:saturation_trajectories}: the asymptotic angle $\delta_\infty$ widens with the fiber content while the strain scale $\Gamma^{*}$ is carried over unchanged. Markers and conventions as in Figure~\ref{fig:saturation_trajectories}.}
+    \label{fig:saturation_angle}
+\end{figure}
+
+\section{Test Against the Fiber-Free Flow}
+\label{sec:angle_test}
+
+The test that closes the chapter reverses the use of the law. Its two constants are fixed, for each dosage, from the strain the fibers themselves accumulated; the question now is whether the law, so fixed, still predicts the measured angle when it is fed the strain of the flow that carries no fibers at all. 
+
+For each cell the accumulated strain is taken from the PIV of the fiber-free flow, the predictor of Equation~\eqref{eq:angle_model} returns the angle the population should reach, and that angle is compared with the one the fibers actually reached. Figure~\ref{fig:predicted_angle} shows the comparison cell by cell, and Table~\ref{tab:angle_test} reports the agreement by dosage against a practical tolerance of $\pm5^\circ$.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=1\textwidth]{Ilustraciones/M5_val_ang_fibra_box.png}
+    \caption{Final orientation angle of the fibers in each beam cell and at each fiber dosage. Coloured boxes give the interquartile range of the measured per-fiber angle; the white marker is the population angle predicted from the accumulated strain of the fiber-free flow through Equation~\eqref{eq:angle_model}. The prediction is a property of the population, not of the individual fiber, whose angle spans the full range within every cell. Carbopol~0.2\%.}
+    \label{fig:predicted_angle}
+\end{figure}
+
+\begin{table}[htb]
+\centering
+\caption{Agreement between the predicted and the measured final angle, by fiber dosage, over all beam cells. The prediction uses the accumulated strain of the fiber-free flow. The bias is the mean signed departure, the RMSE its root-mean-square, and $p$ tests the bias against zero; the practical tolerance is $\pm5^\circ$.}
+\label{tab:angle_test}
+\begin{tabular}{lcccc}
+\toprule
+$N$ [fibers] & regime & bias [$^\circ$] & RMSE [$^\circ$] & $p$ \\
+\midrule
+750  & dilute      & $+1.3$ & $3.5$ & $0.46$ \\
+1500 & semi-dilute & $-0.7$ & $2.3$ & $0.56$ \\
+3000 & semi-dilute & $-1.7$ & $3.7$ & $0.37$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Across the three dosages the prediction holds within the tolerance. The mean departure between the predicted and the measured angle stays below $2^\circ$ at every dosage, the root-mean-square departure below $3.7^\circ$, and no dosage shows a bias distinguishable from zero. The agreement covers the whole range examined, from the dilute cells at the lowest dosage to the lower edge of the semi-dilute regime at the highest, and it holds for the angle together with its direction, not merely for the degree of alignment.
+
+The strain of the fiber-free flow and the strain the fibers accumulated coincide closely in most cells and differ appreciably only in the downstream cells at the higher dosages, where the fibers most perturb the carrier. That the prediction survives in those cells as well is what the agreement rests on: the feedback of the fibers on the deformation is small enough, in this regime, that the flow measured without them stands in for the flow that carries them.
+
+The cell R2C3 is included in this test, and the agreement of Table~\ref{tab:angle_test} holds with it in place. It carries the largest single departure of the set, close to $8^\circ$ at the highest dosage, consistent with its being the least developed and least fully observed of the cells; removing it tightens the agreement at every dosage without altering the conclusion, which is why the aggregate is reported with it retained rather than to justify setting it aside. Its prediction is shown in Figure~\ref{fig:predicted_angle} alongside the rest.
+
+The hypothesis of this work is therefore borne out within the range the experiment reaches. In an unsteady viscoplastic shear-thinning flow, the reduced two-parameter law predicts the final orientation angle of a group of fibers from the accumulated deformation of the flow alone, across the dilute regime and the lower edge of the semi-dilute one, and its two constants shift with the fiber content in the direction the models require, the equilibrium alignment falling as the population is packed more densely.
+
+Two limits of the test mark where it must be carried next, and both are set by the optical measurement rather than by the law. The tracking is planar, so the angle it recovers is a projection of a reorientation that is in general three-dimensional, and the full orbit of a fiber lies beyond what a single view resolves. And the concentrations reached are those an optical method can still resolve fiber by fiber, one to two orders of magnitude below a real mix, so the displacement of the constants is established at the lower margin of the regime and not across it. The CFD-DEM simulation these measurements were gathered to validate is the instrument that lifts both limits, since it follows every fiber in three dimensions and at dosages no optical method can image, and the two constants measured here are the quantities against which it is now to be checked.

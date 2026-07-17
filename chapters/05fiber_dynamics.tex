@@ -1,0 +1,275 @@
+\cleardoublepage
+\chapter{Fiber Dynamics}
+\label{fiber_dynamics} % la etiqueta para referencias
+
+\thispagestyle{fancy} % Cambia el estilo solo para esta página
+\fancyhf{}
+\fancyfoot[L]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% El asterisco (*) asegura que el fondo se aplique SOLO a esta página
+\AddToShipoutPictureBG*{%
+  \AtPageLowerLeft{%
+    % Ajustamos la imagen al ancho y alto total de la hoja física
+    \includegraphics[width=\paperwidth,height=\paperheight]{Ilustraciones/ChapterTeorical.png}%
+  }%
+}
+
+\vspace*{\fill}
+
+\begin{minipage}{0.45\textwidth}
+  \raggedright % Este comando fuerza la alineación solo a la derecha
+  \footnotesize
+  Jeffery Orbits.
+\end{minipage}
+
+
+\newpage
+
+Here is where things get interesting.
+
+\section{Jeffery's Orbits}
+\label{sec:jeffery_orbits}
+
+The description of fiber orientation in a flowing suspension begins with the motion of a single fiber immersed in a fluid. \cite{jeffery1922motion} solved this problem for a rigid ellipsoidal particle suspended in a Newtonian fluid at vanishing Reynolds number, obtaining the rotation of the particle axis as a function of the local velocity gradient alone. Representing the fiber by a unit vector $\bm{p}$ directed along its axis, and splitting the velocity gradient into its symmetric part, the rate-of-deformation tensor $\bm{D}$, and its antisymmetric part, the vorticity tensor $\bm{W}$, the Jeffery equation reads
+\begin{equation}
+    \frac{\mathrm{d}\bm{p}}{\mathrm{d}t}
+    = \bm{W}\!\cdot\!\bm{p}
+    + \xi\left(\bm{D}\!\cdot\!\bm{p} - \left(\bm{p}\!\cdot\!\bm{D}\!\cdot\!\bm{p}\right)\bm{p}\right),
+    \label{eq:jeffery}
+\end{equation}
+where $\xi = (r_f^2 - 1)/(r_f^2 + 1)$ is a shape factor built from the fiber aspect ratio $r_f$, which approaches unity for slender fibers such as those employed in UHPC.
+
+The two terms on the right-hand side act in different ways, and the distinction between them governs everything that follows. The deformation term tilts the fiber toward the direction along which the fluid is being stretched, so it is this term, and not the vorticity, that aligns the fiber with the flow. The vorticity term spins the fiber as if it were embedded in a rigidly rotating fluid, and by itself selects no preferred direction: it moves the fiber without ordering it.
+
+The competition between the two produces the behavior that gives the model its name. The deformation term drives the fiber toward the direction of principal stretching, but it does so at a rate that vanishes as the fiber approaches it, while the vorticity term continues to turn the fiber at an undiminished rate however it is oriented. Alignment is therefore never quite reached: the fiber slows as it swings toward the flow direction, lingers there while the deformation term has almost nothing left to do, and is then carried through the transverse orientation by the vorticity, at which point the cycle begins again. The trajectory is closed and periodic, and it is known as a Jeffery orbit. The period,
+\begin{equation}
+    T = \frac{2\pi}{\dot{\gamma}}\left(r_f + \frac{1}{r_f}\right),
+    \label{eq:jeffery_period}
+\end{equation}
+depends only on the shear rate and on the aspect ratio, and the slenderness of the fiber enters it directly: a long rod spends most of its period nearly parallel to the flow and flips through the transverse orientation in a small fraction of it. The particular orbit a fiber follows is fixed by the orientation it held when the flow started, and no subsequent deformation can move it to a different one. A dilute Newtonian suspension therefore never reaches a steady orientation state: it tumbles without end, and it never forgets how it was set in motion.
+
+Two of the hypotheses on which this result rests are not met by the system studied in this work. The first concerns the suspending fluid, since the Jeffery solution assumes a Newtonian medium of constant viscosity, whereas fresh UHPC is a viscoplastic, shear-thinning material that does not flow at all below a yield stress and whose apparent viscosity falls as the local shear rate rises. The second concerns the concentration, since the solution describes an isolated fiber in an unbounded fluid, an idealization valid only in the dilute regime, whereas the fibers of a real casting lie close enough for their disturbances of the surrounding flow to overlap and for their motions to cease being independent. The dosages of a practical UHPC mix sit near the boundary of the concentrated regime, at $\phi \gtrsim r_f^{-1}$, where the fibers are in near-permanent contact; the experiments of this work operate far below that, at the lower edge of the semi-dilute regime, barely across the dilute limit $\phi_{sd} = r_f^{-2}$, where the interactions are present but weak. Both lie above the dilute idealization, and both therefore depart from Jeffery in the same way, though to very different degrees. Both departures act on the same feature of the solution. The closed orbit does not survive a real casting, and neither does the memory of the initial orientation it carries: the encounters between fibers perturb the trajectory at every turn, and no periodic motion is recovered. What does survive, and what remains the physical basis of the model developed here, is the mechanism carried by the deformation term, namely that the fiber is driven toward the direction of principal stretching at a rate set by the rate of deformation of the surrounding fluid.
+
+A usable model must therefore retain the alignment mechanism while accounting for the loss of the deterministic orbit. Folgar and Tucker \cite{folgar1984orientation} proposed exactly this, extending the Jeffery description to concentrated suspensions by superimposing a stochastic contribution on the deterministic rotation. The encounters that destroy the orbit are not resolved one by one; they are represented collectively, through a single interaction parameter, as a randomizing influence acting against the ordering imposed by the flow, and playing in the suspension the role that entropy plays in a thermodynamic system.
+
+\section{Folgar-Tucker Diffusion Model}
+\label{sec:folgar_tucker}
+
+The idea behind the Folgar-Tucker extension is best introduced through the notion of entropy. A system left to itself drifts toward its most probable configuration, and the most probable configuration is the most disordered one, for the simple reason that ordered states are few while disordered states are many. In a fiber suspension, order means that the fibers point in a common direction, and disorder means that their orientations are spread at random over all available directions. Whenever two fibers come close enough to disturb one another, the outcome is a small deflection of both, whose direction cannot be predicted from the flow field alone. Accumulated over the large number of encounters that a fiber experiences while the mix is being placed, these deflections act as a randomizing agency on the population, continually eroding whatever alignment the flow has managed to impose.
+
+Folgar and Tucker represented this agency as a rotary diffusion, in direct analogy with the Brownian diffusion of molecules, but driven by hydrodynamic encounters between fibers rather than by thermal agitation. Its strength is set by a single dimensionless interaction coefficient $C_I$, which measures how strongly the fibers interfere with one another. Since the frequency of the encounters grows as the fibers are packed more closely, $C_I$ increases with the fiber concentration, and vanishes in the dilute limit, where the fibers no longer meet and the deterministic Jeffery description is recovered. The magnitude of the resulting diffusion is written as $C_I\dot{\gamma}$, with the scalar shear rate
+\begin{equation}
+    \dot{\gamma} = \sqrt{2\,\bm{D}\!:\!\bm{D}},
+    \label{eq:gammadot}
+\end{equation}
+so that the randomizing influence, like the ordering one, is proportional to the intensity with which the fluid is being deformed. A suspension at rest neither aligns its fibers nor randomizes them: both mechanisms are switched on by the flow and switched off with it.
+
+The consequence for a cast UHPC element is direct. A higher fiber dosage raises $C_I$, and with it the rotary diffusivity of the population, so that a larger fraction of the alignment supplied by the flow is dissipated by the interactions before it can accumulate. The same casting flow, applied to a richer mix, delivers a lower degree of alignment. This provides a physical explanation for an effect that is well documented experimentally, namely that increasing the fiber content does not improve the alignment of the fibers with the flow but degrades it \cite{ferrara2008correlation,ravichandran2022influence}.
+
+The rotary diffusion describes the fate of a population rather than the trajectory of any individual fiber, which makes the single-fiber equation a poor vehicle for it. Advani and Tucker \cite{advani1987use} recast the Jeffery rotation together with the Folgar-Tucker diffusion as an evolution equation for a statistical descriptor of the whole population, and it is in this form that the model is used in the present work.
+
+\section{Advani-Tucker Model}
+\label{sec:advani_tucker}
+
+Rather than tracking every fiber, the Advani-Tucker formulation summarizes the orientation state of the population at a point through the second-order orientation tensor, defined as the average of the outer product of the fiber direction with itself,
+\begin{equation}
+    \bm{A} = \left\langle \bm{p} \otimes \bm{p} \right\rangle,
+    \qquad
+    A_{ij} = \left\langle p_i\,p_j \right\rangle,
+    \label{eq:A_def}
+\end{equation}
+where $\langle\cdot\rangle$ denotes the average taken over all the fibers present at that point. The outer product, and not $\bm{p}$ itself, is the object averaged, because a rod has no distinguished end: $\bm{p}$ and $-\bm{p}$ describe the same physical fiber, and any descriptor built from them must be blind to the sign, which $\bm{p} \otimes \bm{p}$ is and $\bm{p}$ is not. Averaging the vector itself would return zero for a population of fibers lying along a common axis but pointing in opposite senses, which is a perfectly aligned population.
+
+Written out in three dimensions,
+\begin{equation}
+    \bm{A} =
+    \begin{pmatrix}
+        \langle p_1^2 \rangle & \langle p_1 p_2 \rangle & \langle p_1 p_3 \rangle \\[2pt]
+        \langle p_1 p_2 \rangle & \langle p_2^2 \rangle & \langle p_2 p_3 \rangle \\[2pt]
+        \langle p_1 p_3 \rangle & \langle p_2 p_3 \rangle & \langle p_3^2 \rangle
+    \end{pmatrix},
+    \label{eq:A_matrix}
+\end{equation}
+each entry admits a direct reading. The diagonal terms are the fractions of orientation pointing along each coordinate direction, so that $A_{11}$ measures how much of the population lies along the first axis, $A_{22}$ along the second, and $A_{33}$ along the third. Because every fiber is a unit vector, these fractions always add up to one, $\operatorname{tr}\bm{A} = 1$, and the diagonal behaves as a fixed budget of orientation distributed among the available axes. The off-diagonal terms measure the correlation, or the tilt, between pairs of directions: a nonzero $A_{12}$ indicates that the fibers are inclined within the $1$-$2$ plane instead of lying along either of its axes. The tensor is symmetric by construction, since $\langle p_i p_j \rangle = \langle p_j p_i \rangle$, so it carries six independent components in three dimensions and three in the plane.
+
+Two limiting states fix the meaning of the descriptor, and they are written here for a space of $d$ dimensions, with $d = 3$ in the bulk and $d = 2$ in the plane to which the measurement of this work is confined. If every fiber is perfectly aligned with the first coordinate direction, the whole orientation budget is assigned to that axis and the correlations vanish, so that the leading diagonal entry is unity and every other entry is zero. If instead the fibers point in random directions, no axis is preferred, the budget is shared equally, and the correlations vanish again by symmetry,
+\begin{equation}
+    \bm{A}_{\mathrm{iso}} = \frac{1}{d}\,\bm{I}.
+    \label{eq:A_iso}
+\end{equation}
+Any real suspension lies between these two extremes, and the displacement of the leading diagonal entry from $1/d$ toward unity is the quantitative measure of how far the flow has succeeded in aligning the fibers.
+
+The evolution of this descriptor under flow is governed by the Advani-Tucker equation, which combines the deterministic Jeffery rotation with the Folgar-Tucker diffusion,
+\begin{equation}
+    \frac{\mathrm{d}\bm{A}}{\mathrm{d}t}
+    = \underbrace{\left(\bm{W}\!\cdot\!\bm{A} - \bm{A}\!\cdot\!\bm{W}\right)}_{\text{vorticity}}
+    + \underbrace{\xi\left(\bm{D}\!\cdot\!\bm{A} + \bm{A}\!\cdot\!\bm{D}
+      - 2\,\mathbb{A}\!:\!\bm{D}\right)}_{\text{deformation}}
+    + \underbrace{2\,C_I\,\dot{\gamma}\left(\bm{I} - d\,\bm{A}\right)}_{\text{interaction}},
+    \label{eq:advani_tucker}
+\end{equation}
+where $\mathbb{A} = \langle \bm{p} \otimes \bm{p} \otimes \bm{p} \otimes \bm{p} \rangle$ is the fourth-order orientation tensor, whose presence requires a closure approximation expressing it as a function of $\bm{A}$. The tensor algebra of each term, together with the closure, is developed in Appendix~\ref{ap:saturation}. In words, Equation~\eqref{eq:advani_tucker} states that the orientation of the population changes for three reasons: the fluid rotates it, the fluid stretches it, and the fibers disturb one another.
+
+The structure of the interaction term follows from the reading of $\bm{A}$ given above. A diffusion must drive the system toward its most disordered configuration, which is the isotropic state $\bm{A}_{\mathrm{iso}}$ of Equation~\eqref{eq:A_iso}, and it must therefore be proportional to the distance separating the current state from it, $\left(\tfrac1d\bm{I} - \bm{A}\right)$, which is $\tfrac1d\left(\bm{I} - d\,\bm{A}\right)$ once the constant is absorbed into $2C_I\dot{\gamma}$. This is the origin of the identity tensor and of the factor $d$ appearing in Equation~\eqref{eq:advani_tucker}. Substituting the isotropic state $\bm{A} = \tfrac1d\bm{I}$ gives $\bm{I} - d\cdot\tfrac1d\bm{I} = \bm{0}$, so the term switches itself off once the population is fully disordered, as any diffusion must. Conversely, the more ordered the suspension, the further $\bm{A}$ lies from $\tfrac1d\bm{I}$ and the harder the interactions push back. The vorticity and deformation terms act in the opposite sense, driving the population toward alignment with the flow, so that Equation~\eqref{eq:advani_tucker} is a statement of competition: the flow orders, the interactions disorder, and both act at once on the same tensor.
+
+The fiber content enters this competition through $C_I$ alone, and its effect can be read directly from the equation. As the dosage increases, the interaction term gains weight relative to the two flow terms, the disordering contribution claims a larger share of the balance, and the same casting flow yields a lower degree of alignment. Wherever the population carries some order, the interaction term is nonzero and grows with $C_I$, so the magnitude of $\mathrm{d}\bm{A}/\mathrm{d}t$ increases with the dosage: the orientation state evolves faster, which is to say that the fibers reorient faster, although the additional rotation is randomizing rather than ordering. Concentration does not slow the fibers down, it redirects them away from the flow direction. The vorticity term, by contrast, is left untouched, since $\bm{W}$ is a property of the velocity field and the fiber content enters the model only through $C_I$; the interactions modify the balance between order and disorder without altering the rigid rotation that the flow imposes on the population.
+
+The two influences pull in opposite directions and act simultaneously, one supplied by the flow and the other by the fibers themselves. Neither can prevail indefinitely, and an equilibrium orientation is to be expected, at which the ordering and the randomizing exactly cancel and the average orientation of the population ceases to change however long the suspension keeps flowing.
+
+\section{The Scalar Order Parameter}
+\label{sec:order_parameter}
+
+To make this equilibrium explicit, the orientation state must be reduced to a single number, and the number must be the one the experiment measures. This section constructs it, and shows that the quantity the PTV recovers, the order parameter $\eta_1$ of Section~\ref{subsec:order_dispersion_metrics}, is not an ad hoc statistic of the measured angles but the scalar invariant of the tensor $\bm{A}$ that the Advani-Tucker equation evolves. The two descriptions are the same object seen from the two ends of the measurement, and it is this identity that permits the law derived below to be confronted with the data of Chapter~\ref{partial_results}.
+
+\subsection{Reduction of the Orientation Tensor}
+\label{subsec:tensor_reduction}
+
+Being symmetric, $\bm{A}$ is diagonalizable: its eigenvectors give the principal directions of orientation, and its eigenvalues $\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_d$, which sum to one by the trace constraint, give the amount of orientation carried along each. The leading eigenvalue is the relevant one, since it equals unity when the fibers are perfectly aligned and $1/d$ when they are randomly oriented, so it ranges over $[1/d,\,1]$ and measures the degree of alignment of the population. It does not, however, range over $[0,1]$, and its isotropic value depends on the dimension of the space, which makes it unsuitable as a reported quantity.
+
+The remedy is the nematic tensor, borrowed from the theory of liquid crystals \cite{degennes1993physics,doi1986theory}, which subtracts the isotropic state and normalizes what remains,
+\begin{equation}
+    \bm{Q} = \frac{d\,\bm{A} - \bm{I}}{d - 1},
+    \label{eq:nematic}
+\end{equation}
+an affine rescaling of $\bm{A}$ whose trace vanishes identically, $\operatorname{tr}\bm{Q} = (d\cdot 1 - d)/(d-1) = 0$, so that $\bm{Q}$ measures departure from isotropy and nothing else. Being an affine function of $\bm{A}$, it shares its eigenvectors, and its eigenvalues are the same rescaling of the eigenvalues of $\bm{A}$. The scalar order parameter is defined as the leading eigenvalue of $\bm{Q}$,
+\begin{equation}
+    \eta_1 = \frac{d\,\lambda_1 - 1}{d - 1},
+    \label{eq:eta_general}
+\end{equation}
+which vanishes at isotropy, where $\lambda_1 = 1/d$, and equals unity at perfect alignment, where $\lambda_1 = 1$, in any dimension. In three dimensions this gives $\eta_1 = (3\lambda_1 - 1)/2$ and in the plane $\eta_1 = 2\lambda_1 - 1$, the difference in the coefficients being a consequence of the isotropic state carrying a leading eigenvalue of $1/3$ in the bulk and $1/2$ in the plane, and not a difference in the quantity being measured.
+
+\subsection{Equivalence with the Measured Order Parameter}
+\label{subsec:eta_equivalence}
+
+The PTV of this work recovers the fibers projected onto the imaging plane, so the measurement is planar and the relevant case is $d = 2$. There, the order parameter is reported not through the eigenvalues of a tensor but as the modulus of a circular average over the measured angles,
+\begin{equation}
+    \eta_1 = \left|\left\langle e^{\,i2\theta} \right\rangle\right|,
+    \label{eq:eta_circular}
+\end{equation}
+and the two definitions are shown here to coincide.
+
+Let $\theta$ be the angle a fiber makes with the first coordinate axis, so that $\bm{p} = (\cos\theta,\ \sin\theta)$. The planar orientation tensor is then
+\begin{equation}
+    \bm{A} =
+    \begin{pmatrix}
+        \left\langle \cos^{2}\theta \right\rangle & \left\langle \cos\theta\,\sin\theta \right\rangle \\[3pt]
+        \left\langle \cos\theta\,\sin\theta \right\rangle & \left\langle \sin^{2}\theta \right\rangle
+    \end{pmatrix},
+    \label{eq:A_planar}
+\end{equation}
+whose trace is unity, as it must be. Applying the double-angle identities $\cos^{2}\theta = \tfrac12(1 + \cos 2\theta)$, $\sin^{2}\theta = \tfrac12(1 - \cos 2\theta)$, and $\cos\theta\sin\theta = \tfrac12 \sin 2\theta$, the tensor separates into its isotropic part and a traceless remainder,
+\begin{equation}
+    \bm{A} = \frac{1}{2}
+    \begin{pmatrix}
+        1 & 0 \\
+        0 & 1
+    \end{pmatrix}
+    + \frac{1}{2}
+    \begin{pmatrix}
+        \left\langle \cos 2\theta \right\rangle & \left\langle \sin 2\theta \right\rangle \\[3pt]
+        \left\langle \sin 2\theta \right\rangle & -\left\langle \cos 2\theta \right\rangle
+    \end{pmatrix}.
+    \label{eq:A_planar_split}
+\end{equation}
+The doubled angle is not introduced here as a convenience but is produced by the algebra, and it is the same doubling that Equation~\eqref{eq:eta_circular} contains. Its origin is the one given below Equation~\eqref{eq:A_def}: a rod at $\theta$ and a rod at $\theta + 180^{\circ}$ are the same fiber, the map $\theta \mapsto 2\theta$ sends both onto the same point of the unit circle, and any descriptor of the population must be invariant under that reversal. The tensor is quadratic in $\bm{p}$ and is therefore invariant automatically; the circular average is made invariant by doubling the angle explicitly.
+
+Substituting Equation~\eqref{eq:A_planar_split} into the definition of the nematic tensor, Equation~\eqref{eq:nematic} with $d = 2$, the isotropic part is annihilated and only the remainder survives,
+\begin{equation}
+    \bm{Q} = 2\bm{A} - \bm{I} =
+    \begin{pmatrix}
+        \left\langle \cos 2\theta \right\rangle & \left\langle \sin 2\theta \right\rangle \\[3pt]
+        \left\langle \sin 2\theta \right\rangle & -\left\langle \cos 2\theta \right\rangle
+    \end{pmatrix},
+    \label{eq:Q_planar}
+\end{equation}
+a symmetric, traceless, two-by-two tensor. Its two eigenvalues are equal and opposite, and are obtained from the characteristic equation $\lambda^{2} - \left\langle \cos 2\theta \right\rangle^{2} - \left\langle \sin 2\theta \right\rangle^{2} = 0$, so that
+\begin{equation}
+    \lambda_{1,2}^{\bm{Q}} = \pm\sqrt{\left\langle \cos 2\theta \right\rangle^{2} + \left\langle \sin 2\theta \right\rangle^{2}}.
+    \label{eq:Q_eigen}
+\end{equation}
+The leading eigenvalue of $\bm{Q}$, which is the scalar order parameter of Equation~\eqref{eq:eta_general}, is therefore the modulus of the complex number $\left\langle \cos 2\theta \right\rangle + i \left\langle \sin 2\theta \right\rangle = \left\langle e^{\,i2\theta} \right\rangle$,
+\begin{equation}
+    \eta_1 = 2\lambda_1 - 1
+    = \sqrt{\left\langle \cos 2\theta \right\rangle^{2} + \left\langle \sin 2\theta \right\rangle^{2}}
+    = \left|\left\langle e^{\,i2\theta} \right\rangle\right|,
+    \label{eq:eta_equivalence}
+\end{equation}
+which is Equation~\eqref{eq:eta_circular}. The two definitions are one, and the identification is exact rather than approximate. The circular average of the doubled angles, which is what the PTV computes from the detected fibers, is the leading eigenvalue of the nematic tensor, which is what the Advani-Tucker equation evolves.
+
+Two consequences follow, and they are what make the remainder of this chapter possible. The first is that $\eta_1$ inherits the properties of a tensor invariant: it does not depend on the coordinate frame in which the angles happen to be measured, so the alignment reported in a cell of the mold is a property of the fiber population and not of the axes chosen to describe it. The second is that the argument of the complex average carries the direction of that alignment, since $\tfrac12\arg\left\langle e^{\,i2\theta} \right\rangle$ is the eigenvector of $\bm{Q}$ and therefore the principal direction of orientation, the director against which the angular deviation $\delta$ of Section~\ref{subsec:order_dispersion_metrics} is defined. The modulus measures how ordered the population is and the argument measures the direction of its order, and both are recovered from the same average.
+
+The law derived below is accordingly written in $\eta_1$ throughout, without further distinction between the measured quantity and the theoretical one.
+
+\section{Equilibrium State}
+\label{sec:equilibrium}
+
+Projected onto the scalar order parameter, the competition contained in Equation~\eqref{eq:advani_tucker} reduces to two contributions of opposite sign. The flow supplies order at a rate proportional to the disorder that remains, since a population already aligned offers nothing left to align, while a population in complete disorder offers the largest room for improvement,
+\begin{equation}
+    \left(\frac{\mathrm{d}\eta_1}{\mathrm{d}\Gamma}\right)_{\!\text{order}} = a\,(1 - \eta_1),
+    \label{eq:order_term}
+\end{equation}
+and the interactions supply disorder at a rate proportional to the order that is present, since a population in complete disorder offers nothing left to randomize, while an aligned population is the one most exposed to being disturbed,
+\begin{equation}
+    \left(\frac{\mathrm{d}\eta_1}{\mathrm{d}\Gamma}\right)_{\!\text{disorder}} = -\,b\,\eta_1,
+    \label{eq:disorder_term}
+\end{equation}
+where $a$ is the effective ordering rate carried by the deformation term and $b$ the effective randomizing rate carried by the interaction term, so that $b$ grows with $C_I$ and hence with the fiber concentration. Both rates are imprinted on the fibers by the deformation that the flow delivers to them, and both are consequently measured against the same clock. The vorticity term does not appear in the balance: rotating the orientation pattern as a whole turns the eigenvectors of $\bm{Q}$ without altering its eigenvalues, so it changes the direction of the alignment and leaves its degree, which is $\eta_1$, untouched. The projection of each of the three terms, together with the closure on which the deformation term depends, is carried out in Appendix~\ref{ap:saturation}.
+
+That clock is not time but the accumulated shear strain,
+\begin{equation}
+    \Gamma = \int \dot{\gamma}\,\mathrm{d}t,
+    \label{eq:gamma}
+\end{equation}
+which is the natural independent variable of the problem. The reason lies in the structure of Equation~\eqref{eq:advani_tucker}: the shear rate multiplies the whole of its right-hand side, the deterministic terms and the diffusive one alike, so it sets the pace at which the orientation evolves but not the state toward which it evolves. Pouring the same mix slowly or quickly through the same geometry does not change the orientation it acquires; only the amount of deformation accumulated along the way does. Two flows that accumulate the same $\Gamma$ reach the same orientation, whatever the speed at which the strain was applied, and $\Gamma$ is the variable against which the alignment of the fibers is properly measured.
+
+Adding the two contributions gives the scalar balance of the orientation,
+\begin{equation}
+    \frac{\mathrm{d}\eta_1}{\mathrm{d}\Gamma} = a\,(1 - \eta_1) - b\,\eta_1,
+    \label{eq:balance}
+\end{equation}
+in which the first term pushes $\eta_1$ upward and the second pulls it downward, each weighted by how much order is already present.
+
+The equilibrium state is the orientation at which the two exactly cancel. Setting $\mathrm{d}\eta_1/\mathrm{d}\Gamma = 0$ in Equation~\eqref{eq:balance} gives $a\,(1 - \eta_{1,\mathrm{eq}}) = b\,\eta_{1,\mathrm{eq}}$, and solving,
+\begin{equation}
+    \eta_{1,\mathrm{eq}} = \frac{a}{a + b},
+    \label{eq:eta_eq}
+\end{equation}
+the equilibrium alignment is the share of the ordering rate within the total of the two rates. It is neither a state of complete alignment nor one of complete disorder, but a partially aligned state, reached not because either mechanism has stopped acting but because the two have come into balance. When the flow dominates, at low fiber content, $a \gg b$ and $\eta_{1,\mathrm{eq}}$ approaches unity; when the interactions dominate, at high fiber content, $b$ grows and $\eta_{1,\mathrm{eq}}$ falls.
+
+Grouping the terms in $\eta_1$ in Equation~\eqref{eq:balance} and factoring the sum of the two rates,
+\begin{equation}
+    \frac{\mathrm{d}\eta_1}{\mathrm{d}\Gamma} = (a + b)\!\left[\frac{a}{a + b} - \eta_1\right],
+    \label{eq:relaxation}
+\end{equation}
+exposes the structure of the balance: the orientation changes at a rate proportional to the distance that still separates it from its equilibrium value, and it changes more slowly the closer it comes to it. This is a first-order relaxation, and its solution is the exponential approach to equilibrium developed in the following section.
+
+\section{Exponential Function of Approach to Equilibrium}
+\label{sec:exponential_law}
+
+Integrating Equation~\eqref{eq:relaxation} for a population that enters the mold in a disordered state, $\eta_1(\Gamma = 0) = 0$, yields the closed form
+\begin{equation}
+    \eta_1(\Gamma) = \eta_{1,\max}\left(1 - e^{-\Gamma/\Gamma^{*}}\right),
+    \label{eq:saturation}
+\end{equation}
+which is the orientation saturation law proposed in this work. The integration, the general solution for a nonzero entry order, and the conditions under which it collapses to Equation~\eqref{eq:saturation} are given in Appendix~\ref{ap:saturation}.
+
+The two parameters of the law are read from the solution rather than postulated. The first,
+\begin{equation}
+    \eta_{1,\max} = \frac{a}{a + b},
+    \label{eq:etamax}
+\end{equation}
+is the equilibrium alignment obtained in the previous section, and it is the ceiling of the curve: the highest degree of alignment the population can reach, no matter how long the mix continues to flow. The second,
+\begin{equation}
+    \Gamma^{*} = \frac{1}{a + b},
+    \label{eq:gammastar}
+\end{equation}
+is the characteristic strain, the scale against which the approach to that ceiling is measured. At $\Gamma = \Gamma^{*}$ the population has covered a fraction $1 - e^{-1} \approx 0.63$ of the distance to $\eta_{1,\max}$, and by $\Gamma \approx 3\,\Gamma^{*}$ it is saturated for practical purposes. The law compresses the orientation problem into two numbers: how far the fibers can align, and how much deformation they need in order to get there.
+
+The form of Equation~\eqref{eq:saturation} is not new in physics. A quantity relaxing toward an equilibrium fixed by two competing rates, at a pace proportional to the distance that remains, is the structure that governs the charging of a capacitor through a resistor, the cooling of a body toward the temperature of its surroundings, and the approach of a reversible chemical reaction to its equilibrium concentration. What is new is the object to which it is applied. The reduction of the Advani-Tucker equation to a two-parameter saturation law has not been used to describe the orientation of steel fibers in a non-Newtonian viscoplastic flow, where the Jeffery hypotheses fail, the orbit is lost, and the orientation of the population cannot be predicted from the single-fiber solution.
+
+The fiber concentration does not appear explicitly in Equation~\eqref{eq:saturation}. It enters indirectly, through the interaction coefficient $C_I$, which sets the randomizing rate $b$ and is therefore contained within both $\eta_{1,\max}$ and $\Gamma^{*}$. Two predictions follow. The first concerns the ceiling: as the dosage increases, $b$ grows, the share $a/(a + b)$ falls, and $\eta_{1,\max}$ decreases, so that the entropy of the system carries a larger weight and the maximum alignment attainable by any casting flow is lowered. The second concerns the strain required to reach it: as the dosage increases, $\Gamma^{*}$ grows, and the population must accumulate more deformation before it saturates, because the flow has to work for longer against a stronger randomizing agency before the balance is struck.
+
+These two predictions are not independent within the two-constant form, and the tension between them is instructive. Since $\eta_{1,\max}$ and $\Gamma^{*}$ share the denominator $(a + b)$, interactions that acted only by raising $b$ would lower $\eta_{1,\max}$ and lower $\Gamma^{*}$ together, which is to say that a richer mix would align less but saturate sooner. An increase of $\Gamma^{*}$ with the fiber content therefore carries a physical meaning of its own: it indicates that the interactions do not merely randomize the population but also degrade the effective ordering rate $a$ supplied by the flow, retarding the alignment in addition to opposing it. This slow-kinetics behavior is documented for concentrated fiber suspensions, which align more slowly with respect to strain than the single-coefficient model predicts \cite{wang2008objective}. For this reason $\eta_{1,\max}$ and $\Gamma^{*}$ are treated in what follows as phenomenological parameters, fitted directly to the measured orientation, rather than derived from a single value of $C_I$; their identifiability and their relation to $a$ and $b$ are examined in Appendix~\ref{ap:saturation}.
+
+Reduced to this form, the orientation problem acquires a compact structure. The entire history of the casting flow enters the law through a single variable, the accumulated shear strain $\Gamma$, and the entire effect of the fiber dosage enters through two constants, $\eta_{1,\max}$ and $\Gamma^{*}$. Chapter~\ref{chap:saturation_test} confronts Equation~\eqref{eq:saturation} with the orientation measured in the beam, and determines how its two parameters respond to the fiber content.

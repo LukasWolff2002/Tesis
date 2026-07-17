@@ -1,0 +1,248 @@
+\chapter{Final State of the Fiber Population}
+\label{ap:final_state}
+
+Section~\ref{sec:final_state} reports which factors govern the state in which the fibers come to rest, through effect sizes aggregated over the domain. This appendix gives the underlying measurements: the descriptors of the deposited population in every beam cell, at every dosage and in both matrices; the tests that isolate the effect of the rheology from that of the fiber content; and the photographs of the arrested elements from which the descriptors are computed.
+
+Three quantities describe the final state, defined in Section~\ref{subsec:order_dispersion_metrics}. The orientation order $\hat\eta_1$ measures how aligned the fibers of a cell are, from zero at complete disorder to one at perfect alignment; it is reported debiased, because the number of tracked fibers varies across cells and the raw order parameter carries a finite-sample bias that falls as that number rises. The mean director $\bar\theta$ gives the direction of that alignment, reported alongside the order because a cell may be strongly ordered about a direction other than the one the flow would impose. The dispersion index $\Lambda$ compares the radius of gyration of the fiber centroids with that of a uniform arrangement over the same cell, so that $\Lambda < 1$ denotes clustering, $\Lambda = 1$ uniformity, and $\Lambda > 1$ an arrangement more spread out than uniform.
+
+The dosages are given throughout by their nominal fiber count, 750, 1500 and 3000; the corresponding counts within the measurement domain are 547, 1094 and 2188, from Table~\ref{tab:fiber_concentrations}.
+
+\section{Descriptors of the Deposited Population}
+\label{ap:final:descriptors}
+
+Table~\ref{tab:final_descriptors} gives the three descriptors in every populated cell. Two features of it govern the reading of everything that follows.
+
+The first is the asymmetry between the matrices. Carbopol~$0.2\%$ populates five cells of the beam and reaches the far column, while Carbopol~$0.5\%$ populates three, all clustered near the entry. The stiffer gel arrests while the beam is still half empty, which is why its rows are fewer and why the accumulated-strain analysis of Chapter~\ref{chap:saturation_test} is conducted on the softer matrix alone.
+
+The second is the tracked count $n$. It falls as low as 19 in the upper row and reaches 239 in the lower one, so the descriptors are not computed on samples of comparable size, and the cells holding few fibers carry correspondingly wide uncertainty. This is why $\hat\eta_1$ is debiased rather than raw, and why the entries with the smallest $n$ are not read as measurements in their own right.
+
+\begin{table}[htb]\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\caption{Final-state descriptors of the deposited fiber population in each beam cell, by matrix and nominal fiber content. $n$: tracked fibers in the cell; $\hat\eta_1$: debiased orientation order; $\bar\theta$: mean director; $R_g$: radius of gyration of the centroids, against a uniform reference of $R_g^{\mathrm{unif}} = 30.8$~mm; $\Lambda = R_g / R_g^{\mathrm{unif}}$: spatial dispersion index, with $\Lambda < 1$ denoting clustering.}
+\label{tab:final_descriptors}
+\begin{tabular}{l l r r r r r}
+\toprule
+\textbf{Matrix} & \textbf{Cell} & {$N$} & {$n$} & {$\hat\eta_1$} & {$\bar\theta$ [$^\circ$]} & {$\Lambda$} \\
+\midrule
+\multirow{15}{*}{$0.2\%$} & R1C1 & 750 & 97 & 0.501 & 161 & 0.845 \\
+ & R1C1 & 1500 & 115 & 0.454 & 169 & 0.853 \\
+ & R1C1 & 3000 & 120 & 0.357 & 166 & 0.923 \\
+ & R1C2 & 750 & 19 & 0.759 & 175 & 0.700 \\
+ & R1C2 & 1500 & 37 & 0.598 & 178 & 0.827 \\
+ & R1C2 & 3000 & 31 & 0.493 & 175 & 0.701 \\
+ & R2C1 & 750 & 162 & 0.524 & 173 & 0.999 \\
+ & R2C1 & 1500 & 199 & 0.310 & 4 & 0.968 \\
+ & R2C1 & 3000 & 149 & 0.323 & 170 & 1.026 \\
+ & R2C2 & 750 & 202 & 0.685 & 1 & 1.031 \\
+ & R2C2 & 1500 & 239 & 0.550 & 5 & 1.022 \\
+ & R2C2 & 3000 & 200 & 0.496 & 6 & 1.006 \\
+ & R2C3 & 750 & 89 & 0.637 & 1 & 0.476 \\
+ & R2C3 & 1500 & 106 & 0.524 & 176 & 0.480 \\
+ & R2C3 & 3000 & 67 & 0.697 & 2 & 0.498 \\
+\midrule
+\multirow{9}{*}{$0.5\%$} & R1C1 & 750 & 44 & 0.147 & 90 & 0.479 \\
+ & R1C1 & 1500 & 72 & 0.116 & 125 & 0.519 \\
+ & R1C1 & 3000 & 63 & 0.421 & 92 & 0.532 \\
+ & R2C1 & 750 & 133 & 0.479 & 23 & 0.906 \\
+ & R2C1 & 1500 & 160 & 0.256 & 26 & 0.911 \\
+ & R2C1 & 3000 & 102 & 0.192 & 27 & 0.888 \\
+ & R2C2 & 750 & 51 & 0.368 & 26 & 0.626 \\
+ & R2C2 & 1500 & 34 & 0.219 & 11 & 0.821 \\
+ & R2C2 & 3000 & 29 & 0.226 & 11 & 0.831 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The orientation}
+\label{ap:final:orientation}
+
+Within Carbopol~$0.2\%$ the order falls monotonically with the dosage in three of the five cells, R1C1, R1C2 and R2C2, and the fall is substantial: at the beam inlet it runs from $0.501$ at the lowest loading to $0.357$ at the highest, and in the cell above it from $0.759$ to $0.493$. This is the trend the saturation law predicts, and the one Chapter~\ref{chap:saturation_test} recovers when the same orientations are read against the strain that produced them rather than the cell in which they were measured.
+
+Two cells do not follow it. R2C1 falls from $0.524$ to $0.310$ and rises marginally to $0.323$, and R2C3 falls from $0.637$ to $0.524$ and rises to $0.697$, so the richest mix carries the highest order recorded in the far column. Both hold the fewest tracked fibers at the highest dosage, 149 and 67, and R2C3 is the most distal cell, reached last and by the fewest fibers. The departure is therefore attributed to sampling rather than physics, and R2C3 is the entry the fit of Chapter~\ref{chap:saturation_test} identifies as the least reliable of its arrest points.
+
+The director is nearly uniform across the softer matrix, within a few degrees of the horizontal in every cell, the values near $180^{\circ}$ and near $0^{\circ}$ describing the same direction since a rod has no distinguished end. The fibers of the softer matrix align with the flow along the beam, whatever the degree of that alignment. The stiffer matrix does not: its directors sit near $25^{\circ}$ in the lower row and near $90^{\circ}$ at the inlet, so the fibers arriving into the stiff gel arrest inclined to the flow, and at the inlet transverse to it. This is a difference in the direction of the order, not its degree, and a further sign that the material entering the stiff beam does not flow along it but lands and stops.
+
+\subsection{The spatial arrangement}
+\label{ap:final:dispersion}
+
+The dispersion separates the two matrices more sharply than the orientation does. Carbopol~$0.2\%$ reaches $\Lambda$ at or slightly above unity in the lower row, R2C1 and R2C2, so its fibers there are arranged about as uniformly as a random placement would arrange them, and marginally more spread out than that in R2C2. Carbopol~$0.5\%$ stays below unity in every populated cell, reaching $0.479$ at the inlet, so its fibers arrive clustered and stay clustered.
+
+The contrast follows from how each matrix arrests. The stiffer gel stops flowing while still advancing and locks the fibers wherever they happen to be, preserving whatever clustering they carried out of the L-shape. The softer gel keeps flowing for longer, so the fibers are carried and rearranged more completely before the material sets, and at the inlet the widening flow spreads them slightly past uniform, pushing $\Lambda$ above one. That value is not an artifact: it indicates fibers sitting closer to the cell boundaries than a uniform set would.
+
+One cell of the softer matrix runs against this. R2C3 holds $\Lambda \approx 0.48$ at every dosage, the most strongly clustered arrangement in the dataset, and it is the far end of the beam, where the flow arrives last and arrests soonest after arriving. The fibers reaching it are those the flow carried furthest, and they arrest before the material has time to redistribute them.
+
+\section{The Effect of the Rheology}
+\label{ap:final:rheology}
+
+Table~\ref{tab:final_rheology} compares the two matrices at each zone and dosage, testing three quantities separately: the difference in orientation order, by permutation; the difference in dispersion, by Mann-Whitney, as a rank-biserial correlation; and the difference in director, by the Watson-Williams test, the circular analogue of a comparison of means.
+
+\begin{table}[htb]\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\caption{Effect of the rheological matrix on the final state, by zone and nominal fiber content. $\Delta\hat\eta_1 = \hat\eta_1^{0.2} - \hat\eta_1^{0.5}$, with its permutation $p$-value; $r_\Lambda$ is the rank-biserial effect on the dispersion, with its Mann-Whitney $p$-value; $p_{WW}$ is the Watson-Williams $p$-value for the difference in director. Bold marks $p < 0.05$.}
+\label{tab:final_rheology}
+\begin{tabular}{l r r r c c r}
+\toprule
+\textbf{Zone} & {$N$} & {$\hat\eta_1^{0.2}$} & {$\hat\eta_1^{0.5}$} & {$\Delta\hat\eta_1$~($p$)} & {$r_\Lambda$~($p$)} & {$p_{WW}$} \\
+\midrule
+\multirow{3}{*}{Z1} & 750 & 0.770 & 0.493 & 0.276\,(0.153) & \textbf{0.581}\,(0.004) & \textbf{0.012} \\
+ & 1500 & 0.412 & 0.457 & 0.045\,(0.827) & 0.085\,(0.629) & 0.182 \\
+ & 3000 & 0.747 & 0.443 & 0.304\,(0.067) & \textbf{0.372}\,(0.018) & 0.842 \\
+\midrule
+\multirow{3}{*}{Z2} & 750 & 0.705 & 0.677 & 0.028\,(0.821) & 0.142\,(0.282) & \textbf{$4{\times}10^{-4}$} \\
+ & 1500 & 0.531 & 0.564 & 0.033\,(0.784) & 0.021\,(0.886) & 0.138 \\
+ & 3000 & 0.142 & 0.455 & \textbf{0.313}\,(0.036) & 0.259\,(0.137) & 0.506 \\
+\midrule
+\multirow{3}{*}{Z3} & 750 & 0.722 & 0.677 & 0.046\,(0.748) & 0.077\,(0.701) & 0.134 \\
+ & 1500 & 0.792 & 0.750 & 0.042\,(0.715) & 0.127\,(0.478) & 0.810 \\
+ & 3000 & 0.730 & 0.760 & 0.030\,(0.790) & 0.085\,(0.632) & 0.142 \\
+\midrule
+\multirow{3}{*}{R1C1} & 750 & 0.501 & 0.147 & \textbf{0.354}\,($1{\times}10^{-3}$) & \textbf{0.321}\,(0.002) & \textbf{$8{\times}10^{-7}$} \\
+ & 1500 & 0.454 & 0.116 & \textbf{0.338}\,($1{\times}10^{-3}$) & \textbf{0.281}\,(0.001) & \textbf{$5{\times}10^{-5}$} \\
+ & 3000 & 0.357 & 0.421 & 0.063\,(0.531) & 0.018\,(0.843) & \textbf{$2{\times}10^{-19}$} \\
+\midrule
+\multirow{3}{*}{R2C1} & 750 & 0.524 & 0.479 & 0.044\,(0.485) & 0.095\,(0.159) & \textbf{$2{\times}10^{-12}$} \\
+ & 1500 & 0.310 & 0.256 & 0.054\,(0.455) & 0.092\,(0.136) & \textbf{$6{\times}10^{-5}$} \\
+ & 3000 & 0.323 & 0.192 & 0.131\,(0.122) & 0.105\,(0.158) & \textbf{$8{\times}10^{-7}$} \\
+\midrule
+\multirow{3}{*}{R2C2} & 750 & 0.685 & 0.368 & \textbf{0.317}\,($1{\times}10^{-3}$) & \textbf{0.361}\,($7{\times}10^{-5}$) & \textbf{$1{\times}10^{-5}$} \\
+ & 1500 & 0.550 & 0.219 & \textbf{0.331}\,(0.002) & \textbf{0.357}\,($8{\times}10^{-4}$) & 0.513 \\
+ & 3000 & 0.496 & 0.226 & \textbf{0.270}\,(0.030) & \textbf{0.263}\,(0.022) & 0.640 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The three quantities do not respond alike.
+
+The director is the quantity the rheology separates most consistently. It differs significantly between matrices in every beam cell and at nearly every dosage, with the smallest $p$-values in the table, reaching $2 \times 10^{-19}$ at the inlet. This is the result already read from the descriptors: the fibers of the softer matrix arrest along the beam and those of the stiffer one inclined to it, and the difference is not marginal.
+
+The order separates the matrices in the beam but not in the L-shape. Within the L-shape the difference is not significant, except at the highest dosage in the elbow, and at the outlet Z3 the two are indistinguishable at every loading. Downstream, in R1C1 and R2C2, the softer matrix carries an order some $0.3$ higher than the stiffer one, significant at nearly every dosage. What separates the matrices is therefore not the state in which the fibers leave the L-shape but the state they reach once inside the beam, consistent with the softer matrix continuing to flow and order its fibers while the stiffer one arrests.
+
+The dispersion follows the order. It is separated significantly at the inlet and in the second cell of the lower row, and is indistinguishable at the outlet Z3, so the clustering the two matrices show in the beam is acquired within it and not carried in.
+
+\section{The Effect of the Fiber Content on the Spatial Arrangement}
+\label{ap:final:spatial}
+
+Table~\ref{tab:final_spatial} tests the dispersion of the centroids against the two factors separately: the fiber content within each matrix, and the rheology at each dosage.
+
+\begin{table}[htb]\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\caption{Tests on the final centroid arrangement, by zone. The effect of the fiber content is tested within each matrix and reported as $\eta^2$; the effect of the rheology is tested at each nominal dosage and reported as a rank-biserial correlation $r$. Bold marks $p < 0.05$. Cells absent from a matrix are omitted.}
+\label{tab:final_spatial}
+\begin{tabular}{l l l r r}
+\toprule
+\textbf{Zone} & \textbf{Comparison} & \textbf{Test} & {Effect} & {$p$} \\
+\midrule
+\multirow{5}{*}{Z1}
+ & $N$ (Carbopol $0.2\%$) & One-way ANOVA & \textbf{0.302} & 0.003 \\
+ & $N$ (Carbopol $0.5\%$) & Kruskal-Wallis & $-0.003$ & 0.635 \\
+ & Rheology ($N = 750$) & Mann-Whitney & \textbf{0.469} & 0.021 \\
+ & Rheology ($N = 1500$) & Mann-Whitney & 0.062 & 0.727 \\
+ & Rheology ($N = 3000$) & Mann-Whitney & \textbf{$-0.438$} & 0.005 \\
+\midrule
+\multirow{5}{*}{Z2}
+ & $N$ (Carbopol $0.2\%$) & Kruskal-Wallis & $-0.032$ & 0.879 \\
+ & $N$ (Carbopol $0.5\%$) & Kruskal-Wallis & $-0.001$ & 0.411 \\
+ & Rheology ($N = 750$) & Mann-Whitney & 0.073 & 0.579 \\
+ & Rheology ($N = 1500$) & Mann-Whitney & 0.084 & 0.554 \\
+ & Rheology ($N = 3000$) & Mann-Whitney & 0.135 & 0.439 \\
+\midrule
+\multirow{5}{*}{Z3}
+ & $N$ (Carbopol $0.2\%$) & Kruskal-Wallis & $-0.001$ & 0.378 \\
+ & $N$ (Carbopol $0.5\%$) & Kruskal-Wallis & $-0.031$ & 0.704 \\
+ & Rheology ($N = 750$) & Mann-Whitney & 0.194 & 0.323 \\
+ & Rheology ($N = 1500$) & Mann-Whitney & $-0.107$ & 0.551 \\
+ & Rheology ($N = 3000$) & Mann-Whitney & $-0.091$ & 0.608 \\
+\midrule
+\multirow{5}{*}{R1C1}
+ & $N$ (Carbopol $0.2\%$) & Kruskal-Wallis & \textbf{0.013} & 0.046 \\
+ & $N$ (Carbopol $0.5\%$) & Kruskal-Wallis & $-0.011$ & 0.987 \\
+ & Rheology ($N = 750$) & Mann-Whitney & \textbf{$-0.326$} & 0.002 \\
+ & Rheology ($N = 1500$) & Mann-Whitney & \textbf{$-0.376$} & $2{\times}10^{-5}$ \\
+ & Rheology ($N = 3000$) & Mann-Whitney & \textbf{$-0.533$} & $3{\times}10^{-9}$ \\
+\midrule
+R1C2
+ & $N$ (Carbopol $0.2\%$) & Kruskal-Wallis & $-0.015$ & 0.688 \\
+\midrule
+\multirow{5}{*}{R2C1}
+ & $N$ (Carbopol $0.2\%$) & Kruskal-Wallis & $-0.001$ & 0.447 \\
+ & $N$ (Carbopol $0.5\%$) & Kruskal-Wallis & $-0.003$ & 0.623 \\
+ & Rheology ($N = 750$) & Mann-Whitney & \textbf{$-0.138$} & 0.041 \\
+ & Rheology ($N = 1500$) & Mann-Whitney & $-0.093$ & 0.131 \\
+ & Rheology ($N = 3000$) & Mann-Whitney & \textbf{$-0.225$} & 0.003 \\
+\midrule
+\multirow{5}{*}{R2C2}
+ & $N$ (Carbopol $0.2\%$) & Kruskal-Wallis & $-0.002$ & 0.753 \\
+ & $N$ (Carbopol $0.5\%$) & Kruskal-Wallis & 0.009 & 0.222 \\
+ & Rheology ($N = 750$) & Mann-Whitney & \textbf{$-0.499$} & $4{\times}10^{-8}$ \\
+ & Rheology ($N = 1500$) & Mann-Whitney & \textbf{$-0.353$} & $9{\times}10^{-4}$ \\
+ & Rheology ($N = 3000$) & Mann-Whitney & \textbf{$-0.305$} & 0.008 \\
+\midrule
+R2C3
+ & $N$ (Carbopol $0.2\%$) & Kruskal-Wallis & $-0.006$ & 0.791 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The rheology governs the dispersion throughout the beam. Its effect is significant at the inlet and in both cells of the lower row, at nearly every dosage, and absent in the L-shape, reinforcing the preceding section: the clustering is acquired in the beam, not carried into it.
+
+The fiber content, by contrast, is inert in most of the domain. It carries no significant effect in the elbow, the outlet, or any beam cell but one, and its effect sizes there are indistinguishable from zero. Two zones depart from this, and must be stated rather than folded into the general conclusion.
+
+The first is the vertical arm, Z1, where the fiber content of the softer matrix carries an effect of $\eta^2 = 0.302$ on the dispersion, with $p = 0.003$. This is a large effect, larger than any the fiber content exerts on the orientation anywhere in the dataset, and it is not compatible with the arrangement of the centroids being a matter of rheology alone. Z1 is also where the rheological effect reverses sign with the dosage, from $r = +0.469$ at the lowest loading to $r = -0.438$ at the highest, which is an interaction between the two factors rather than an effect of either. The arm is where the material descends before it has begun to spread, and where the fibers are still packed as they were introduced, so it is the zone in which the initial distribution is least modified by the flow. Whether the effect there describes the deposition or the introduction is not settled by these data.
+
+The second is the beam inlet, R1C1, where the effect of the fiber content is significant in the softer matrix but of size $\eta^2 = 0.013$, below the relevance threshold of Section~\ref{sec:analysis_metrics}. It is reported and not interpreted.
+
+\section{Photographs of the Arrested Elements}
+\label{ap:final:photos}
+
+The photographs below show the beam once the material has come to rest, for each dosage and both matrices. They are the images from which the final-state descriptors of Table~\ref{tab:final_descriptors} are computed, and they carry directly the two contrasts the tables report: the softer matrix reaches the far end of the beam while the stiffer one does not, and the fibers of the softer matrix lie along the beam while those of the stiffer one lie inclined to it.
+
+\begin{figure}[htb]
+    \centering
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Ilustraciones/fotosM74.png}
+        \caption*{(a)}
+    \end{subfigure}
+    \hspace{0pt}
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Ilustraciones/fotosM73.png}
+        \caption*{(b)}
+    \end{subfigure}
+    \caption{Arrested state of the beam in Carbopol~$0.2\%$. (a) Run M74, 750 fibers. (b) Run M73, 1500 fibers.}
+    Source: Author's own elaboration.
+    \label{fig:final_c02_low}
+\end{figure}
+
+\begin{figure}[htb]
+    \centering
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Ilustraciones/fotosM70.png}
+        \caption*{(a)}
+    \end{subfigure}
+    \hspace{0pt}
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Ilustraciones/fotosM86.png}
+        \caption*{(b)}
+    \end{subfigure}
+    \caption{(a) Run M70, 3000 fibers in Carbopol~$0.2\%$, which completes the series of the softer matrix. (b) Run M86, 750 fibers in Carbopol~$0.5\%$, which begins the series of the stiffer one. The two are shown together so that the contrast in filling extent is immediate: the softer matrix reaches the far end of the beam at its highest dosage, while the stiffer one does not reach it at its lowest.}
+    Source: Author's own elaboration.
+    \label{fig:final_transition}
+\end{figure}
+
+\begin{figure}[htb]
+    \centering
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Ilustraciones/fotosM94.png}
+        \caption*{(a)}
+    \end{subfigure}
+    \hspace{0pt}
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Ilustraciones/fotosM83.png}
+        \caption*{(b)}
+    \end{subfigure}
+    \caption{Arrested state of the beam in Carbopol~$0.5\%$. (a) Run M94, 1500 fibers. (b) Run M83, 3000 fibers. The material arrests before filling the third column of the beam at every dosage of this matrix.}
+    Source: Author's own elaboration.
+    \label{fig:final_c05_high}
+\end{figure}

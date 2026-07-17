@@ -1,0 +1,304 @@
+\documentclass[english, 12pt, twoside]{report}
+\input{core/preambulo.tex}
+%\input{core/glosario.tex}
+\usepackage[inline]{enumitem}
+\usepackage{listings}
+%\usepackage{subcaption}
+\usepackage{placeins}
+\usepackage{amsmath}
+\usepackage{amssymb}        % símbolos matemáticos adicionales
+\usepackage{graphicx}       % si no está en preambulo.tex, necesaria para \includegraphics
+\usepackage{xcolor}         % ya la usas con \textcolor{red}
+\usepackage{booktabs}       % para tablas profesionales (\toprule, \midrule, \bottomrule)
+\usepackage{siunitx}        % para unidades SI consistentes (MPa, mm, etc.)
+\usepackage{hyperref}       % links internos y referencias cruzadas (debe ir al FINAL)
+\usepackage{mathtools}
+\usepackage{longtable}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\nombreautor}{Lukas Wolff Casanova}
+\newcommand{\mes}{Mes}
+\newcommand{\anio}{Año}
+\newcommand{\titulo}{A Predictive Model for Fiber Orientation Dynamics in Viscoplastic Flows from Experimental PIV and PTV on Carbopol as UHPC Analogue}
+\newcommand{\nombreprofuno}{Patricio Moreno Casas}
+\newcommand{\nombreprofdos}{Álvaro Paul Quiroz}
+\newcommand{\nombreproftres}{Jorge Gómez Mir}
+\newcommand{\codigo}{ING-IN-XXX/XX}
+
+%%%%%%%%%%Aqui se escribe el resumen%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\dedicatoria}{
+\lipsum[1]
+ }
+
+% \newcommand{\resumen}{
+% En esta sección se debe incluir un resumen de los principales aspectos desarrollados en la tesis, justificación, metodología y principales resultados. (Máximo 1 página). 
+	
+% \vspace{5cm}
+
+% {\color{blue}
+
+% El siguiente documento no puede ser la copia del escrito del o los art\'{\i}culos publicados (si corresponde).
+% Estos deben ser incluidos como Ap\'endices al final de la tesis.
+
+% \vspace{1cm}
+
+% Los m\'argenes son 2.5 cm superior e inferior, y 3 cm derecha e izquierda, en todo el documento.
+
+% \vspace{1cm}
+
+% Se debe mantener el formato tipo de letra Times New Roman, tama\~no 12 e interlineado 1.5 l\'{\i}neas.
+% }
+% }
+
+\newcommand{\resumenIngles}{
+\lipsum[1-3] % Generates paragraphs 1 through 3
+}
+
+
+\newcommand{\agradecimientos}{
+\lipsum[1-2]
+}
+\renewcommand{\baselinestretch}{1.5}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Por favor coloque todas las definiciones de simbolos a continuacion
+% y no en los archivos de capitulos. Esto evitara la  existencia de
+% multiples definiciones para las mismas palabras.
+
+\newcommand{\mydef}
+	{\stackrel{\mathrm{def}}{=}}
+\newcommand{\e}
+	{\hbox{\large{e}}}
+\newcommand{\mi}
+	{\hbox{\large{i}}}
+\newcommand{\RR}{\mathbb{R}}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+\label{start}
+
+% Genera las paginas de titulo, copyright, resumen,
+% agradecimientos, dedicatoria, indices,...
+
+% No es necesario modificar
+
+\input{core/primeras_paginas.tex}
+
+%%%%%%%%%%%%%%%%Ingreso de capitulos%%%%%%%%%%%%%%%%%%%%%%
+
+% espaciado similar a Word 1.5
+\spacing{1.4}
+
+\input{chapters/01introduction.tex} % Intro
+\input{chapters/02thoricalbackground.tex}
+\input{chapters/03methodology.tex}
+\input{chapters/04partial_results.tex}
+\input{chapters/05fiber_dynamics.tex}
+\input{chapters/06saturation_law.tex}
+\input{chapters/07conclusions.tex}
+
+\cleardoublepage
+
+\addcontentsline{toc}{chapter}{Nomenclature}
+%\chapter*{Nomenclature}
+%\addcontentsline{toc}{chapter}{Nomenclatura}
+
+%\printglossary[type=\acronymtype]
+%\printglossary[title=Special Terms, toctitle=Nomenclatura]
+
+
+% OCurrante ORDER
+% Aqui poner la nomenclatura
+%X = es x
+
+% Requiere: \usepackage{longtable} y \usepackage{booktabs} en el preámbulo.
+% Conserva tu propio \chapter*{Nomenclature} / \addcontentsline si ya lo tienes.
+\cleardoublepage
+\chapter*{Nomenclature}
+\begingroup
+\setlength{\LTpre}{0pt}\setlength{\LTpost}{0pt}
+\renewcommand{\arraystretch}{1.25}
+
+\begin{longtable}{@{}l p{0.66\textwidth} l@{}}
+\toprule
+\textbf{Symbol} & \textbf{Description} & \textbf{Units} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Description} & \textbf{Units} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+\multicolumn{3}{@{}l}{\textit{Roman symbols}}\\[2pt]
+$a$ & Effective ordering rate supplied by the deformation term & --- \\
+$\mathbf{A}$ & Second-order fiber orientation tensor, $\langle\mathbf{p}\otimes\mathbf{p}\rangle$ & --- \\
+$\mathbb{A}$ & Fourth-order fiber orientation tensor, $\langle\mathbf{p}\otimes\mathbf{p}\otimes\mathbf{p}\otimes\mathbf{p}\rangle$ & --- \\
+$b$ & Effective randomizing rate supplied by the interaction term & --- \\
+$C_I$ & Fiber--fiber interaction coefficient (Folgar--Tucker) & --- \\
+$(c_x,c_y)$ & Centroid coordinates of a detected fiber & mm \\
+$d$ & Spatial dimension ($d=2$ in the plane, $d=3$ in the bulk) & --- \\
+$d_f$ & Fiber diameter & mm \\
+$\mathbf{D}$ & Rate-of-deformation tensor, symmetric part of $\nabla\mathbf{u}$ & s$^{-1}$ \\
+$\mathbf{e}_1$ & Eigenvector of $\mathbf{D}$ giving the principal stretching direction & --- \\
+$h$ & Height of a rectangular region of interest & mm \\
+$\mathbf{I}$ & Identity tensor & --- \\
+$K$ & Consistency index (Herschel--Bulkley) & Pa\,s$^{n}$ \\
+$L$ & Fiber length & mm \\
+$\mathbf{M}$ & Traceless remainder of the planar orientation tensor & --- \\
+$n$ & Flow behavior index (Herschel--Bulkley) & --- \\
+$n$ & Fiber number density, $4\phi/(\pi d_f^{2}L)$ & mm$^{-3}$ \\
+$N$ & Nominal fiber count of a dosage; number of fibers in a region & --- \\
+$\mathbf{p}$ & Unit vector directed along the fiber axis & --- \\
+$\mathbf{Q}$ & Nematic tensor, $(d\mathbf{A}-\mathbf{I})/(d-1)$ & --- \\
+$r_f$ & Fiber aspect ratio, $L/d_f$ & --- \\
+$r_\Lambda$ & Rank-biserial effect size on the dispersion index & --- \\
+$R_g$ & Radius of gyration of the fiber centroids in a region & mm \\
+$R_g^{\mathrm{unif}}$ & Radius of gyration of a uniform filling of the same region & mm \\
+$s_i$ & Inter-pair skip of a PIV block (frames within a correlated pair) & frames \\
+$s_f$ & Final skip of a PIV block (frames between one pair and the next) & frames \\
+$\mathrm{SS}$ & Sum of squares (factor and error terms of the ANCOVA) & --- \\
+$t$ & Time & s \\
+$T$ & Period of a Jeffery orbit & s \\
+$\mathbf{u}$ & Fluid velocity field, of components $u$ and $v$ & mm\,s$^{-1}$ \\
+$|u|$ & Fluid speed, $\sqrt{u^{2}+v^{2}}$ & mm\,s$^{-1}$ \\
+$\bar{u}$ & Mean flow speed (reference for the PIV relative error) & mm\,s$^{-1}$ \\
+$|v|$ & Fiber speed & mm\,s$^{-1}$ \\
+$w$ & Width of a rectangular region of interest & mm \\
+$\mathbf{W}$ & Vorticity tensor, antisymmetric part of $\nabla\mathbf{u}$ & s$^{-1}$ \\
+$\mathbf{x}_i$ & Centroid of fiber $i$; $\bar{\mathbf{x}}$ the mean centroid of the region & mm \\[4pt]
+
+\multicolumn{3}{@{}l}{\textit{Greek symbols}}\\[2pt]
+$\dot{\gamma}$ & Scalar shear rate, $\sqrt{2\,\mathbf{D}\!:\!\mathbf{D}}$ & s$^{-1}$ \\
+$\dot{\gamma}_c$ & Critical shear rate, $(\tau_0/K)^{1/n}$ & s$^{-1}$ \\
+$\Gamma$ & Accumulated shear strain, $\int\dot{\gamma}\,dt$ & --- \\
+$\Gamma^{*}$ & Characteristic strain of the saturation law, $1/(a+b)$ & --- \\
+$\Gamma_{\mathrm{beam}}$ & Strain accumulated between entry into the beam and arrest & --- \\
+$\delta$ & Angular deviation of a fiber from the local director & deg \\
+$\delta_{\mathrm{eff}}$ & Effective misalignment of the population from the beam axis & deg \\
+$\delta_\infty$ & Asymptotic misalignment, $\tfrac12\arccos(\eta_{1,\max}\cos 2\theta_{\mathrm{eq}})$ & deg \\
+$\zeta$ & Out-of-plane fluid vorticity, $\partial v/\partial x-\partial u/\partial y$ & s$^{-1}$ \\
+$\eta_1$ & Scalar (nematic) orientation order parameter, $|\langle e^{i2\theta}\rangle|$ & --- \\
+$\hat{\eta}_1$ & Debiased orientation order parameter & --- \\
+$\eta_{1,\mathrm{eq}}$ & Equilibrium alignment, $a/(a+b)$ & --- \\
+$\eta_{1,\max}$ & Ceiling of the saturation law (attainable alignment) & --- \\
+$\eta^{2}$ & Partial eta squared, effect size of the ANCOVA factor & --- \\
+$\theta$ & In-plane angle of a fiber; $\theta_i$ that of fiber $i$ & deg \\
+$\theta_{\mathrm{dir}}$ & Local director, direction about which the population is ordered & deg \\
+$\bar{\theta}$ & Mean director reported for a cell & deg \\
+$\theta_{\mathrm{eq}}$ & Offset of the population director from the beam axis & deg \\
+$\lambda_1,\lambda_2$ & Eigenvalues of the orientation (and nematic) tensor & --- \\
+$\Lambda$ & Spatial dispersion index, $R_g/R_g^{\mathrm{unif}}$ (with finite-sample correction) & --- \\
+$\mu_p$ & Plastic viscosity (Bingham) & Pa\,s \\
+$\xi$ & Shape factor, $(r_f^{2}-1)/(r_f^{2}+1)$ & --- \\
+$\tau$ & Shear stress & Pa \\
+$\tau_0$ & Yield stress & Pa \\
+$\phi$ & Fiber volume fraction & --- \\
+$\phi_{sd}$ & Dilute-to-semi-dilute boundary, $r_f^{-2}$ & --- \\
+$\phi_c$ & Semi-dilute-to-concentrated boundary, $r_f^{-1}$ & --- \\
+$\omega$ & Angular velocity of the fiber axis & deg\,s$^{-1}$ \\[4pt]
+
+\multicolumn{3}{@{}l}{\textit{Operators and notation}}\\[2pt]
+$\langle\,\cdot\,\rangle$ & Average over the fibers detected within a region & --- \\
+$\otimes$ & Outer (tensor) product & --- \\
+$\mathbf{A}\!:\!\mathbf{B}$ & Double contraction of two tensors & --- \\
+$\|\cdot\|$ & Euclidean norm & --- \\
+$\operatorname{tr}$ & Trace of a tensor & --- \\
+$\nabla\mathbf{u}$ & Velocity gradient tensor & s$^{-1}$ \\
+$\Delta t$ & Time step between correlated PIV frames, block$/$fps & s \\
+$\Delta x$ & Pair displacement of a fiber between analyzed PTV frames & mm \\
+$\Delta x_{\max}$ & Maximum linking distance of the PTV association & mm \\
+$\Delta\hat{\eta}_1$ & Difference in debiased order between the two matrices & --- \\
+$\alpha$ & Significance level of the statistical tests ($\alpha=0.05$) & --- \\[4pt]
+
+\multicolumn{3}{@{}l}{\textit{Domain labels}}\\[2pt]
+Z1, Z2, Z3 & Vertical arm, elbow and outlet zones of the L-shape & --- \\
+R$i$C$j$ & Cell of row $i$, column $j$ of the beam grid & --- \\[4pt]
+
+\multicolumn{3}{@{}l}{\textit{Abbreviations}}\\[2pt]
+UHPC & Ultra-High-Performance Concrete & \\
+PIV & Particle Image Velocimetry & \\
+PTV & Particle Tracking Velocimetry & \\
+CFD--DEM & Computational Fluid Dynamics -- Discrete Element Method & \\
+ANCOVA & Analysis of Covariance & \\
+RMSE & Root-mean-square error & \\
+IoU & Intersection over Union & \\
+UOD & Universal Outlier Detection & \\
+YOLOv11 & You Only Look Once, version 11 (instance segmentation network) & \\
+YOLO26 & You Only Look Once, 2026 release (instance segmentation network) & \\
+SAM2 & Segment Anything Model 2 & \\
+$\alpha$--$\beta$--$\gamma$ filter & Predictive filter estimating position, velocity and acceleration & \\
+LED & Light-emitting diode & \\
+PLA & Polylactic acid & \\
+NaOH & Sodium hydroxide & \\
+fps & Frames per second & \\
+\end{longtable}
+\endgroup
+ 
+
+% Ingenieros prefieren la bibliografia antes que los anexos
+
+\cleardoublepage
+
+%\addcontentsline{toc}{chapter}{References}
+% {\color{blue} En esta sección de debe incluir todas las referencias utilizadas en la tesis. Se debe evitar el uso de páginas web o fuentes no formales de información. (Máximo 15 páginas)
+
+% \vspace{0.5cm}
+
+% Sobre el formato de citas, se debe usar el formato APA, esto es: ``Según datos de Fernández (1999), un 110\% de los conductores no alcanza a frenar... En otro estudio del mismo autor (Fernández, 2000) se establece... Otras investigaciones (Fernández y Vergara, 2000) concluyen además... El trabajo de Fernández et al. (2001) confirma que...''
+
+% \vspace{0.5cm}
+
+% Para mayor información consultar: \url{https://uandes.libguides.com/citasyreferencias} 
+
+\bibliographystyle{newapa}
+\bibliography{bibliografia}
+
+
+\cleardoublepage
+
+\appendix % seguido de archivos de apendices
+
+% Escribe 'Anexos' en el Indice General
+\addcontentsline{toc}{chapter}{Appendix}
+\input{chapters/AppendixA.tex}
+\input{chapters/AppendixB.tex}
+\input{chapters/AppendixC.tex}
+\input{chapters/AppendixD.tex}
+\input{chapters/AppendixF.tex}
+\input{chapters/AppendixG.tex}
+\input{chapters/AppendixE.tex}
+
+%\input{attachments/anexo_a.tex}    % archivo de apendice
+
+\clearpage
+\ifodd\value{page}\else\null\thispagestyle{empty}\clearpage\fi
+\thispagestyle{empty}
+\AddToShipoutPictureBG*{%
+  \AtPageLowerLeft{%
+    \includegraphics[width=\paperwidth,height=\paperheight]{Ilustraciones/ContraTapa.png}%
+  }%
+}
+\vspace*{\fill}\mbox{}
+\clearpage
+
+% ---- TAPA ----
+\thispagestyle{empty}
+\AddToShipoutPictureBG*{%
+  \AtPageLowerLeft{\color{colorportada}\rule{\paperwidth}{\paperheight}}%
+}
+\AddToShipoutPictureBG*{%
+  \AtPageLowerLeft{%
+    \includegraphics[width=\paperwidth,height=\paperheight]{Ilustraciones/Tapa.png}%
+  }%
+}
+\vspace*{\fill}\mbox{}
+\label{end}
+\end{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

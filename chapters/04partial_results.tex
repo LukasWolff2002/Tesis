@@ -1,0 +1,591 @@
+\cleardoublepage
+\chapter{Partial Results}
+\label{partial_results} % la etiqueta para referencias
+
+%\thispagestyle{fancy} % Cambia el estilo solo para esta página
+%\fancyhf{}
+%\fancyfoot[R]{\thepage}
+%\renewcommand{\headrulewidth}{0pt}
+
+% El asterisco (*) asegura que el fondo se aplique SOLO a esta página
+\AddToShipoutPictureBG*{%
+  \AtPageLowerLeft{%
+    % Ajustamos la imagen al ancho y alto total de la hoja física
+    \includegraphics[width=\paperwidth]{Ilustraciones/ChapterResults.png}%
+  }%
+}
+
+
+\begin{minipage}{0.45\textwidth}
+  \raggedright % Este comando fuerza la alineación solo a la derecha
+  \footnotesize
+  Velocity profiles from CFD solution,\\each correspond to 1 second.
+\end{minipage}
+
+
+\newpage
+
+This chapter provides what the central result of the thesis requires before it can be established. That result, the confrontation of the saturation law with the measured orientation, is reserved for Chapter~\ref{chap:saturation_test}. What precedes it is organized around three tasks. The first is to establish what the measurement can and cannot recover, since the orientation of a fiber that the detector fails to find is not missing at random, and the analysis must be bounded by what the instrument delivers. The second is to fix the frame within which every subsequent comparison is defined, namely the partition of the mold into zones and of the filling into stages, together with the statistical protocol that makes an effect measured in one zone comparable with one measured in another. The third is to deliver the three facts on which the dynamics of the fibers depends: that the fiber content perturbs the flow, and does so regionally rather than uniformly; that the fibers rotate faster as their number grows while the fluid carrying them does not, which locates the additional rotation outside the mean flow; and that the material falls into the beam rather than flowing into it, which fixes the origin from which the accumulated strain is counted and the rheology on which the law can be traced.
+
+\section{PTV Algorithm Validation}
+\label{sec:ptv_validation_results}
+
+The PTV framework was characterized along two axes, using the validation tests of Figure~\ref{fig:ptvtestimages}: the accuracy of the detection stage, which determines how reliably a fiber present in a frame is segmented within it, and the robustness of the tracking stage with fiber loading, which determines whether the data support an analysis at the level of the individual fiber or only at the level of the population. The complete assessment is reported in the companion study \cite{wolff2025ptv}.
+
+\subsection{Segmentation Performance}
+\label{sec:segmentation_performance}
+
+Three methods were compared on the held-out validation set: the Hough transform as a classical baseline, and YOLOv11 and SAM2 fine-tuned on identical data (Table~\ref{tab:segmentation_performance}).
+
+\begin{table}[htb]
+    \centering
+    \caption{Segmentation performance for rod-like particle detection. Metrics for YOLOv11 and SAM2 are computed at the instance mask level; the Hough transform IoU is computed at the pixel level and is not directly comparable.}
+    \label{tab:segmentation_performance}
+    \begin{tabular}{llcccc}
+        \toprule
+        Method & Model type & Precision & Recall & F1 Score & IoU \\
+        \midrule
+        Hough Transform & Traditional   & 0.041 & 0.557 & 0.076 & 0.739$^{*}$ \\
+        SAM2            & Deep Learning & 0.000 & 0.000 & 0.000 & 0.000 \\
+        YOLOv11         & Deep Learning & 0.947 & 0.982 & 0.963 & 0.848 \\
+        \bottomrule
+        \multicolumn{6}{l}{\footnotesize $^{*}$Pixel-level IoU; not directly comparable to instance-level values.}
+    \end{tabular}
+\end{table}
+
+The Hough transform recovers roughly half of the fibers but at a precision of $0.041$, which is to say that it returns some twenty-three false detections for every true one. SAM2 recovered nothing at all under identical fine-tuning conditions, and the result is reported as it stands rather than interpreted, since a model returning metrics that are exactly zero is more readily explained by a failure of the fine-tuning than by any property of the task.
+
+YOLOv11 was adopted on the strength of a recall of $0.982$ and a precision of $0.947$. The recall is measured against the manually annotated ground truth, which contains the fibers a human annotator could see in the image, so it reports the fraction of \emph{visible} fibers the detector finds and not the fraction of \emph{present} fibers the imaging system reveals. 
+
+\subsection{Tracking Performance}
+\label{sec:tracking_performance}
+
+Tracking was evaluated over a window of 600 frames, which is the interval within which every fiber of the batch crosses the field of view of the camera. The window fixes the reference against which the tracking is judged: a tracker that recovered each fiber once, as a single unbroken trajectory, would issue exactly as many identities as there are fibers, and the cumulative count of identities normalized by the known fiber population would therefore approach unity at the end of the sequence. Any excess over unity is a fiber that was lost and reacquired under a new identity, and is a direct measure of the fragmentation of the trajectories. Two quantities are reported within this window: the instantaneous detection ratio, the fraction of the known fiber population segmented in a given frame, and the trajectory length, the number of consecutive frames over which a fiber identity is maintained (Table~\ref{tab:tracking_performance}).
+
+\begin{table}[htb]
+\centering
+\caption{PTV tracking performance across fiber loadings, evaluated over the 600-frame window within which every fiber crosses the field of view. The detection ratio is the instantaneous fraction of the fiber population segmented per frame; trajectory lengths are given in frames; ``complete'' denotes the fraction of tracks lasting $\geq 500$ frames, that is, spanning at least five sixths of the window.}
+\label{tab:tracking_performance}
+\begin{tabular}{
+    S[table-format=3.0]
+    S[table-format=1.2]
+    S[table-format=3.1]
+    S[table-format=3.0]
+    S[table-format=2.1]
+}
+\toprule
+{\textbf{Fibers}} & {\textbf{\makecell{Detection \\ ratio}}} & {\textbf{\makecell{Mean track \\ length}}} & {\textbf{Median}} & {\textbf{Complete [\%]}} \\
+\midrule
+ 25 & 0.64 & 197.6 & 96 & 18.8 \\
+100 & 0.35 & 116.0 & 58 & 5.7  \\
+200 & 0.32 & 140.9 & 72 & 5.9  \\
+400 & 0.33 &  96.0 & 50 & 1.6  \\
+800 & 0.38 &  67.8 & 41 & 0.6  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two quantities degrade in different ways, and the distinction between them governs how the data may be used. The detection ratio falls sharply between the sparsest loading and the next, from $0.64$ to $0.35$, and then holds roughly constant, between $0.32$ and $0.38$, over the remaining fourfold increase in the fiber count. Its level is set by three causes that operate at any loading: not every fiber lies within the field of view at a given moment, fibers inclined toward the optical axis present a reduced projection and are intermittently lost, and mutual occlusion removes a further share. Its flatness beyond the second loading indicates that these causes saturate, so the framework recovers about a third of the population at any instant almost irrespective of how many fibers that population contains.
+
+The trajectory statistics do not saturate. The mean track length falls from $197.6$ frames at 25 fibers to $67.8$ at 800, and the fraction of complete tracks collapses from $18.8\%$ to $0.6\%$, so that at the highest loading essentially no fiber is followed from its entry to its arrest. This is the central limitation of the measurement, and it is the reason a fiber cannot simply be tracked from the mold inlet to the beam: what the framework delivers is a sequence of short fragments, and the provenance of a fiber must be reconstructed by stitching them, as Section~\ref{sec:origin_mechanism} does.
+
+Figure~\ref{fig:ptv_tracking_performance}(a) reports the cumulative count of distinct identities against the unit reference established above, and it exceeds unity at every loading, which is the signature of fragmentation rather than of spurious detection: a tracker inventing objects that are not there would climb without bound, whereas one that merely breaks trajectories issues a bounded excess of identities over fibers. That the excess remains modest is therefore the evidence that the detections are real and the failures are of continuity. Figure~\ref{fig:ptv_tracking_performance}(b) confirms that the detection rate is stable throughout the sequence rather than degrading as the flow develops, so the fragmentation is not the accumulation of a drift.
+
+\begin{figure}[htb]
+    \centering
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Ilustraciones/Figure_cumulative_tracking_normalized.png}
+        \caption*{(a)}
+    \end{subfigure}
+    \hspace{0pt}
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Ilustraciones/Figure6a_temporal_evolution_smooth.png}
+        \caption*{(b)}
+    \end{subfigure}
+    \caption{PTV tracking performance across fiber loadings. (a) Cumulative number of distinct track identities over the 600-frame sequence, normalized by the known fiber count. Every fiber crosses the field of view within this window, so an ideal tracker would approach unity; values above it indicate trajectory fragmentation rather than spurious detection. (b) Number of fibers detected per frame, showing a detection rate that is stable in time at every loading.}
+    Source: Author's own elaboration.
+    \label{fig:ptv_tracking_performance}
+\end{figure}
+
+Fragmentation is one of two limitations of the measurement, and the second is inherent to its geometry rather than to the loading. The tracking recovers each fiber from a single camera, so it locates the fiber within the plane of the image but not its depth along the optical axis, and it measures the projection onto that plane of an orientation that is in general three-dimensional. A fiber inclined out of the plane appears shorter than it is and at a projected angle that is not the angle it holds in space, so the population reported in any cell is a projection of a three-dimensional arrangement onto two dimensions. This is not removed by any amount of training or by widening the tracking tolerances, since the information is absent from a single view and would require a second camera or a volumetric acquisition to recover. Its consequence for the order parameter is examined where the planar reduction of the orientation model is set out, in Appendix~\ref{ap:sec:planar}: the projection biases the measured alignment, and the bias has a definite sign, but it acts in the same direction at every dosage and therefore displaces the curves of the saturation law together rather than manufacturing a separation between them.
+
+Because the flow conditions a fiber experiences change markedly along its path through the mold, a fiber descending the vertical arm is subject to a different kinematic history than one settling at the beam outlet, a single domain-wide average would conflate regions of distinct behavior. The following section partitions the geometry into a fixed set of spatial zones that follow the sequence of flow conditions along the casting direction, so that the effect of fiber concentration and carrier rheology can be resolved locally rather than averaged across the entire domain.
+
+\section{Domain Zones}
+\label{sec:domain_zones}
+
+Every quantity reported hereafter is local. A fiber accumulates strain unevenly along its path, so the order parameter and the accumulated strain both vary across the mold, and an average over the whole domain would conflate regions in which the material has been strongly deformed with regions in which it has barely deformed at all. The partition into zones is what allows a single casting to supply a range of accumulated strains rather than a single value, and it is therefore not a convenience of presentation but the instrument through which the saturation law of Equation~\eqref{eq:saturation} is traced.
+
+Figure~\ref{fig:domain_zones} shows the partition, defined once and applied identically to every Carbopol formulation and fiber dosage. The L-shape is divided into three zones following the sequence of flow conditions along the casting path: the vertical arm Z1, where the flow is predominantly translational and the material advances largely as a plug; the elbow Z2, where the flow turns through ninety degrees and both the deformation and the vorticity reach their maxima; and the outlet Z3, where the flow passes from the L-shape into the beam. The beam is partitioned into a two-by-three grid of cells, R1C1 to R2C3, with the lower row adjacent to the outlet. The figure preserves the proportions of the mold, so the relative sizes of the zones are those they occupy in the experiment.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Ilustraciones/zones.png}
+    \caption{Spatial zones used throughout the analysis. The L-shape is partitioned into the vertical arm (Z1), the elbow (Z2), and the outlet (Z3); the beam is partitioned into a two-by-three grid of cells (R1C1--R2C3), with the lower row adjacent to the L-shape outlet. The figure is drawn to the proportions of the mold and is scaled uniformly, so relative dimensions are preserved.}
+    Source: Author's own elaboration.
+    \label{fig:domain_zones}
+\end{figure}
+
+Z1, Z3, and the beam cells follow from the physical boundaries of the mold, but the elbow does not: the rotation of the flow decays gradually into the adjoining straight sections rather than stopping at a wall, so Z2 has no natural geometric definition and must be given one. It was fixed by a sweep over the height and width of its bounding box, computing for each candidate the fraction of the total rotational content of the region it captures, using the fiber-free control of each matrix so that the zone is defined by the flow alone and not by the fibers whose behavior within it is to be measured. The adopted Z2 is the most compact box that captures the target fraction in both formulations simultaneously, so that a single definition serves the stiff and the soft matrix without favoring either.
+
+The filling is transient, so each zone passes through a sequence of regimes as the mold fills, and treating the whole filling time as one observation would average together periods of very different fiber dynamics. Three stages are distinguished within each zone: the onset, as the front arrives and the velocity rises from rest to its peak; the transition, as the flow decelerates sharply after that peak; and the quasi-steady stage, during which the flow settles for the remainder of the filling. The boundaries are located independently for each zone and each matrix, as described in the following section.
+
+\subsection{Flow Stages by Zone}
+\label{subsec:flow_stages_zone}
+
+The stage boundaries are read from the local velocity field rather than imposed globally, because the zones do not fill in unison: the vertical arm reaches its peak velocity while the beam is still empty, and the far end of the beam is arresting while the elbow is still yielding. A stage defined by the clock would therefore group together material in entirely different kinematic conditions, which is precisely what the partition is meant to avoid.
+
+The criterion is applied to the fiber-free control of each matrix, so that the stages are fixed by the carrier alone and not by the fibers whose behavior within them is to be measured. For each zone the median velocity magnitude across the measurement points is computed at every timestamp and smoothed with a centred moving average of $0.25\,\mathrm{s}$, and the peak is located as the global maximum of the smoothed series after the first $0.5\,\mathrm{s}$, which is excluded because it is dominated by the transient of the gate release rather than by the flow the analysis concerns. The three stages are then delimited as fractions of that local peak. The onset runs from the arrival of the front to the first instant at which the velocity falls below $60\%$ of the peak; the transition runs from there to the instant at which it falls below a second, lower fraction; and the quasi-steady stage occupies the remainder of the filling. Defining the boundaries as fractions of the local peak rather than as absolute velocities or fixed times is what allows a single criterion to serve a zone in which the material descends at some $40\,\mathrm{mm\,s^{-1}}$ and a cell in which it creeps forward at less than $2$.
+
+One parameter of that criterion is set separately for the two matrices, and the reason is physical rather than procedural. The lower threshold, which marks the entry into the quasi-steady stage, is placed at $15\%$ of the peak for Carbopol $0.2\%$ and at $30\%$ for Carbopol $0.5\%$. The stiffer gel carries a higher yield stress and arrests earlier, so its flow comes to rest at a residual velocity that remains a larger fraction of the peak it once reached, and a $15\%$ threshold would locate the onset of the quasi-steady stage beyond the point at which the material has already stopped moving. The $30\%$ threshold captures the same physical transition in that matrix that $15\%$ captures in the softer one, and the asymmetry of the two numbers is what keeps the stages comparable rather than what breaks their comparability.
+
+Two conventions complete the procedure. A minimum onset duration of $0.5\,\mathrm{s}$ is enforced, so that a zone whose velocity decays very rapidly is not assigned a degenerate first stage of a few frames. And a zone holding fewer than fifty valid control-case timestamps cannot resolve its own boundaries reliably, so it inherits them from the larger geometric region to which it belongs; such zones are marked with an asterisk in Figure~\ref{fig:flow_stages}. Zones whose velocity never falls below the lower threshold within the recorded window are assigned a quasi-steady stage extending to the end of that window.
+
+Figure~\ref{fig:flow_stages} shows the resulting segmentation, and one feature of it bears on everything that follows: the two matrices do not fill on the same clock. Carbopol $0.5\%$ takes roughly twice as long to reach the same state as Carbopol $0.2\%$, which is why the observation window of the former is $40\,\mathrm{s}$ against the $20\,\mathrm{s}$ of the latter, and it is a further reason why the stages are located as fractions of the local peak rather than at fixed times.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=1\textwidth]{Ilustraciones/flow_stages_gantt.png}
+    \caption{Flow stages by zone for the fiber-free control of each Carbopol matrix (Carbopol $0.2\%$, left; Carbopol $0.5\%$, right). Each horizontal bar is a zone, ordered from top to bottom along the downstream filling sequence, from the L-shape zones Z1--Z3 to the beam cells $\mathrm{r}i\mathrm{c}j$, and is segmented into the onset, transition and quasi-steady stages, shaded from light to dark within each matrix. Zones marked with an asterisk inherit their boundaries from their geometric region, too few control-case measurements being available to resolve them individually.}
+    Source: Author's own elaboration.
+    \label{fig:flow_stages}
+\end{figure}
+
+With the spatial zones and their flow stages established, the analysis can examine how the fiber content and the rheology of the carrier act within each zone-stage combination. The comparisons run across zones, stages, matrices and dosages, so a common statistical protocol is required if the effects reported in one are to be compared with those reported in another. The following section defines the quantities measured, the estimators applied to them, and the thresholds that separate a meaningful effect from noise.
+
+\section{Analysis Metrics and Significance Criteria}
+\label{sec:analysis_metrics}
+
+This section fixes, the quantities that describe the flow and the fibers, the estimators used to test them, and the thresholds that separate a meaningful effect from noise. Two questions recur in every section that follows: whether the rheology of the carrier affects a given quantity, and whether the fiber content does. Both are answered with a common protocol, so that the effect sizes reported across zones, stages, matrices, and variables are directly comparable.
+
+\subsection{Measured Quantities}
+\label{subsec:measured_quantities}
+
+The fluid is measured with PIV and described in an Eulerian frame, through the speed $|\mathbf{u}| = \sqrt{u^2 + v^2}$ and the vorticity magnitude $|\zeta|$, with $\zeta = \partial v/\partial x - \partial u/\partial y$ the out-of-plane component of $\nabla\times\mathbf{u}$. The symbol $\zeta$ is reserved for the fluid so as not to collide with the fiber angular velocity $\omega$, since both are rotation rates.
+
+The fibers are measured with PTV and described in a Lagrangian frame, through the fiber speed $|\mathbf{v}|$ and the angular velocity $\omega$ of the fiber axis. Three further descriptors summarize the state of the population within a zone, all defined in Section~\ref{subsec:order_dispersion_metrics}: the order parameter $\eta_1 = |\langle e^{i2\theta}\rangle|$, which measures how aligned the fibers are; the angular deviation $\delta$, which measures the misalignment of each fiber from the director of its zone, so that a rise in $\delta$ signals a loss of local order; and the dispersion index $\Lambda$, which compares the radius of gyration of the fiber centroids with that of a uniform arrangement over the same cell. Table~\ref{tab:metrics_overview} collects them.
+
+The order parameter and the angular deviation describe the same state from opposite ends, and the distinction matters for reading what follows. The order parameter is a property of the population, computed as a single number from all the fibers of a cell, so it is the natural response when the question concerns the degree of alignment a cell has reached. The angular deviation is a property of each fiber, so it supplies one observation per fiber rather than one per cell, and it is the natural response when the question requires a test with enough degrees of freedom to be resolved within a single cell. A rise in $\delta$ and a fall in $\eta_1$ describe the same physical event, namely a loss of order.
+
+\begin{table}[htb]
+\centering
+\caption{Quantities used throughout the analysis.}
+\label{tab:metrics_overview}
+\small
+\begin{tabular}{c l c p{4.6cm}}
+\toprule
+\textbf{Symbol} & \textbf{Quantity} & \textbf{Phase} & \textbf{Range and meaning} \\
+\midrule
+$|\mathbf{u}|$   & Fluid speed            & PIV & $\geq 0$ \\
+$|\zeta|$        & Fluid vorticity        & PIV & $\geq 0$; local rotation rate of the fluid \\
+$|\mathbf{v}|$   & Fiber speed            & PTV & $\geq 0$ \\
+$\omega$         & Fiber angular velocity & PTV & Rotation rate of the fiber axis \\
+$\hat{\eta}_1$   & Orientation order      & PTV & $0$ isotropic $\rightarrow$ $1$ fully aligned \\
+$\delta$         & Angular deviation      & PTV & $[0^\circ, 90^\circ]$; misalignment from the director \\
+$\Lambda$        & Spatial dispersion     & PTV & ${<}1$ clustered; $1$ uniform; ${>}1$ over-dispersed \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Effect Size}
+\label{subsec:stat_protocol}
+
+The filling is transient, so the effect of a factor cannot be read from a simple mean: the same zone passes through very different flow conditions as the mold fills. Every test is therefore an Analysis of Covariance with time as a continuous covariate, so that the shared temporal trend is removed before the factor of interest, the fiber content or the matrix, is evaluated. The strength of the factor is reported as the partial eta squared,
+\begin{equation}
+    \eta^2_p = \frac{SS_{\text{factor}}}{SS_{\text{factor}} + SS_{\text{error}}},
+    \label{eq:eta2}
+\end{equation}
+the share of variance the factor explains once the variance attributable to the other terms has been removed. Unlike the ordinary eta squared, whose denominator is the total variance, the partial form does not shrink as further factors are added, which is what makes the effect sizes of different models comparable. It is written simply $\eta^2$ below.
+
+The effect size answers how large an effect is, not whether it is distinguishable from zero, and the two questions are settled by separate numbers: the $p$ value of the ANCOVA term at $\alpha = 0.05$ for the second, and the bands of Table~\ref{tab:eta2_bands} for the first \cite{cohen1988}. A relevance threshold of $\eta^2 \geq 0.02$ is adopted throughout, placed just above Cohen's small-effect boundary so that it acts as a noise floor: values below it are reported but not interpreted, however small their $p$ value. The threshold guards against a specific failure. Most tests below are run on the populated zones, where the observations number in the hundreds or thousands, so the standard error is minute and an effect explaining less than one percent of the variance is still flagged as significant; the threshold is what keeps such an effect from being read as a result.
+
+The opposite failure occurs where the data are sparse, and is guarded against separately. The distal cells of the beam, and every cell of the stiffer matrix beyond the second column, hold too few fibers to support a test, and a fluctuation computed over a few dozen observations can return a large effect size on a $p$ value that establishes nothing. Such cells are not reported: the tables of Appendix~\ref{ap:ancova} are restricted, in each matrix, to the zones the flow actually reaches, a zone being retained only where the carrier establishes a resolved velocity field and a countable population of fibers is tracked.
+
+\begin{table}[htb]
+\centering
+\caption{Interpretation bands for the partial eta squared, after Cohen, and the thresholds adopted in this work. The relevance threshold sits just above the small-effect boundary; the grading thresholds span the range observed in this dataset and do not mark new statistical categories.}
+\label{tab:eta2_bands}
+\begin{tabular}{l l l}
+\toprule
+\textbf{$\eta^2$} & \textbf{Cohen} & \textbf{Used in this work} \\
+\midrule
+$< 0.01$       & negligible & below the noise floor \\
+$0.01$--$0.06$ & small      & $\geq 0.02$: relevance threshold \\
+$0.06$--$0.14$ & medium     & $\geq 0.10$: moderate \\
+$\geq 0.14$    & large      & $\geq 0.30$: strong \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The Sampling Control}
+\label{subsec:dose_response_method}
+
+One control is applied on top of the effect size wherever the fiber content is the factor, and it is not optional, because the measurement and the hypothesis push the same quantity in the same direction.
+
+The detection efficiency falls with the loading (Section~\ref{subsec:ptv_tracking_performance}), so a cell of a richer mix is described by a smaller sample of fibers than the same cell of a leaner one. The order parameter carries a finite-sample bias that falls as the sample grows, $\mathbb{E}[\eta_1^2] \simeq 1/n$ for a population of $n$ tracked fibers drawn from an isotropic distribution, so a cell holding fewer fibers returns a higher spurious order. The bias therefore acts against the hypothesis at high dosage and would, if uncorrected, mask the effect rather than manufacture it; but the bias also varies from cell to cell with the count, and an uncorrected comparison across dosages would confound the physical trend with the sampling. Two measures address this. The order parameter is reported throughout in its debiased form, obtained by subtracting the leading term of the finite-sample bias,
+\begin{equation}
+    \hat{\eta}_1^2 = \frac{n\,\eta_1^2 - 1}{n - 1},
+    \label{eq:eta_debiased_meth}
+\end{equation}
+which is unbiased to leading order for an isotropic population and reduces to $\eta_1$ as the count $n$ grows. And where a trend with the dosage is claimed, the tracked fibers are bootstrap-resampled to an equal count across the three levels and the trend is retained only if it survives in the majority of resamples; a trend that does not survive is an artifact of unequal sampling and not a physical effect.
+
+\section{PIV and PTV Global Analysis}
+
+This section characterises the first-order effects of carrier rheology, mold geometry, and fiber concentration on the multiphase flow, before the influence of each variable is isolated within specific zones and flow stages. The Eulerian PIV fields describe how the fluid velocity and vorticity respond to rheology and fiber loading across the full domain, while the Lagrangian PTV data describe how the fibers themselves move and orient. Read together, the two perspectives address a single question that organises the rest of the chapter: what effect fiber concentration has on the flow of the suspension, and through which of its components that effect is exerted.
+
+\subsection{PIV Measurement Error}
+\label{subsec:piv_error_results}
+
+Table~\ref{tab:piv_error} summarises the total relative error for each camera and Carbopol concentration. The sub-pixel displacement error dominates in all cases, so the relative uncertainty is highest where mean velocities are lowest: Camera~3 reaches $36.2\%$ for Carbopol~0.2\%, attributable to light-sheet attenuation by the suspended fibers across the full mold width, while Camera~4 achieves the lowest uncertainty ($10.0\%$) owing to the highest mean speed in the dataset. These figures bound the confidence of the velocity comparisons that follow and are consistent with the laminar, low-speed character of the flow.
+
+\begin{table}[htb]
+\centering
+\caption{PIV total relative error by camera and Carbopol concentration. Percentage errors are relative to the mean flow speed $\bar{u}$.}
+\label{tab:piv_error}
+\begin{tabular}{
+    c
+    c
+    S[table-format=2.1]
+    S[table-format=2.1]
+}
+\toprule
+\textbf{Camera} & \textbf{Carbopol [\%]} & {$\bar{u}$ [mm\,s$^{-1}$]} & {$\delta u_\mathrm{total}$ [\%]} \\
+\midrule
+1 & 0.2 & 27.7 & 10.6 \\
+1 & 0.5 &  6.1 & 14.8 \\
+2 & 0.2 & 12.6 & 21.8 \\
+2 & 0.5 &  2.4 & 13.3 \\
+3 & 0.2 &  9.4 & 36.2 \\
+3 & 0.5 &  1.7 & 16.1 \\
+4 & 0.2 & 39.5 & 10.0 \\
+4 & 0.5 & 15.0 & 11.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{PIV Results}
+\label{subsec:piv_results}
+
+The Eulerian field is examined for the effect of the fiber content on two quantities: the fluid speed and the vorticity magnitude. An Analysis of Covariance with time as a covariate was run for each zone and flow stage, reporting the effect of the fiber content as the partial eta squared against the relevance threshold of Section~\ref{sec:analysis_metrics}. Table~\ref{tab:piv_ancova_summary} summarizes the outcome by reporting, for each variable and stage, the largest effect found anywhere in the domain together with the zone in which it is found; the effect in every zone is given in Appendix~\ref{ap:ancova:piv}.
+
+\begin{table}[htb]
+\centering
+\caption{Effect of fiber content on the two Eulerian variables, by flow stage and matrix. Cells report the peak $\eta^{2}$ across all spatial zones, with the zone of maximum effect in parentheses. The bottom rows report $\eta^{2}$ computed over the pooled domain. $^{*}$~$\eta^{2} \geq 0.02$;\; $^{**}$~$\eta^{2} \geq 0.10$;\; $^{***}$~$\eta^{2} \geq 0.30$.}
+\label{tab:piv_ancova_summary}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{l l l l l}
+\toprule
+ & & \multicolumn{3}{c}{\textbf{Peak} $\boldsymbol{\eta^{2}}$ \textbf{(zone)}} \\
+\cmidrule(lr){3-5}
+\textbf{Carbopol} & \textbf{Variable}
+  & \textbf{Onset} & \textbf{Transition} & \textbf{Quasi-steady} \\
+\midrule
+\multirow{2}{*}{0.2\,\%}
+  & $|\mathbf{u}|$
+    & 0.165$^{**}$ (R1C1)
+    & 0.102$^{**}$ (Z2)
+    & 0.049$^{*}$ (Z2) \\
+  & $|\zeta|$
+    & 0.283$^{**}$ (Z1)
+    & 0.228$^{**}$ (Z1)
+    & 0.061$^{*}$ (R2C3) \\
+\midrule
+\multirow{2}{*}{0.5\,\%}
+  & $|\mathbf{u}|$
+    & 0.292$^{**}$ (Z2)
+    & 0.434$^{***}$ (Z2)
+    & 0.525$^{***}$ (R1C1) \\
+  & $|\zeta|$
+    & 0.094$^{*}$ (Z3)
+    & 0.095$^{*}$ (Z3)
+    & 0.160$^{**}$ (R2C2) \\
+\midrule
+\multirow{2}{*}{\shortstack[l]{0.2\,\%\\(pooled)}}
+  & $|\mathbf{u}|$ & 0.002 & 0.004 & 0.005 \\
+  & $|\zeta|$      & 0.000 & 0.000 & 0.001 \\
+\midrule
+\multirow{2}{*}{\shortstack[l]{0.5\,\%\\(pooled)}}
+  & $|\mathbf{u}|$ & 0.007 & 0.004 & 0.008 \\
+  & $|\zeta|$      & 0.001 & 0.001 & 0.003 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The fluid slows as the fiber content rises, in both matrices and at every stage, which is what the added hydrodynamic resistance of the fibers would produce. The effect size of Equation~\eqref{eq:eta2} gives only the magnitude of this response, not its sign, so the direction is read from the velocity fields of Figure~\ref{fig:transition_lineal_velocity_piv}. Where the effect concentrates it is strong, reaching $\eta^{2} = 0.525$ in the cell R1C1 of the stiffer matrix. The pooled rows of Table~\ref{tab:piv_ancova_summary} look much smaller, but they do not contradict this. Pooling averages the whole domain at once, and the domain contains regions as different as a plug descending the arm and a nearly arrested cell of the beam; that spread is far larger than the effect of the fibers, so it dominates the pooled figure and drives it toward zero. The pooled value therefore measures how small the fiber effect is next to the spatial variation of the flow, which is a property of the geometry and not of the fibers. The zonal values are the ones that answer the question, and they show the fibers slowing the carrier wherever it moves.
+
+The vorticity behaves differently. Where the speed responds most strongly, in the stiffer matrix, the vorticity responds least: the effect on $|\mathbf{u}|$ rises to $0.525$ while the effect on $|\zeta|$ never exceeds $0.160$ anywhere in that matrix (Figure~\ref{fig:transition_vort_piv}). The rotational field of the carrier is therefore largely indifferent to how many fibers it contains, even where its translational field is not.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=1\textwidth]{Ilustraciones/ENT_piv_speed.png}
+    \caption{Spatial distribution of $|\mathbf{u}|$ across zones and fiber contents during the transition stage, for Carbopol~0.2\% (top) and 0.5\% (bottom).}
+    Source: Author's own elaboration.
+    \label{fig:transition_lineal_velocity_piv}
+\end{figure}
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=1\textwidth]{Ilustraciones/ENT_piv_vort.png}
+    \caption{Spatial distribution of $|\zeta|$ across zones and fiber contents during the transition stage, for Carbopol~0.2\% (top) and 0.5\% (bottom).}
+    Source: Author's own elaboration.
+    \label{fig:transition_vort_piv}
+\end{figure}
+
+The two matrices channel the effect differently, and the difference follows from their resistance to yielding. Carbopol~0.2\% yields readily across most of the domain, so its translational field is set by gravity and is comparatively insensitive to the loading, and the fibers perturb instead the local rotation, which is why its largest effects appear in the vorticity of the upper arm where the descending flow first develops. Carbopol~0.5\% operates closer to its yield threshold over wider regions and sustains larger plugs, so that adding fibers raises the effective consistency enough to shift whole regions between the yielded and the arrested state, and thereby to alter the local advance velocity itself. In the compliant matrix the fibers modulate the rotation; in the stiff one they act on the transport.
+
+This velocity reduction has a consequence for how the Lagrangian results of the following sections must be read. Because a slower flow accumulates strain more slowly, a richer mix arrives at a given point of the mold having been deformed less than a leaner one, so two mixes compared at the same \emph{position} are not compared at the same strain. Reading fiber orientation against position would then mix two effects that ought to be kept apart: the action of the fibers on their own alignment, and the smaller amount of deformation a richer mix has undergone by that point. This is why Chapter~\ref{chap:saturation_test} reports the orientation against the accumulated shear strain of Equation~\eqref{eq:accumulated_strain}, computed for each run from its own velocity field, rather than against position in the mold.
+
+\subsubsection{PIV Reproducibility}
+\label{subsubsec:piv_reproducibility}
+
+The fiber-free mixtures are the only ones recorded twice with PIV, so they are the only ones on which the repeatability of the measurement can be assessed, and the assessment matters because it bounds what the concentration effects reported above are worth. An ANCOVA of the form \textit{var}~$\sim t + C(\text{take})$ was fitted to each cell, testing whether two acquisitions of the same batch yield distinguishable fields once their shared temporal trend has been removed.
+
+The two matrices differ sharply. Carbopol~0.2\% is highly reproducible, with relevant differences in only about $15\%$ of cells. Carbopol~0.5\% is markedly less so, its vorticity differing between takes in $44\%$ of cells and its speed in $28\%$, which is consistent with the greater sensitivity of a stiffer gel to its shear history and to the manner in which the plug releases. The asymmetry qualifies the interpretation of the concentration effects in the stiffer matrix. 
+
+\subsection{PTV Tracking Efficiency at High Concentration}
+\label{subsec:ptv_tracking_performance}
+
+The tracking efficiency of the experimental campaign is reported separately from that of the validation tests of Section~\ref{sec:tracking_performance}, and the two are not the same quantity. The validation measured the instantaneous detection ratio in a device holding a known and small number of fibers, between 25 and 800, and it established the level at which the framework operates. The efficiency reported here is the fraction of the fibers expected within the field of view that are recovered during the quasi-steady window of an actual run, at the dosages of the campaign, and it establishes how large a sample the analysis of that run is computed on. Table~\ref{tab:ptv_efficiency} gives it.
+
+\begin{table}[htb]
+\centering
+\caption{PTV tracking efficiency by nominal fiber concentration and Carbopol matrix, computed as the ratio of detected to expected fibers within the field of view during the quasi-steady window.}
+\label{tab:ptv_efficiency}
+\begin{tabular}{
+    c
+    S[table-format=4]
+    S[table-format=3.1]
+    S[table-format=2.1]
+}
+\toprule
+\textbf{Carbopol} & {\textbf{Nominal $N$}} & {\textbf{Detected fibers}} & {\textbf{Efficiency [\%]}} \\
+\midrule
+0.2\,\% & 750  & 162.5 & 29.7 \\
+0.2\,\% & 1500 & 191.7 & 17.5 \\
+0.2\,\% & 3000 & 168.7 & 7.7 \\
+\midrule
+0.5\,\% & 750  & 227.6 & 41.6 \\
+0.5\,\% & 1500 & 264.1 & 24.1 \\
+0.5\,\% & 3000 & 244.7 & 11.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The efficiency falls with the concentration in both matrices, from roughly $30$ to $42\%$ at the lowest loading to below $12\%$ at the highest. Three compounding effects account for this, as anticipated in Section~\ref{subsubsec:detection}: inter-fiber occlusion increases as more fibers share the imaged volume, the higher density of candidate detections raises the linking ambiguity of the tracking filter, and the illumination reaching each fiber degrades as denser populations attenuate the incident light. 
+
+The stiffer matrix is tracked more efficiently than the softer one at every dosage, by a margin of some ten percentage points. The flow it carries is slower, so the fibers travel a shorter distance between analyzed frames and the linking is correspondingly less ambiguous, and the material spreads less, so a larger share of the population remains within the field of view. This is a property of the measurement and not of the suspension, and it is one reason the two matrices are never compared through the number of fibers recovered from them.
+
+The declining efficiency is a limitation the analysis must control for, since the fibers recovered at high concentration are a smaller and not a random sample of the population; that control is the resampling of Section~\ref{subsec:dose_response_method}, and it is applied wherever a trend with the dosage is claimed.
+
+\subsection{PTV Results}
+\label{subsec:ptv_results}
+
+The same protocol from Section~\ref{subsec:piv_results} was applied to the three Lagrangian variables, the fiber speed $|\mathbf{v}|$, the angular velocity $\omega$, and the orientation order $\eta_{1}$. Table~\ref{tab:ancova_summary} summarizes the outcome, and the effect in every zone is given in Appendix~\ref{ap:ancova:ptv}.
+
+\begin{table}[htb]
+\centering
+\caption{Effect of fiber content on the three Lagrangian variables, by flow stage and matrix. Cells report the peak $\eta^{2}$ across all spatial zones, with the zone of maximum effect in parentheses. The bottom rows report $\eta^{2}$ computed over the pooled domain. $^{*}$~$\eta^{2} \geq 0.02$;\; $^{**}$~$\eta^{2} \geq 0.10$;\; $^{***}$~$\eta^{2} \geq 0.30$.}
+\label{tab:ancova_summary}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{l l l l l}
+\toprule
+ & & \multicolumn{3}{c}{\textbf{Peak} $\boldsymbol{\eta^{2}}$ \textbf{(zone)}} \\
+\cmidrule(lr){3-5}
+\textbf{Carbopol} & \textbf{Variable}
+  & \textbf{Onset} & \textbf{Transition} & \textbf{Quasi-steady} \\
+\midrule
+\multirow{3}{*}{0.2\,\%}
+  & $|\mathbf{v}|$
+    & 0.165$^{**}$ (R2C2)
+    & 0.279$^{**}$ (Z1)
+    & 0.396$^{***}$ (R2C3) \\
+  & $|\omega|$
+    & 0.426$^{***}$ (Z1)
+    & 0.502$^{***}$ (Z1)
+    & 0.358$^{***}$ (R2C2) \\
+  & $\eta_{1}$
+    & 0.284$^{**}$ (Z2)
+    & 0.161$^{**}$ (R2C1)
+    & 0.713$^{***}$ (R2C1) \\
+\midrule
+\multirow{3}{*}{0.5\,\%}
+  & $|\mathbf{v}|$
+    & 0.161$^{**}$ (Z1)
+    & 0.091$^{*}$ (Z1)
+    & 0.368$^{***}$ (R2C1) \\
+  & $|\omega|$
+    & 0.333$^{***}$ (Z1)
+    & 0.327$^{***}$ (Z1)
+    & 0.430$^{***}$ (R2C1) \\
+  & $\eta_{1}$
+    & 0.407$^{***}$ (Z1)
+    & 0.523$^{***}$ (R2C1)
+    & 0.384$^{***}$ (Z2) \\
+\midrule
+\multirow{3}{*}{\shortstack[l]{0.2\,\%\\(pooled)}}
+  & $|\mathbf{v}|$ & 0.001       & 0.032$^{*}$ & 0.022$^{*}$ \\
+  & $|\omega|$     & 0.051$^{*}$ & 0.050$^{*}$ & 0.062$^{*}$ \\
+  & $\eta_{1}$     & 0.017       & 0.000       & 0.045$^{*}$ \\
+\midrule
+\multirow{3}{*}{\shortstack[l]{0.5\,\%\\(pooled)}}
+  & $|\mathbf{v}|$ & 0.006       & 0.005       & 0.007        \\
+  & $|\omega|$     & 0.039$^{*}$ & 0.050$^{*}$ & 0.110$^{**}$ \\
+  & $\eta_{1}$     & 0.035$^{*}$ & 0.028$^{*}$ & 0.009        \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The angular velocity is the variable most consistently modulated by the fiber content. It carries a relevant effect in nearly every zone and stage, reaching $\eta^{2} = 0.502$ in the vertical arm of the softer matrix during the transition and $\eta^{2} = 0.430$ in the cell R2C1 of the stiffer matrix once the flow has settled. It is also the only variable whose pooled effect survives the relevance threshold at every stage and in both matrices, which is to say that the fiber content raises the rotation of the fibers not merely in particular regions but across the domain as a whole. The orientation order climbs higher still where it climbs at all, to $\eta^{2} = 0.713$ in the cell R2C1 of the softer matrix in the quasi-steady stage, which is the single largest response recorded anywhere in the dataset, but it does not survive the pooling, and neither does the fiber speed: the speed vanishes when pooled in the stiffer matrix and the order parameter does so in the quasi-steady stage of the same matrix (Figures~\ref{fig:transition_lineal_velocity_ptv} to~\ref{fig:transition_eta1_ptv}).
+
+This rotation does not track the rotation of the carrier. The PIV of Section~\ref{subsec:piv_results} showed the vorticity to be largely indifferent to the fiber content, with a pooled $\eta^{2}$ never exceeding $0.003$, whereas the pooled effect on the fiber angular velocity reaches $0.110$, a difference of more than an order of magnitude. The two rotation rates therefore respond to the fiber content on entirely different scales, and a fiber rotation supplied by the turning of the fluid would require the fluid to turn faster as fibers are added, which it does not. The additional rotation is not inherited from the carrier, and its magnitude grows with the fiber content.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=1\textwidth]{Ilustraciones/ENT_ptv_speed.png}
+    \caption{Spatial distribution of the fiber speed $|\mathbf{v}|$ across zones and fiber contents during the transition stage, for Carbopol~0.2\% (top) and 0.5\% (bottom).}
+    Source: Author's own elaboration.
+    \label{fig:transition_lineal_velocity_ptv}
+\end{figure}
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=1\textwidth]{Ilustraciones/ENT_ptv_omega.png}
+    \caption{Spatial distribution of the fiber angular velocity $|\omega|$ across zones and fiber contents during the transition stage, for Carbopol~0.2\% (top) and 0.5\% (bottom).}
+    Source: Author's own elaboration.
+    \label{fig:transition_angular_velocity_ptv}
+\end{figure}
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=1\textwidth]{Ilustraciones/ENT_ptv_eta1.png}
+    \caption{Spatial distribution of the orientation order $\eta_{1}$ across zones and fiber contents during the transition stage, for Carbopol~0.2\% (top) and 0.5\% (bottom).}
+    Source: Author's own elaboration.
+    \label{fig:transition_eta1_ptv}
+\end{figure}
+
+One feature of Figure~\ref{fig:transition_lineal_velocity_ptv} requires care. The fiber speed rises with the fiber content, which is the opposite of the fall the PIV records in the fluid speed of the same runs. Taken at face value this would have the fibers moving faster than the fluid that carries them, which cannot hold for particles that follow the flow passively, so the discrepancy is instrumental and not physical. The two techniques do not sample the same material. The PIV resolves the single plane lit by the laser sheet, whereas the PTV recovers fibers through the whole depth of the mold without resolving where in that depth each one lies, so the fibers are drawn in part from regions the velocity field never measures, including the faster core. The two speeds therefore cannot be compared directly, and the fiber speed is reported here only as a relative quantity across dosages within the PTV data itself. Whether the fibers lead or lag the fluid, and by how much, is a question the present measurement cannot settle, since it would require the velocity of the fluid and the velocity of the fiber at the same point and the same depth, which only a three-dimensional measurement or the CFD-DEM simulation the experiment is built to validate can supply. Establishing the true velocity coupling between the phases is accordingly left to that simulation.
+
+\subsection{Discussion}
+\label{subsec:global_discussion}
+
+Three patterns emerge from the Eulerian and Lagrangian analyses together.
+
+The first concerns the scale at which the fiber content acts. Within a single zone its effect is large, reaching $\eta^{2} = 0.525$ on the fluid speed and $0.713$ on the orientation order of the fibers. Averaged over the whole domain it nearly vanishes. The two figures do not conflict, because the domain spans conditions as different as a plug descending the arm and a nearly arrested cell of the beam, and that variation is far larger than the effect of the fibers, so it dominates the average and drives it toward zero. The effect of the fiber content is thus regional, concentrated where the geometry forces a change in the flow, and a measurement averaged over the domain would miss it.
+
+The second is a decoupling between the rotation of the fluid and the rotation of the fibers. The fiber content leaves the vorticity of the carrier almost untouched, with a pooled $\eta^{2}$ below $0.003$ in both matrices, while raising the angular velocity of the fibers by a pooled $\eta^{2}$ of up to $0.110$, a difference of more than an order of magnitude between two quantities that are both rotation rates measured on the same flow. The fibers turn faster as their number grows, and the fluid that carries them does not. This is the central observation of the global analysis, and it locates the additional rotation outside the mean flow.
+
+The third concerns the two matrices, which do not respond alike. In Carbopol~0.2\% the fiber content acts chiefly on the rotational field, its largest Eulerian effect falling on the vorticity of the vertical arm; in Carbopol~0.5\% it acts chiefly on the translational field, its largest effect falling on the speed at the elbow and in the first cells of the beam. The stiffer matrix operates closer to its yield threshold over wider regions, so an increment in effective consistency shifts whole regions between the yielded and the arrested state and alters the local advance velocity, whereas the softer matrix, which yields readily, has a translational field set by gravity and comparatively insensitive to the loading. The rheology therefore does not determine whether the fibers perturb the flow, but which component of it they perturb.
+
+Taken together, these results establish that the fiber content is not a negligible parameter of the filling: it slows the carrier, it raises the rotation of the fibers, and it does both regionally rather than uniformly. What they leave open is what survives. The quantities examined so far are instantaneous, and an elevated rotation during filling does not by itself imply an altered orientation once the material has come to rest. The following section examines the final state of the fiber population, and relates it to the deformation the flow accumulated before the material arrested.
+
+\section{Fiber's Final State Analysis}
+\label{sec:final_state}
+
+This section measures the state the fibers settle into once motion has ceased. The orientation and the spatial arrangement of the population are recorded after the material has arrested, and the analysis is descriptive: it establishes which factors govern the final state, while the deformation that produces it is taken up in Chapter~\ref{chap:saturation_test}. The descriptors of every populated cell, the tests reported in summary below, and photographs of the arrested elements for every dosage and both matrices are given in Appendix~\ref{ap:final_state}.
+
+\subsection{Hierarchy of Factors}
+\label{subsec:final_state_global}
+
+An Analysis of Covariance was performed with the final zone, the rheological matrix, and the fiber content as predictors of the angular deviation $\delta$ and the dispersion index $\Lambda$. The angular deviation replaces the order parameter here for the reason given in Section~\ref{subsec:measured_quantities}: $\delta$ supplies one observation per fiber and so admits a test within a single cell, whereas $\eta_1$ supplies one per cell. The two are inverse descriptions of the same state, so a rise in the effect on $\delta$ is a loss of order; the figures report $\eta_1$ because it is the quantity the saturation law predicts. Table~\ref{tab:final_state_hierarchy} reports the result.
+
+\begin{table}[htb]
+\centering
+\caption{Effect size $\eta^{2}$ of the principal determinants of the fiber final state, from the global Analysis of Covariance over the pooled domain. The relevance threshold of Section~\ref{sec:analysis_metrics} is $\eta^{2} = 0.02$.}
+\label{tab:final_state_hierarchy}
+\begin{tabular}{l S[table-format=1.4] S[table-format=1.4]}
+\toprule
+\textbf{Factor} & {\textbf{$\eta^{2}$ orientation ($\delta$)}} & {\textbf{$\eta^{2}$ dispersion ($\Lambda$)}} \\
+\midrule
+Final zone (geometry) & 0.0310 & 0.1880 \\
+Rheological matrix    & 0.0014 & 0.0290 \\
+Fiber content         & 0.0007 & 0.0001 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The hierarchy is unambiguous and is the same for both responses. The zone in which a fiber comes to rest dominates, exceeding every other factor by at least a factor of six and, for the orientation, by more than twenty. The matrix is second, and is the only other factor to cross the relevance threshold, which it does for the dispersion alone. The fiber content, pooled over the dataset, is negligible for both. The pooled figure understates it, however, for the reason given in Section~\ref{subsec:global_discussion}: an influence confined to a few zones is averaged away when the domain is pooled, and Section~\ref{subsec:final_state_isolated_N} therefore repeats the test within each matrix.
+
+Figures~\ref{fig:t1_orientacion} and~\ref{fig:t2_dispersion} show the hierarchy cell by cell. The variation is between cells and between matrices more than between dosages: the bars of the two matrices sit at clearly different levels within most cells, while the three bars of a single matrix, which differ only in fiber content, stay closer together.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=1\textwidth]{Ilustraciones/A11_viga_carbopol_eta1.png}
+    \caption{Final orientation order parameter $\eta_1$ in each beam cell, grouped by fiber content $N$ and rheological matrix (blue tones: Carbopol~0.2\%; orange tones: Carbopol~0.5\%). Error bars span one standard deviation across the fibers of each group; a colour missing from a cell indicates that no fibers of that matrix were tracked there.}
+    Source: Author's own elaboration.
+    \label{fig:t1_orientacion}
+\end{figure}
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=1\textwidth]{Ilustraciones/A12_viga_carbopol_dispersion.png}
+    \caption{Final centroid dispersion index $\Lambda$ in each beam cell, grouped by fiber content $N$ and rheological matrix, with the same colour convention as Figure~\ref{fig:t1_orientacion}. The dotted line marks $\Lambda = 1$, the value of a spatially uniform arrangement; lower values indicate clustering. Error bars span one standard deviation across the fibers of each group.}
+    Source: Author's own elaboration.
+    \label{fig:t2_dispersion}
+\end{figure}
+
+Within the beam, the spatial dispersion is governed by the rheology. Carbopol~0.2\% reaches $\Lambda$ at or slightly above the uniform value in the cells of the lower row, R2C1 and R2C2, whereas Carbopol~0.5\% remains below unity in every populated cell, and within the beam the fiber content moves neither. The contrast follows from how each matrix arrests. The stiffer gel stops flowing while still advancing and locks the fibers wherever they happen to be, preserving whatever clustering they carried out of the L-shape. The softer gel keeps flowing for longer, so the fibers are carried and rearranged more completely before the material sets, and the widening flow spreads them slightly past a uniform arrangement, pushing $\Lambda$ above one. That value is not an artifact: it indicates fibers sitting closer to the cell boundaries than a uniform set would.
+
+The vertical arm is the exception, and it is stated rather than folded into the general conclusion. In Z1, and in the softer matrix alone, the fiber content carries an effect on the dispersion of $\eta^{2} = 0.302$ with $p = 0.003$, the largest effect the fiber content exerts on any quantity anywhere in this dataset, and it is not compatible with the statement that the arrangement of the centroids is a matter of rheology alone (Appendix~\ref{ap:final:spatial}). Z1 is also the only zone in which the rheological effect on the dispersion reverses sign with the dosage. It is the zone in which the material descends before it has begun to spread, in which the fibers are still arranged much as they were introduced, so it is the region in which the initial distribution is least modified by the flow. Whether the effect measured there describes the deposition or the introduction is not settled by these data, and the claim that the reinforcement is distributed by the rheology and not by its own quantity is therefore made of the beam, where the element is cast, and not of the arm through which it passes on the way.
+
+\subsection{Isolated Effect of Fiber Content}
+\label{subsec:final_state_isolated_N}
+
+The negligible pooled effect of Table~\ref{tab:final_state_hierarchy} does not establish that the fiber content is irrelevant, since geometry is an order of magnitude stronger and an influence confined to a few zones is averaged away when the dataset is pooled. The Analysis of Covariance was therefore repeated separately within each matrix, with the final zone retained as a covariate, so that the effect of the fiber content is measured net of the dominant geometric one. Table~\ref{tab:net_n_effect} reports the outcome.
+
+\begin{table}[htb]
+\centering
+\caption{Net effect of fiber content on the final state, isolated from the geometric effect within each rheological matrix. The relevance threshold of Section~\ref{sec:analysis_metrics} is $\eta^{2} = 0.02$, which neither orientation entry reaches.}
+\label{tab:net_n_effect}
+\begin{tabular}{l S[table-format=1.4] l S[table-format=1.4] l}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Orientation ($\delta$)}} & \multicolumn{2}{c}{\textbf{Dispersion ($\Lambda$)}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\textbf{Carbopol} & {$\eta^{2}$} & {$p$} & {$\eta^{2}$} & {$p$} \\
+\midrule
+0.2\,\% (soft)  & 0.0083 & {$4 \times 10^{-5}$} & 0.0003 & {n.s.} \\
+0.5\,\% (stiff) & 0.0041 & {0.017}              & 0.0000 & {n.s.} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two responses separate. The dispersion does not respond to the fiber content within either matrix: no significant effect, and an effect size indistinguishable from zero. The orientation does respond. The effect grows by an order of magnitude over its pooled value and is significant in both matrices, and the angular deviation rises with the fiber content at fixed rheology, which is to say that the fibers align less well as their number grows. The trend survives the resampling control of Section~\ref{subsec:dose_response_method}, so it is not an artifact of the unequal detection statistics.
+
+This effect must be read in two respects, one of size and one of significance, and the two do not point the same way. Its magnitude falls below the relevance threshold of $\eta^{2}=0.02$ that Section~\ref{sec:analysis_metrics} sets, so by the criterion adopted throughout this work the pooled effect is not interpreted on the strength of its size alone. Its significance, its sign, and its consistency are another matter. The direction is the same in both matrices, the effect is significant in both, and it is the direction the interaction mechanism predicts, so what the aggregate establishes is not the size of the effect but the reality and the sign of its trend. The size is recovered, and the threshold crossed, only once the final orientation is read against the deformation that produced it rather than against the cell in which it was measured, which is the confrontation of Chapter~\ref{chap:saturation_test}; the present section establishes the direction of the effect, and the next establishes its magnitude in the variable that resolves it.
+
+The magnitude must further be read against the dosages that produced it. The fiber contents examined here span from $0.7$ to $2.9$ times the dilute limit of Equation~\eqref{eq:phi_sd}, which places them barely across the threshold at which fiber-fiber interactions begin to operate, and one to two orders of magnitude below the dosages of a real UHPC mix. That the effect is small is therefore what this regime should produce, and a small but consistent and significant effect measured at the lower edge of the semi-dilute range is a lower bound on the effect to be expected at practical fiber contents, where the interactions are correspondingly stronger.
+
+Having established what the final state consists of, that geometry and rheology govern it, and that the fiber content leaves a small trace on the orientation and none on the arrangement, one question remains open, and the rest of the analysis depends on it. Every result reported so far is attached to a place: the alignment measured in a beam cell, the rotation measured in the elbow, the effect of the dosage within a zone. But a fiber does not acquire its orientation in the cell where it comes to rest; it acquires it along the path that carried it there, and the deformation that set it was accumulated over that whole route and not at its end. Relating the final orientation to the deformation that produced it therefore requires the path of each arrested fiber, from where it entered to where it stopped.
+
+\section{Lagrangian Reconstruction of the Fiber Paths}
+\label{sec:origin_mechanism}
+
+The PTV does not supply these paths directly. Since the fraction of fibers followed from entry to arrest falls below one percent at the loadings of the campaign (Section~\ref{sec:tracking_performance}), each fiber is recovered as a series of short trajectory fragments, and its path is reconstructed by stitching those fragments forward in time, joining a fragment that ends to one that begins shortly afterwards whenever the two are consistent in the interval between them, in the position reached by advecting the fiber forward from its measured velocity, in the orientation predicted from its measured angular velocity, and in the detected length that fixes the fiber size. The procedure is repeated until a chain spans the path from the vertical arm, through the elbow and the outlet, to the beam.
+
+The tolerances are set conservatively everywhere except across the transition from the L-shape into the beam, where detection is interrupted and the gap between fragments is wider, so that a doubtful join is refused rather than forced: a missing link ends a path early, whereas a wrong one would fabricate a trajectory no fiber followed. The reconstructed paths are consequently shorter than the true ones and biased toward the fibers easiest to follow, but the provenance they establish is reliable, agreeing on the same population with two independent attributions of each fiber's origin, the modal zone in which its fragments were observed and the zone reached by integrating its final position backward along the measured PIV field.
+
+Figure~\ref{fig:ptv_reconstruction} shows the routes recovered in this way, one row per destination cell. The L-shape is a common trunk, since by the geometry of the mold no fiber reaches the beam without traversing it in the order Z1, Z2, Z3, and the routes separate only afterwards, by destination. The contrast between the matrices governs what follows: Carbopol~0.2\% populates five of the six beam cells and reaches the far end, whereas Carbopol~0.5\% populates only three, clustered near the entry, and never reaches the third column, because the stiffer gel arrests while the beam is still half empty.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=1\textwidth]{Ilustraciones/RutasFibras.png}
+    \caption{Routes followed by the fibers reaching each cell of the beam, reconstructed by stitching the PTV trajectory fragments. Each row corresponds to one destination cell, and the marked zones are those the fibers of that cell traversed on the way. Left: Carbopol~0.2\%. Right: Carbopol~0.5\%.}
+    Source: Author's own elaboration.
+    \label{fig:ptv_reconstruction}
+\end{figure}
+
+Two consequences follow, and together they fix the domain within which the saturation law can be traced. The first concerns the order in which the fibers enter the beam. The material does not flow smoothly from the outlet but falls and lands, and the impact disorders the population, breaking whatever alignment the fibers carried out of the L-shape as they strike the accumulating deposit. The upstream deformation therefore does not carry forward, and the clock of the saturation law starts at the beam entry rather than at the mold inlet, which licenses the two-parameter form in which the population is taken to enter disordered, $\eta_{1,0}\approx 0$. That value is an assumption of simplicity and identifiability rather than a measurement: the tracking is planar while the angular state at the landing is three-dimensional, so the entry order cannot be observed, and with so few arrest points per dosage it could not be identified alongside the ceiling and the strain scale in any case.
+
+The evidence for the reset is in Figure~\ref{fig:memoria_reset_gamma}, which supports it without measuring the entry order itself. It follows the orientation order along the mean path against the strain accumulated from the L-shape entry: the order climbs to a peak at Z3, the last zone before the outlet, and drops at the first beam cell even though that cell sits at larger accumulated strain. A population that carried its Z3 alignment across the transition would begin high and relax slowly, whereas one that begins lower, and at the higher dosages recovers through the beam from that lower start, is a population that lands disordered and realigns within the beam. The order shown in each beam cell is that of the fibers arrested there and not of the landing that precedes it, since between landing and arrest the fibers accumulate strain and regain some alignment, so the true entry state lies below the first cell and is not itself resolved by the figure.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=1\textwidth]{Ilustraciones/fig_memoria_reset_gamma.png}
+    \caption{Orientation order $\eta_1$ along the mean path, by zone, against the shear strain $\Gamma$ accumulated from the entry to the L-shape, for the three fiber dosages. Zones Z1 to Z3 lie in the L-shape and the cells r2c1 onward in the beam, separated by the dashed line. The order rises to a peak at Z3 and drops at the first beam cell, which sits at larger accumulated strain, the drop marking the disordering impact where the material falls from the outlet into the beam. The value shown for each zone is that of the fibers arrested or observed within it, not of the landing that precedes the first beam cell, which the planar measurement does not resolve. The strain is referred here to the L-shape entry, whereas the saturation law of Chapter~\ref{chap:saturation_test} is fitted against strain referred to the beam entry, downstream of this reset. Left: Carbopol~0.2\%. Right: Carbopol~0.5\%.}
+    Source: Author's own elaboration.
+    \label{fig:memoria_reset_gamma}
+\end{figure}
+
+The second consequence concerns the range of deformation each matrix makes available. Only the softer matrix delivers a span of strain wide enough to trace a saturation curve, its fibers reaching five of the six beam cells and running the full length of the beam, so its arrest points sample the curve from its rise toward its approach to the ceiling. The stiffer matrix arrests while the beam is still half empty, crowding its arrest points into the low-strain foot of the curve, where they cannot constrain its shape. Together with the baseline of the stiffer matrix being not fully repeatable (Section~\ref{subsubsec:piv_reproducibility}), this gives two independent reasons to conduct the accumulated-deformation analysis on Carbopol~0.2\% alone, as Chapter~\ref{chap:saturation_test} does, comparing across fiber dosages within that matrix at fixed rheology and fixed geometry.```
+

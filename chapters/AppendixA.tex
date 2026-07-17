@@ -1,0 +1,607 @@
+\chapter{Derivation of the Orientation Saturation Law}
+
+
+\label{ap:saturation}
+
+This appendix derives, in self-contained form, the scalar orientation saturation law used in this work,
+\begin{equation}
+    \eta_1(\Gamma) = \eta_{1,\max}\left(1 - e^{-\Gamma/\Gamma^{*}}\right),
+    \label{ap:eq:saturation_final}
+\end{equation}
+together with the planar reduction under which it is confronted with the measurements. The law is not a new constitutive model. It is a compact two-parameter form obtained by projecting the alignment-diffusion balance of the Folgar-Tucker-Advani-Tucker equation onto a scalar order parameter and integrating the resulting relaxation with respect to the accumulated shear strain. The purpose of the appendix is to make every object and every step explicit, including the tensor definitions, the index algebra, and the two approximations on which the reduction rests, all of which are abbreviated in the main text. It is written to be read without reference to Chapter~\ref{fiber_dynamics}, and it consequently repeats, in fuller form, the results that chapter states without proof.
+
+The presentation is organized as follows. Section~\ref{ap:sec:objects} defines the tensor objects and fixes the notation, and establishes that the order parameter of the model is identical to the quantity $\eta_1$ recovered from the images. Section~\ref{ap:sec:derivation} derives the evolution equation for the orientation tensor from the single-fiber Jeffery equation and adds the Folgar-Tucker diffusion, in a general $d$-dimensional form. Section~\ref{ap:sec:projection} projects the three terms of that equation onto the scalar order parameter, establishing which projections are exact and which require approximation. Section~\ref{ap:sec:strain} shows why the accumulated shear strain, and not time, is the natural independent variable. Section~\ref{ap:sec:ode} solves the resulting relaxation equation. Section~\ref{ap:sec:params} interprets the two parameters and examines their identifiability. Section~\ref{ap:sec:planar} carries out the planar reduction and states what it costs. Section~\ref{ap:sec:validity} collects the assumptions and states the domain within which the law is applicable.
+
+% ----------------------------------------------------------------------
+\section{Tensor Objects and Operations}
+\label{ap:sec:objects}
+
+The derivation uses a small set of tensor quantities, defined here in component form so that the subsequent manipulations are unambiguous. Latin indices run over the spatial directions, taking the values $1,2,3$ in three dimensions and $1,2$ in the planar case, and repeated indices are summed unless stated otherwise. Where a result holds in both cases the dimension is written as $d$, with $d = 3$ or $d = 2$. The flow is assumed incompressible throughout, so that $\operatorname{tr}\bm{D} = 0$.
+
+\paragraph{Orientation vector.}
+A fiber is represented by a unit vector $\bm{p}$ directed along its axis, with $\bm{p} = (p_1, p_2, p_3)$ and $p_i p_i = 1$. A rod has no distinguished end, so $\bm{p}$ and $-\bm{p}$ denote the same physical orientation, and every descriptor built from $\bm{p}$ must be invariant under this reversal. The outer product $\bm{p} \otimes \bm{p}$ is the simplest such descriptor, since it is quadratic in $\bm{p}$ and therefore blind to the sign, which is the reason it, rather than $\bm{p}$ itself, is the object averaged below. The point is not a formality: averaging $\bm{p}$ over a population of fibers lying along a common axis but pointing in opposite senses would return zero, which is a perfectly aligned population reported as a disordered one.
+
+\paragraph{Velocity gradient and its decomposition.}
+The local flow acts on the fiber only through the velocity-gradient tensor, whose components are the derivatives of each velocity component with respect to each coordinate,
+\begin{equation}
+    (\bm{\nabla}\bm{u})_{ij} = \frac{\partial u_i}{\partial x_j}.
+    \label{ap:eq:velgrad}
+\end{equation}
+Any second-order tensor splits uniquely into a symmetric and an antisymmetric part, and this decomposition separates the two physically distinct actions that the flow exerts on a suspended rod,
+\begin{equation}
+    \bm{D} = \tfrac12\!\left(\bm{\nabla}\bm{u} + \bm{\nabla}\bm{u}^{\mathsf T}\right), \qquad
+    \bm{W} = \tfrac12\!\left(\bm{\nabla}\bm{u} - \bm{\nabla}\bm{u}^{\mathsf T}\right),
+    \label{ap:eq:DW}
+\end{equation}
+with components
+\begin{equation}
+    D_{ij} = \tfrac12\!\left(\frac{\partial u_i}{\partial x_j} + \frac{\partial u_j}{\partial x_i}\right),
+    \qquad
+    W_{ij} = \tfrac12\!\left(\frac{\partial u_i}{\partial x_j} - \frac{\partial u_j}{\partial x_i}\right).
+    \label{ap:eq:DW_components}
+\end{equation}
+The rate-of-deformation tensor $\bm{D}$ is symmetric, $D_{ij} = D_{ji}$; its diagonal entries measure stretching along each axis and its off-diagonal entries measure shear between pairs of directions. Because it is symmetric it possesses an orthonormal eigenbasis, and its largest eigenvalue $D_1$, with eigenvector $\bm{e}_1$, gives the direction along which the fluid is being stretched most strongly. This direction is the target toward which the deformation drives the fibers, and it reappears at every stage of the derivation. The vorticity tensor $\bm{W}$ is antisymmetric, $W_{ij} = -W_{ji}$, so its diagonal vanishes identically and it possesses no real eigenvectors; it encodes a local rigid rotation, which moves the fibers without selecting any direction among them. The scalar magnitude of the deformation, which sets the strength of the diffusion and defines the accumulated strain, is the second invariant of $\bm{D}$,
+\begin{equation}
+    \dot{\gamma} = \sqrt{2\,\bm{D}\!:\!\bm{D}} = \sqrt{2\,D_{ij}D_{ij}},
+    \label{ap:eq:gammadot}
+\end{equation}
+normalized so that it reduces to the applied shear rate in a simple shear flow.
+
+\paragraph{Second-order orientation tensor.}
+The orientation state of a population of fibers at a point is described statistically by the second-order orientation tensor, defined as the average of the outer product of $\bm{p}$ with itself,
+\begin{equation}
+    \bm{A} = \left\langle \bm{p} \otimes \bm{p} \right\rangle, \qquad
+    A_{ij} = \left\langle p_i\,p_j \right\rangle,
+    \label{ap:eq:A_def}
+\end{equation}
+where $\langle\cdot\rangle$ denotes the average over the orientation distribution at that point. Written out in three dimensions,
+\begin{equation}
+    \bm{A} =
+    \begin{pmatrix}
+        \langle p_1^2 \rangle & \langle p_1 p_2 \rangle & \langle p_1 p_3 \rangle \\[2pt]
+        \langle p_1 p_2 \rangle & \langle p_2^2 \rangle & \langle p_2 p_3 \rangle \\[2pt]
+        \langle p_1 p_3 \rangle & \langle p_2 p_3 \rangle & \langle p_3^2 \rangle
+    \end{pmatrix},
+    \label{ap:eq:A_matrix}
+\end{equation}
+each entry admits a direct reading. The diagonal entries are the fractions of orientation aligned with each coordinate direction, and the off-diagonal entries measure the correlation, or tilt, between pairs of directions. The tensor is symmetric by construction, since $\langle p_i p_j\rangle = \langle p_j p_i\rangle$, so it carries six independent components in three dimensions and three in the plane.
+
+Because every fiber is a unit vector, the trace of $\bm{A}$ is fixed,
+\begin{equation}
+    \operatorname{tr}\bm{A} = A_{ii}
+    = \left\langle p_i\,p_i \right\rangle
+    = \left\langle 1 \right\rangle = 1,
+    \label{ap:eq:A_trace}
+\end{equation}
+so the diagonal entries behave as a set of fractions that always sum to one, a fixed budget of orientation distributed among the available directions. This constraint is not a modeling choice but an algebraic identity, and it is what makes the isotropic state a definite point rather than an adjustable one. Being symmetric, $\bm{A}$ is diagonalizable: its eigenvectors are the principal directions of orientation and its eigenvalues $\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_d$, which sum to one by \eqref{ap:eq:A_trace}, measure the amount of orientation carried along each. Perfect alignment along a single direction corresponds to $\lambda_1 = 1$ and all others zero, while the isotropic state, in which no direction is preferred and the correlations vanish by symmetry, distributes the unit budget equally,
+\begin{equation}
+    \bm{A}_{\mathrm{iso}} = \frac{1}{d}\,\bm{I},
+    \label{ap:eq:A_iso}
+\end{equation}
+so that $\lambda_1 = \tfrac13$ in three dimensions and $\lambda_1 = \tfrac12$ in the plane. The leading eigenvalue therefore ranges over $[1/d,\,1]$ and is the natural raw measure of alignment. It is not, however, a suitable quantity to report, since it neither vanishes at isotropy nor takes the same isotropic value in the two dimensions.
+
+\paragraph{Fourth-order orientation tensor.}
+The evolution of $\bm{A}$, derived in Section~\ref{ap:sec:derivation}, involves the fourth-order orientation tensor,
+\begin{equation}
+    \mathbb{A} = \left\langle \bm{p} \otimes \bm{p} \otimes \bm{p} \otimes \bm{p} \right\rangle,
+    \qquad A_{ijkl} = \left\langle p_i\,p_j\,p_k\,p_l \right\rangle,
+    \label{ap:eq:AA_def}
+\end{equation}
+which enters through its double contraction with $\bm{D}$, a second-order tensor with components
+\begin{equation}
+    (\mathbb{A}\!:\!\bm{D})_{ij} = A_{ijkl}\,D_{kl}.
+    \label{ap:eq:double_contraction}
+\end{equation}
+The appearance of $\mathbb{A}$ in the equation for $\bm{A}$ is the origin of the closure problem: the evolution of each orientation moment depends on the next higher moment, so the hierarchy does not terminate and $\mathbb{A}$ must be approximated as a function of $\bm{A}$ through a closure approximation \cite{hinch1976constitutive,cintra1995orthotropic,chung2002invariant}. The role of the closure is examined in Section~\ref{ap:sec:projection}, where it is shown that it affects the deformation term alone and leaves the vorticity and interaction terms untouched. One value of $\mathbb{A}$ is needed explicitly below, namely its isotropic value, which by symmetry must be built from products of Kronecker deltas,
+\begin{equation}
+    A_{ijkl}^{\mathrm{iso}} = c_d \left(\delta_{ij}\delta_{kl} + \delta_{ik}\delta_{jl} + \delta_{il}\delta_{jk}\right),
+    \qquad c_d = \frac{1}{d(d+2)},
+    \label{ap:eq:AA_iso}
+\end{equation}
+where the constant $c_d$ is fixed by requiring that the contraction of the first two indices return the isotropic second-order tensor, $A_{iikl}^{\mathrm{iso}} = c_d(d+2)\,\delta_{kl} = \tfrac{1}{d}\delta_{kl}$. This gives $c_3 = \tfrac{1}{15}$ in three dimensions and $c_2 = \tfrac18$ in the plane, the latter reproducing $\langle\cos^4\theta\rangle = \tfrac38$ and $\langle\cos^2\theta\sin^2\theta\rangle = \tfrac18$ for a uniform angular distribution.
+
+\paragraph{Nematic tensor and the scalar order parameter.}
+The tensor $\bm{A}$ carries the full orientation state, but the analysis requires a single number that is zero at isotropy and one at perfect alignment, in any dimension. The natural object is the nematic tensor, borrowed from the theory of liquid crystals \cite{degennes1993physics,doi1986theory},
+\begin{equation}
+    \bm{Q} = \left\langle \frac{d\,\bm{p}\otimes\bm{p} - \bm{I}}{d - 1} \right\rangle
+           = \frac{d\,\bm{A} - \bm{I}}{d - 1},
+    \label{ap:eq:Q_def}
+\end{equation}
+which is the affine rescaling of $\bm{A}$ that subtracts the isotropic state and normalizes the remainder. Its trace vanishes identically, $\operatorname{tr}\bm{Q} = (d\cdot 1 - d)/(d-1) = 0$, so $\bm{Q}$ measures departure from isotropy and nothing else. Because $\bm{Q}$ is an affine function of $\bm{A}$, the two tensors share the same eigenvectors, and their eigenvalues are related by the same rescaling. The scalar order parameter is defined as the leading eigenvalue of $\bm{Q}$,
+\begin{equation}
+    \eta_1 = \frac{d\,\lambda_1 - 1}{d - 1},
+    \label{ap:eq:order_general}
+\end{equation}
+which vanishes at $\lambda_1 = 1/d$ and equals unity at $\lambda_1 = 1$, as required. Specializing \eqref{ap:eq:order_general} recovers the two forms used in this work,
+\begin{equation}
+    \eta_1 = \frac{3\lambda_1 - 1}{2} \quad (d = 3),
+    \qquad\qquad
+    \eta_1 = 2\lambda_1 - 1 \quad (d = 2),
+    \label{ap:eq:order_3d_2d}
+\end{equation}
+so that the different numerical coefficients are not two separate calibrations but a single definition evaluated in two dimensions. The inverse relation, needed repeatedly below, is $\lambda_1 = \left[(d-1)\eta_1 + 1\right]/d$.
+
+\subsection{Identity With the Measured Order Parameter}
+\label{ap:subsec:eta_identity}
+
+The symbol $\eta_1$ has been used in \eqref{ap:eq:order_general} for a tensor invariant, whereas in the measurement chapters it denotes a circular average over the detected fiber angles,
+\begin{equation}
+    \eta_1 = \left\lvert \left\langle e^{\,i2\theta} \right\rangle \right\rvert.
+    \label{ap:eq:eta_circular}
+\end{equation}
+The two are the same quantity, and the identification is exact. It is established here at the outset, because it is what licenses the whole of the derivation that follows to be written in a variable the experiment can report.
+
+The relevant case is $d = 2$, since the PTV recovers the fibers projected onto the imaging plane. Let $\theta$ be the angle a fiber makes with the first coordinate axis, so that $\bm{p} = (\cos\theta,\ \sin\theta)$, for which $\lvert\bm{p}\rvert^2 = 1$ identically. The planar orientation tensor is
+\begin{equation}
+    \bm{A} =
+    \begin{pmatrix}
+        \left\langle \cos^{2}\theta \right\rangle & \left\langle \cos\theta\,\sin\theta \right\rangle \\[3pt]
+        \left\langle \cos\theta\,\sin\theta \right\rangle & \left\langle \sin^{2}\theta \right\rangle
+    \end{pmatrix},
+    \label{ap:eq:A_2d}
+\end{equation}
+a symmetric tensor whose trace is unity, so its two eigenvalues satisfy $\lambda_1 + \lambda_2 = 1$. Applying the double-angle identities $\cos^{2}\theta = \tfrac12(1 + \cos 2\theta)$, $\sin^{2}\theta = \tfrac12(1 - \cos 2\theta)$ and $\cos\theta\sin\theta = \tfrac12 \sin 2\theta$ separates it into an isotropic part and a traceless remainder,
+\begin{equation}
+    \bm{A} = \tfrac12\,\bm{I} + \tfrac12\,\bm{M},
+    \qquad
+    \bm{M} =
+    \begin{pmatrix}
+        \left\langle \cos 2\theta \right\rangle & \left\langle \sin 2\theta \right\rangle \\[3pt]
+        \left\langle \sin 2\theta \right\rangle & -\left\langle \cos 2\theta \right\rangle
+    \end{pmatrix},
+    \label{ap:eq:A_2d_split}
+\end{equation}
+where $\bm{M}$ is symmetric with $\operatorname{tr}\bm{M} = 0$. The doubled angle is not introduced as a convenience: it is produced by the algebra, and it is the same doubling that \eqref{ap:eq:eta_circular} contains. Its origin is the head-to-tail symmetry noted below \eqref{ap:eq:A_def}. A rod at $\theta$ and a rod at $\theta + \pi$ are the same fiber; the map $\theta \mapsto 2\theta$ sends both onto the same point of the unit circle; the tensor, being quadratic in $\bm{p}$, is invariant under the reversal automatically, while the circular average is made invariant by doubling the angle explicitly. The two constructions enforce the same symmetry, which is why they agree.
+
+A symmetric traceless $2\times2$ matrix of the form $\begin{psmallmatrix}\alpha & \beta \\ \beta & -\alpha\end{psmallmatrix}$ has characteristic polynomial $\mu^{2} - (\alpha^{2} + \beta^{2}) = 0$, and therefore eigenvalues $\mu_{\pm} = \pm\sqrt{\alpha^{2} + \beta^{2}}$. With $\alpha = \langle\cos 2\theta\rangle$ and $\beta = \langle\sin 2\theta\rangle$,
+\begin{equation}
+    \mu_{\pm} = \pm\sqrt{\left\langle \cos 2\theta \right\rangle^{2} + \left\langle \sin 2\theta \right\rangle^{2}}
+    = \pm\left\lvert \left\langle e^{\,i2\theta} \right\rangle \right\rvert,
+    \label{ap:eq:M_eigen}
+\end{equation}
+the last equality being the definition of the modulus of the complex average $\langle e^{i2\theta}\rangle = \langle\cos 2\theta\rangle + i\,\langle\sin 2\theta\rangle$. The eigenvalues of $\bm{A}$ follow from \eqref{ap:eq:A_2d_split}, remembering that the traceless part enters multiplied by $\tfrac12$,
+\begin{equation}
+    \lambda_{1,2} = \tfrac12 + \tfrac12\,\mu_{\pm}
+    = \tfrac12\left(1 \pm \left\lvert \left\langle e^{\,i2\theta} \right\rangle \right\rvert\right),
+    \label{ap:eq:lambda_2d}
+\end{equation}
+and substituting the leading one into the planar order parameter $\eta_1 = 2\lambda_1 - 1$ of \eqref{ap:eq:order_3d_2d},
+\begin{equation}
+    \eta_1 = 2\cdot\tfrac12\left(1 + \left\lvert \left\langle e^{\,i2\theta} \right\rangle \right\rvert\right) - 1
+    = \left\lvert \left\langle e^{\,i2\theta} \right\rangle \right\rvert,
+    \label{ap:eq:eta_equivalence}
+\end{equation}
+which is \eqref{ap:eq:eta_circular}. The order parameter of the model is therefore \emph{identical} to the quantity extracted from the images, and not merely proportional to it, so that no calibration constant intervenes between the theory and the measurement.
+
+Two consequences follow. The first is that $\eta_1$ inherits the properties of a tensor invariant: it does not depend on the coordinate frame in which the angles happen to be measured, so the alignment reported in a cell of the mold is a property of the fiber population and not of the axes chosen to describe it. The second is that the \emph{argument} of the same complex average carries the direction of the alignment, since $\tfrac12\arg\langle e^{i2\theta}\rangle$ is the leading eigenvector of $\bm{M}$, and hence of $\bm{A}$, and is therefore the principal orientation direction, the director against which the angular deviation $\delta$ of the main text is defined. The modulus measures how ordered the population is, the argument measures the direction of its order, and both are recovered from a single average over the detected angles.
+
+The derivation that follows is written in $\eta_1$ throughout, without further distinction between the measured quantity and the theoretical one.
+
+% ----------------------------------------------------------------------
+\section{From the Single Fiber to the Population}
+\label{ap:sec:derivation}
+
+\paragraph{The Jeffery equation.}
+The rotation of a single rigid ellipsoid suspended in a Newtonian fluid at vanishing Reynolds number was obtained by Jeffery \cite{jeffery1922motion}. In terms of the decomposition \eqref{ap:eq:DW}, the axis of the particle obeys
+\begin{equation}
+    \frac{\mathrm{d}p_i}{\mathrm{d}t}
+    = W_{ik}\,p_k
+    + \xi\left(D_{ik}\,p_k - D_{kl}\,p_k\,p_l\,p_i\right),
+    \qquad
+    \xi = \frac{r_f^2 - 1}{r_f^2 + 1},
+    \label{ap:eq:jeffery}
+\end{equation}
+where $r_f$ is the fiber aspect ratio and $\xi \to 1$ for slender fibers. The structure of the two contributions is worth reading carefully, because the whole derivation rests on it. The vorticity term $W_{ik}p_k$ is a rigid rotation of the axis. The deformation term consists of the stretching $D_{ik}p_k$ minus its projection onto $\bm{p}$ itself, the subtraction being what preserves the constraint $\bm{p}\cdot\bm{p} = 1$: contracting \eqref{ap:eq:jeffery} with $p_i$ gives $p_i \dot{p}_i = W_{ik}p_i p_k + \xi(D_{ik}p_i p_k - D_{kl}p_k p_l) = 0$, since the first term vanishes by the antisymmetry of $\bm{W}$ and the last two cancel. The rod therefore rotates and never stretches, as a rigid body must.
+
+\paragraph{Evolution of the second-order tensor.}
+The orientation tensor evolves through the outer product, and its rate of change follows from the product rule,
+\begin{equation}
+    \frac{\mathrm{d}}{\mathrm{d}t}\left(p_i\,p_j\right) = \dot{p}_i\,p_j + p_i\,\dot{p}_j .
+    \label{ap:eq:product_rule}
+\end{equation}
+Substituting \eqref{ap:eq:jeffery} into each of the two contributions,
+\begin{align}
+    \dot{p}_i\,p_j &= W_{ik}\,p_k\,p_j
+        + \xi\left(D_{ik}\,p_k\,p_j - D_{kl}\,p_i\,p_j\,p_k\,p_l\right), \\
+    p_i\,\dot{p}_j &= W_{jk}\,p_i\,p_k
+        + \xi\left(D_{jk}\,p_i\,p_k - D_{kl}\,p_i\,p_j\,p_k\,p_l\right),
+    \label{ap:eq:two_contributions}
+\end{align}
+and adding them,
+\begin{equation}
+    \frac{\mathrm{d}}{\mathrm{d}t}\left(p_i\,p_j\right)
+    = W_{ik}\,p_k\,p_j + W_{jk}\,p_i\,p_k
+    + \xi\left(D_{ik}\,p_k\,p_j + D_{jk}\,p_i\,p_k
+      - 2\,D_{kl}\,p_i\,p_j\,p_k\,p_l\right).
+    \label{ap:eq:pp_evolution}
+\end{equation}
+The terms are now rewritten in tensor form. Using the antisymmetry $W_{jk} = -W_{kj}$, the second term becomes $W_{jk}\,p_i\,p_k = -\,p_i\,p_k\,W_{kj} = -\left[(\bm{p}\otimes\bm{p})\cdot\bm{W}\right]_{ij}$, while the symmetry $D_{jk} = D_{kj}$ leaves the corresponding deformation term as $D_{jk}\,p_i\,p_k = \left[(\bm{p}\otimes\bm{p})\cdot\bm{D}\right]_{ij}$. It is here that the two parts of the velocity gradient part company: the antisymmetry converts the vorticity contribution into a commutator, whereas the symmetry leaves the deformation contribution as an anticommutator. Equation~\eqref{ap:eq:pp_evolution} therefore reads
+\begin{equation}
+    \frac{\mathrm{d}}{\mathrm{d}t}\left(\bm{p}\otimes\bm{p}\right)
+    = \bm{W}\!\cdot\!(\bm{p}\otimes\bm{p}) - (\bm{p}\otimes\bm{p})\!\cdot\!\bm{W}
+    + \xi\left[\bm{D}\!\cdot\!(\bm{p}\otimes\bm{p}) + (\bm{p}\otimes\bm{p})\!\cdot\!\bm{D}
+      - 2\,(\bm{p}\otimes\bm{p}\otimes\bm{p}\otimes\bm{p})\!:\!\bm{D}\right].
+    \label{ap:eq:pp_tensor}
+\end{equation}
+Taking the population average, and noting that $\bm{W}$ and $\bm{D}$ are properties of the flow at the point and pass outside the average, gives the Jeffery contribution to the evolution of the orientation tensor,
+\begin{equation}
+    \left(\frac{\mathrm{d}\bm{A}}{\mathrm{d}t}\right)_{\!\text{Jeffery}}
+    = \bm{W}\!\cdot\!\bm{A} - \bm{A}\!\cdot\!\bm{W}
+    + \xi\left(\bm{D}\!\cdot\!\bm{A} + \bm{A}\!\cdot\!\bm{D} - 2\,\mathbb{A}\!:\!\bm{D}\right).
+    \label{ap:eq:jeffery_tensor}
+\end{equation}
+The fourth-order tensor enters through the single term $D_{kl}\,p_i\,p_j\,p_k\,p_l$, whose average is $A_{ijkl}D_{kl}$. The closure problem is therefore not an artifact of the tensorial formulation but a direct consequence of the cubic nonlinearity in $\bm{p}$ that the rigidity constraint imposes on \eqref{ap:eq:jeffery}.
+
+\paragraph{The Folgar-Tucker diffusion.}
+Equation~\eqref{ap:eq:jeffery_tensor} describes a dilute suspension, in which every fiber follows the deterministic trajectory dictated by the flow and no fiber is aware of any other. Folgar and Tucker \cite{folgar1984orientation} extended it to concentrated suspensions by superimposing an isotropic rotary diffusion, which represents the collective effect of the hydrodynamic encounters between fibers as a randomizing agency acting on the population, in direct analogy with Brownian rotary diffusion but driven by the flow rather than by temperature. The requirement that fixes its form is that the diffusion must relax the orientation toward the isotropic state \eqref{ap:eq:A_iso}, and must therefore be proportional to the distance from it,
+\begin{equation}
+    \left(\frac{\mathrm{d}\bm{A}}{\mathrm{d}t}\right)_{\!\text{interaction}}
+    \;\propto\; \left(\frac{1}{d}\bm{I} - \bm{A}\right)
+    = \frac{1}{d}\left(\bm{I} - d\,\bm{A}\right),
+    \label{ap:eq:interaction_form}
+\end{equation}
+where the constant $1/d$ is absorbed into the coefficient. Writing the coefficient as $2 C_I \dot{\gamma}$, with $C_I$ the dimensionless interaction coefficient and $\dot{\gamma}$ the scalar shear rate of \eqref{ap:eq:gammadot}, the interaction term takes the general form $2 C_I \dot{\gamma}\left(\bm{I} - d\,\bm{A}\right)$, which reduces to $2 C_I \dot{\gamma}\left(\bm{I} - 3\bm{A}\right)$ in three dimensions and to $2 C_I \dot{\gamma}\left(\bm{I} - 2\bm{A}\right)$ in the plane. Substituting the isotropic state confirms that it vanishes there, $\bm{I} - d\cdot\tfrac{1}{d}\bm{I} = \bm{0}$, as a physical diffusion must. Two properties deserve emphasis: its strength is proportional to $\dot{\gamma}$, so a suspension at rest neither aligns nor randomizes, and it is independent of $\bm{W}$, so the rotation of the fluid plays no part in the randomization.
+
+\paragraph{The complete equation.}
+Adding \eqref{ap:eq:jeffery_tensor} and the interaction term gives the Folgar-Tucker-Advani-Tucker equation \cite{advani1987use},
+\begin{equation}
+    \frac{\mathrm{d}\bm{A}}{\mathrm{d}t}
+    = \underbrace{\left(\bm{W}\!\cdot\!\bm{A} - \bm{A}\!\cdot\!\bm{W}\right)}_{\text{vorticity}}
+    + \underbrace{\xi\left(\bm{D}\!\cdot\!\bm{A} + \bm{A}\!\cdot\!\bm{D}
+      - 2\,\mathbb{A}\!:\!\bm{D}\right)}_{\text{deformation}}
+    + \underbrace{2\,C_I\,\dot{\gamma}\left(\bm{I} - d\,\bm{A}\right)}_{\text{interaction}},
+    \label{ap:eq:advani_tucker}
+\end{equation}
+in which the derivative on the left is material, taken along the trajectory of a fluid element. The interaction term acquires a particularly transparent form when written in terms of the nematic tensor \eqref{ap:eq:Q_def}. Since $\bm{I} - d\bm{A} = -\left(d\bm{A} - \bm{I}\right) = -(d-1)\,\bm{Q}$, the interaction term is exactly
+\begin{equation}
+    2\,C_I\,\dot{\gamma}\left(\bm{I} - d\,\bm{A}\right) = -\,2\,(d-1)\,C_I\,\dot{\gamma}\,\bm{Q},
+    \label{ap:eq:interaction_Q}
+\end{equation}
+a linear relaxation of $\bm{Q}$ toward zero. The randomizing mechanism is thus linear in the departure from isotropy, without approximation, a fact used directly in the projection of the next section.
+
+% ----------------------------------------------------------------------
+\section{Projection Onto the Scalar Order Parameter}
+\label{ap:sec:projection}
+
+\paragraph{The eigenvalue evolution formula.}
+The order parameter \eqref{ap:eq:order_general} is built from the leading eigenvalue of $\bm{A}$, so its evolution requires the rate of change of that eigenvalue. Let $\lambda_1(t)$ be the leading eigenvalue and $\bm{v}_1(t)$ its unit eigenvector, assumed simple, so that $\bm{A}\bm{v}_1 = \lambda_1 \bm{v}_1$ and $\bm{v}_1^{\mathsf T}\bm{v}_1 = 1$. Writing the eigenvalue as a Rayleigh quotient, $\lambda_1 = \bm{v}_1^{\mathsf T}\bm{A}\,\bm{v}_1$, and differentiating,
+\begin{equation}
+    \frac{\mathrm{d}\lambda_1}{\mathrm{d}t}
+    = \dot{\bm{v}}_1^{\mathsf T}\bm{A}\,\bm{v}_1
+    + \bm{v}_1^{\mathsf T}\dot{\bm{A}}\,\bm{v}_1
+    + \bm{v}_1^{\mathsf T}\bm{A}\,\dot{\bm{v}}_1 .
+    \label{ap:eq:rayleigh_diff}
+\end{equation}
+The first and third terms are evaluated using the eigenvalue relation and the symmetry of $\bm{A}$, which give $\bm{A}\bm{v}_1 = \lambda_1\bm{v}_1$ and $\bm{v}_1^{\mathsf T}\bm{A} = \lambda_1\bm{v}_1^{\mathsf T}$, so that they combine into $\lambda_1\left(\dot{\bm{v}}_1^{\mathsf T}\bm{v}_1 + \bm{v}_1^{\mathsf T}\dot{\bm{v}}_1\right) = \lambda_1\,\mathrm{d}\!\left(\bm{v}_1^{\mathsf T}\bm{v}_1\right)\!/\mathrm{d}t = 0$, the normalization of the eigenvector being constant. The rotation of the eigenvector therefore drops out, and
+\begin{equation}
+    \boxed{\;\frac{\mathrm{d}\lambda_1}{\mathrm{d}t}
+    = \bm{v}_1^{\mathsf T}\,\frac{\mathrm{d}\bm{A}}{\mathrm{d}t}\,\bm{v}_1\;}
+    \label{ap:eq:eigen_evolution}
+\end{equation}
+which states that the rate of change of the leading eigenvalue is the projection of the full tensor evolution onto the current principal direction. Applying \eqref{ap:eq:eigen_evolution} term by term to \eqref{ap:eq:advani_tucker} decomposes the scalar balance into the three contributions examined next. Since $\bm{Q}$ and $\bm{A}$ share eigenvectors, the same formula applies to $\eta_1$ through $\mathrm{d}\eta_1/\mathrm{d}t = \left[d/(d-1)\right]\mathrm{d}\lambda_1/\mathrm{d}t$.
+
+\paragraph{The vorticity term contributes nothing.}
+Projecting the commutator onto $\bm{v}_1$ and using both the eigenvalue relation and the symmetry of $\bm{A}$,
+\begin{equation}
+    \bm{v}_1^{\mathsf T}\left(\bm{W}\!\cdot\!\bm{A} - \bm{A}\!\cdot\!\bm{W}\right)\bm{v}_1
+    = \bm{v}_1^{\mathsf T}\bm{W}\left(\bm{A}\bm{v}_1\right)
+    - \left(\bm{A}\bm{v}_1\right)^{\mathsf T}\bm{W}\bm{v}_1
+    = \lambda_1\,\bm{v}_1^{\mathsf T}\bm{W}\bm{v}_1
+    - \lambda_1\,\bm{v}_1^{\mathsf T}\bm{W}\bm{v}_1
+    = 0 .
+    \label{ap:eq:vorticity_zero}
+\end{equation}
+The two contributions cancel identically, and each vanishes on its own account as well, since $\bm{v}_1^{\mathsf T}\bm{W}\bm{v}_1 = 0$ for any antisymmetric $\bm{W}$ and any vector. The result is exact and requires no approximation of any kind.
+
+The same conclusion holds over finite times, and in a stronger form. Consider the vorticity term acting alone, $\mathrm{d}\bm{A}/\mathrm{d}t = \bm{W}\!\cdot\!\bm{A} - \bm{A}\!\cdot\!\bm{W}$, and let $\bm{R}(t)$ solve $\dot{\bm{R}} = \bm{W}\bm{R}$ with $\bm{R}(0) = \bm{I}$. Then $\bm{R}$ is orthogonal at all times, since
+\begin{equation}
+    \frac{\mathrm{d}}{\mathrm{d}t}\left(\bm{R}^{\mathsf T}\bm{R}\right)
+    = \dot{\bm{R}}^{\mathsf T}\bm{R} + \bm{R}^{\mathsf T}\dot{\bm{R}}
+    = \bm{R}^{\mathsf T}\left(\bm{W}^{\mathsf T} + \bm{W}\right)\bm{R} = \bm{0},
+    \label{ap:eq:R_orthogonal}
+\end{equation}
+by the antisymmetry of $\bm{W}$, and the solution is $\bm{A}(t) = \bm{R}(t)\,\bm{A}(0)\,\bm{R}(t)^{\mathsf T}$, as may be verified by direct substitution. The vorticity therefore acts on the orientation tensor by orthogonal similarity, which is to say by a rigid rotation of the principal axes, and orthogonal similarity leaves the entire spectrum of $\bm{A}$ invariant. The vorticity rotates the orientation pattern; it does not alter its degree. This is the precise sense in which the alignment of the fibers is driven by the deformation and not by the rotation of the fluid, and it is the reason $\bm{W}$ does not appear anywhere in the scalar law derived below.
+
+\paragraph{The interaction term projects exactly.}
+Using the form \eqref{ap:eq:interaction_Q}, the interaction acts on $\bm{Q}$ as $\left(\mathrm{d}\bm{A}/\mathrm{d}t\right)_{\text{int}} = -2(d-1)C_I\dot{\gamma}\,\bm{Q}$, and converting to the evolution of $\bm{Q}$ itself through $\mathrm{d}\bm{Q}/\mathrm{d}t = \left[d/(d-1)\right]\mathrm{d}\bm{A}/\mathrm{d}t$,
+\begin{equation}
+    \left(\frac{\mathrm{d}\bm{Q}}{\mathrm{d}t}\right)_{\!\text{interaction}}
+    = \frac{d}{d-1}\left[-2(d-1)\,C_I\,\dot{\gamma}\,\bm{Q}\right]
+    = -\,2\,d\,C_I\,\dot{\gamma}\,\bm{Q}.
+    \label{ap:eq:Q_relax}
+\end{equation}
+Projecting onto the leading eigenvector through \eqref{ap:eq:eigen_evolution}, and recalling that $\eta_1$ is the leading eigenvalue of $\bm{Q}$, so that $\bm{v}_1^{\mathsf T}\bm{Q}\,\bm{v}_1 = \eta_1$,
+\begin{equation}
+    \left(\frac{\mathrm{d}\eta_1}{\mathrm{d}t}\right)_{\!\text{interaction}}
+    = -\,2\,d\,C_I\,\dot{\gamma}\,\eta_1 .
+    \label{ap:eq:eta_int}
+\end{equation}
+The randomizing contribution is therefore exactly proportional to the order that is present, with no approximation and no dependence on the closure. Anticipating the change of variable of Section~\ref{ap:sec:strain}, dividing by $\dot{\gamma}$ converts \eqref{ap:eq:eta_int} into
+\begin{equation}
+    \left(\frac{\mathrm{d}\eta_1}{\mathrm{d}\Gamma}\right)_{\!\text{interaction}}
+    = -\,b\,\eta_1,
+    \qquad
+    b = 2\,d\,C_I,
+    \label{ap:eq:disorder_term}
+\end{equation}
+so that $b = 6\,C_I$ in three dimensions and $b = 4\,C_I$ in the plane. The randomizing rate is thus not merely an increasing function of the interaction coefficient, as asserted in the main text, but is exactly proportional to it. This is the first of the two rates of the saturation law, and it is a material quantity: it depends on the fiber content and on nothing else.
+
+\paragraph{The deformation term does not project exactly.}
+Projecting the deformation term onto $\bm{v}_1$ requires the three contractions
+\begin{equation}
+    \bm{v}_1^{\mathsf T}\left(\bm{D}\!\cdot\!\bm{A}\right)\bm{v}_1
+    = \bm{v}_1^{\mathsf T}\left(\bm{A}\!\cdot\!\bm{D}\right)\bm{v}_1
+    = \lambda_1\left(\bm{v}_1\!\cdot\!\bm{D}\!\cdot\!\bm{v}_1\right),
+    \label{ap:eq:def_first_two}
+\end{equation}
+both following from $\bm{A}\bm{v}_1 = \lambda_1\bm{v}_1$ and the symmetry of $\bm{A}$, together with the contraction of the fourth-order term,
+\begin{equation}
+    \bm{v}_1^{\mathsf T}\left(\mathbb{A}\!:\!\bm{D}\right)\bm{v}_1
+    = v_{1i}\,A_{ijkl}\,D_{kl}\,v_{1j}
+    = \left\langle \left(\bm{p}\!\cdot\!\bm{v}_1\right)^2 \left(\bm{p}\!\cdot\!\bm{D}\!\cdot\!\bm{p}\right)\right\rangle .
+    \label{ap:eq:def_fourth}
+\end{equation}
+Noting further that $\lambda_1 = \bm{v}_1^{\mathsf T}\bm{A}\bm{v}_1 = \left\langle (\bm{p}\!\cdot\!\bm{v}_1)^2\right\rangle$, and that $\bm{v}_1\!\cdot\!\bm{D}\!\cdot\!\bm{v}_1$ is a constant with respect to the population average, the three contractions combine into a single compact expression,
+\begin{equation}
+    \left(\frac{\mathrm{d}\lambda_1}{\mathrm{d}t}\right)_{\!\text{deformation}}
+    = 2\,\xi\left\langle \left(\bm{p}\!\cdot\!\bm{v}_1\right)^2
+      \left[\left(\bm{v}_1\!\cdot\!\bm{D}\!\cdot\!\bm{v}_1\right)
+          - \left(\bm{p}\!\cdot\!\bm{D}\!\cdot\!\bm{p}\right)\right]\right\rangle .
+    \label{ap:eq:def_exact}
+\end{equation}
+Equation~\eqref{ap:eq:def_exact} is exact, and it repays reading. The leading eigenvalue grows when the fibers that already lie near the principal orientation direction, weighted by $(\bm{p}\cdot\bm{v}_1)^2$, are being stretched less strongly than that direction itself, and it is precisely the excess stretching available to $\bm{v}_1$ over the individual fibers that drives them toward it. The expression vanishes identically at perfect alignment, since all fibers then satisfy $\bm{p} = \pm\bm{v}_1$, the bracket closes, and $\mathrm{d}\lambda_1/\mathrm{d}t = 0$: a fully aligned population cannot be aligned further, and the deformation term switches itself off, as required.
+
+Two features of \eqref{ap:eq:def_exact} prevent it from being written as a function of $\eta_1$ alone. The first is the fourth moment: the average $\left\langle (\bm{p}\cdot\bm{v}_1)^2 (\bm{p}\cdot\bm{D}\cdot\bm{p})\right\rangle$ is a contraction of $\mathbb{A}$, and under any closure other than the linear one it is a nonlinear function of $\bm{A}$. The second is the orientation of the principal axes: the expression depends on the angle between $\bm{v}_1$, the principal direction of the fibers, and $\bm{e}_1$, the principal stretching direction of the flow, and that angle is not encoded in $\eta_1$. It follows that the deformation term is not linear in the orientation state, and that the statement, sometimes made in passing, that the scalar reduction follows from the linearity of both mechanisms is incorrect. The reduction of the deformation term to a function of $\eta_1$ is an approximation, and it is stated as such below.
+
+\paragraph{The two approximations of the scalar reduction.}
+The reduction rests on two assumptions, which are here made explicit.
+
+\emph{Assumption A1 (axis locking).} The leading eigenvector of $\bm{A}$ remains close to the principal stretching direction of $\bm{D}$, so that $\bm{v}_1 \approx \bm{e}_1$ and $\bm{v}_1\!\cdot\!\bm{D}\!\cdot\!\bm{v}_1 \approx D_1$. This is the condition under which the deformation term becomes a function of the degree of alignment alone, the direction of alignment having been fixed by the flow. It holds after the initial transient in a flow whose principal directions vary slowly along the fiber trajectory, and it fails whenever the flow reverses or turns sharply, in which case $\bm{v}_1$ lags behind $\bm{e}_1$ and the deformation can transiently reduce $\lambda_1$ rather than increase it.
+
+\emph{Assumption A2 (linear interpolation).} Under A1, and after closure, the deformation projection becomes a function $f(\eta_1)$ satisfying two exact constraints: it vanishes at $\eta_1 = 1$, as shown above, and it is maximal at $\eta_1 = 0$, where the population offers the largest room for alignment. The simplest function compatible with both is the straight line joining them,
+\begin{equation}
+    \left(\frac{\mathrm{d}\eta_1}{\mathrm{d}\Gamma}\right)_{\!\text{deformation}}
+    = a\,(1 - \eta_1),
+    \label{ap:eq:order_term}
+\end{equation}
+which is the first-order truncation of $f(\eta_1)$ about the aligned fixed point, extended to the whole interval. The constant $a$ is therefore an \emph{effective} ordering rate, not a fundamental one: it absorbs the shape factor, the closure, the residual misalignment tolerated by A1, and the variation of the flow kinematics along the fiber trajectory. The consequences for the identifiability of the parameters are examined in Section~\ref{ap:sec:params}.
+
+\paragraph{Magnitude of the ordering rate.}
+Although $a$ is an effective constant, its order of magnitude is recoverable by evaluating \eqref{ap:eq:def_exact} at the isotropic state, where $\eta_1 = 0$ and the linear form \eqref{ap:eq:order_term} returns $a$ itself. Contracting the isotropic fourth moment \eqref{ap:eq:AA_iso} with $\bm{v}_1$ and $\bm{D}$, and using the incompressibility condition $\operatorname{tr}\bm{D} = 0$,
+\begin{equation}
+    v_{1i}\,A^{\mathrm{iso}}_{ijkl}\,D_{kl}\,v_{1j}
+    = c_d\left[\left(\bm{v}_1\!\cdot\!\bm{v}_1\right)\operatorname{tr}\bm{D}
+      + 2\left(\bm{v}_1\!\cdot\!\bm{D}\!\cdot\!\bm{v}_1\right)\right]
+    = 2\,c_d\left(\bm{v}_1\!\cdot\!\bm{D}\!\cdot\!\bm{v}_1\right),
+    \label{ap:eq:iso_contraction}
+\end{equation}
+and substituting into \eqref{ap:eq:def_exact} with $\lambda_1 = 1/d$ and, by A1, $\bm{v}_1\!\cdot\!\bm{D}\!\cdot\!\bm{v}_1 = D_1$,
+\begin{equation}
+    \left(\frac{\mathrm{d}\lambda_1}{\mathrm{d}t}\right)_{\!\text{deformation}}^{\text{iso}}
+    = 2\,\xi\,D_1\left[\frac{1}{d} - \frac{2}{d(d+2)}\right]
+    = \frac{2\,\xi\,D_1}{d + 2}.
+    \label{ap:eq:def_iso}
+\end{equation}
+Converting to the order parameter through $\mathrm{d}\eta_1 = \left[d/(d-1)\right]\mathrm{d}\lambda_1$ and dividing by $\dot{\gamma}$ gives the ordering rate,
+\begin{equation}
+    a = \frac{2\,d\,\xi}{(d-1)(d+2)}\cdot\frac{D_1}{\dot{\gamma}},
+    \label{ap:eq:a_value}
+\end{equation}
+which is $a = \tfrac{3}{5}\,\xi\,(D_1/\dot{\gamma})$ in three dimensions and $a = \xi\,(D_1/\dot{\gamma})$ in the plane. In a simple shear flow the rate-of-deformation tensor has eigenvalues $\pm\dot{\gamma}/2$, so $D_1/\dot{\gamma} = \tfrac12$ and the two rates become $a \simeq 0.30\,\xi$ and $a \simeq 0.50\,\xi$ respectively, approaching $0.30$ and $0.50$ for slender fibers.
+
+Equation~\eqref{ap:eq:a_value} exposes a structural asymmetry between the two rates of the model, and it is worth stating plainly. The randomizing rate $b = 2dC_I$ is a \emph{material} quantity, depending on the fiber content alone. The ordering rate $a$ is a \emph{kinematic} quantity, depending on the fiber slenderness through $\xi$ and on the character of the flow through the ratio $D_1/\dot{\gamma}$, which is $\tfrac12$ in simple shear and unity in pure elongation. A casting flow that stretches the mix aligns its fibers roughly twice as efficiently, per unit of accumulated strain, as one that merely shears it.
+
+% ----------------------------------------------------------------------
+\section{The Accumulated Shear Strain as the Independent Variable}
+\label{ap:sec:strain}
+
+The two contributions \eqref{ap:eq:disorder_term} and \eqref{ap:eq:order_term} have already been written with respect to the accumulated shear strain,
+\begin{equation}
+    \Gamma = \int_0^t \dot{\gamma}\left(t'\right)\,\mathrm{d}t',
+    \label{ap:eq:gamma}
+\end{equation}
+rather than time, and the reason lies in the structure of \eqref{ap:eq:advani_tucker}. Introducing the normalized kinematic tensors $\hat{\bm{D}} = \bm{D}/\dot{\gamma}$ and $\hat{\bm{W}} = \bm{W}/\dot{\gamma}$, which describe the \emph{shape} of the local flow with its intensity divided out, the full equation can be written as
+\begin{equation}
+    \frac{\mathrm{d}\bm{A}}{\mathrm{d}t}
+    = \dot{\gamma}\left[\left(\hat{\bm{W}}\!\cdot\!\bm{A} - \bm{A}\!\cdot\!\hat{\bm{W}}\right)
+    + \xi\left(\hat{\bm{D}}\!\cdot\!\bm{A} + \bm{A}\!\cdot\!\hat{\bm{D}}
+      - 2\,\mathbb{A}\!:\!\hat{\bm{D}}\right)
+    + 2\,C_I\left(\bm{I} - d\,\bm{A}\right)\right],
+    \label{ap:eq:factored}
+\end{equation}
+in which the shear rate multiplies the whole of the right-hand side, the deterministic terms and the diffusive one alike. It follows immediately from \eqref{ap:eq:gamma} that $\mathrm{d}\Gamma = \dot{\gamma}\,\mathrm{d}t$, and dividing \eqref{ap:eq:factored} by $\dot{\gamma}$ eliminates it entirely,
+\begin{equation}
+    \frac{\mathrm{d}\bm{A}}{\mathrm{d}\Gamma}
+    = \left(\hat{\bm{W}}\!\cdot\!\bm{A} - \bm{A}\!\cdot\!\hat{\bm{W}}\right)
+    + \xi\left(\hat{\bm{D}}\!\cdot\!\bm{A} + \bm{A}\!\cdot\!\hat{\bm{D}}
+      - 2\,\mathbb{A}\!:\!\hat{\bm{D}}\right)
+    + 2\,C_I\left(\bm{I} - d\,\bm{A}\right).
+    \label{ap:eq:strain_form}
+\end{equation}
+The shear rate has disappeared from the problem. It sets the pace at which the orientation evolves, but not the state toward which it evolves, and the orientation acquired by the fibers depends on how much deformation has been accumulated along their path and not on how quickly it was delivered. Two flows that accumulate the same $\Gamma$ through the same sequence of flow shapes reach the same orientation, whatever their speed. Pouring a mix slowly or quickly through the same geometry does not change the alignment it acquires; changing the geometry does.
+
+Three remarks qualify this conclusion in the present application. First, it presupposes that $C_I$ and $\xi$ are constants, which is the assumption of the model. Second, $\Gamma$ is a Lagrangian quantity, accumulated along the trajectory of a fluid element, and its value at a point of the hardened element is the integral of the shear rate experienced by the material that came to rest there, not a property of the point itself; its evaluation therefore requires the flow history, which is what the PIV of this work supplies and what a validated simulation would supply beyond the reach of the experiment. Third, the rate independence of \eqref{ap:eq:strain_form} concerns the \emph{orientation} equation and not the momentum equation: the viscoplastic, shear-thinning rheology of fresh UHPC enters the problem by determining the velocity field, hence $\bm{D}$, $\bm{W}$ and $\dot{\gamma}$, and it is through this dependence, and not through \eqref{ap:eq:strain_form}, that the rheology of the mix governs the final orientation \cite{delarrard1998fresh,martinie2011simple}.
+
+% ----------------------------------------------------------------------
+\section{The Relaxation Equation and its Explicit Solution}
+\label{ap:sec:ode}
+
+Adding the ordering contribution \eqref{ap:eq:order_term} and the randomizing contribution \eqref{ap:eq:disorder_term}, and recalling that the vorticity contributes nothing by \eqref{ap:eq:vorticity_zero}, the orientation of the population obeys the scalar balance
+\begin{equation}
+    \frac{\mathrm{d}\eta_1}{\mathrm{d}\Gamma} = a\,(1 - \eta_1) - b\,\eta_1,
+    \label{ap:eq:balance_raw}
+\end{equation}
+in which the first term pushes $\eta_1$ upward in proportion to the disorder that remains and the second pulls it downward in proportion to the order that is present. Expanding and grouping the terms in $\eta_1$,
+\begin{equation}
+    \frac{\mathrm{d}\eta_1}{\mathrm{d}\Gamma} = a - (a + b)\,\eta_1,
+    \label{ap:eq:balance_expanded}
+\end{equation}
+and factoring the sum of the two rates,
+\begin{equation}
+    \frac{\mathrm{d}\eta_1}{\mathrm{d}\Gamma}
+    = (a + b)\!\left[\frac{a}{a + b} - \eta_1\right],
+    \label{ap:eq:relaxation}
+\end{equation}
+which exposes the structure of the balance. The orientation changes at a rate proportional to the distance that still separates it from the value $a/(a+b)$, and it changes more slowly the closer it comes to it. This is a first-order relaxation, of the same form as the charging of a capacitor through a resistor, the cooling of a body toward the temperature of its surroundings, or the approach of a reversible chemical reaction to its equilibrium concentration. In every case the equilibrium is fixed by the ratio of two competing rates and the pace of the approach by their sum, and in every case it is reached asymptotically, not in finite time.
+
+The equilibrium is obtained by setting $\mathrm{d}\eta_1/\mathrm{d}\Gamma = 0$ in \eqref{ap:eq:balance_raw}, which gives $a\left(1 - \eta_{1,\mathrm{eq}}\right) = b\,\eta_{1,\mathrm{eq}}$, and solving,
+\begin{equation}
+    \eta_{1,\mathrm{eq}} = \frac{a}{a + b}.
+    \label{ap:eq:eta_eq}
+\end{equation}
+It is a partially aligned state, attained not because either mechanism has ceased to act but because the two have come into balance, and it lies strictly between complete disorder and complete alignment for any finite $b > 0$. This is the central prediction of the model: no casting flow, however long, can align the fibers completely, so long as they interact.
+
+Equation~\eqref{ap:eq:relaxation} is separable. Writing $k = a + b$ and $\eta_\infty = a/(a+b)$, it reads $\mathrm{d}\eta_1/\mathrm{d}\Gamma = k\left(\eta_\infty - \eta_1\right)$, and separating the variables,
+\begin{equation}
+    \frac{\mathrm{d}\eta_1}{\eta_\infty - \eta_1} = k\,\mathrm{d}\Gamma.
+    \label{ap:eq:separated}
+\end{equation}
+The left-hand side is integrated with the substitution $u = \eta_\infty - \eta_1$, for which $\mathrm{d}u = -\,\mathrm{d}\eta_1$ and therefore $\int \mathrm{d}\eta_1/(\eta_\infty - \eta_1) = -\int \mathrm{d}u/u = -\ln\lvert u \rvert$, so that
+\begin{equation}
+    -\ln\lvert \eta_\infty - \eta_1 \rvert = k\,\Gamma + C_1,
+    \label{ap:eq:integrated}
+\end{equation}
+with $C_1$ a constant of integration. Multiplying by $-1$ and exponentiating both sides,
+\begin{equation}
+    \lvert \eta_\infty - \eta_1 \rvert = e^{-C_1}\,e^{-k\Gamma} \equiv C\,e^{-k\Gamma},
+    \label{ap:eq:exponentiated}
+\end{equation}
+where $C = e^{-C_1}$ absorbs the constant together with the sign of the difference, which is fixed by the initial condition and does not change, since $\eta_1$ approaches $\eta_\infty$ monotonically and cannot cross it. Solving,
+\begin{equation}
+    \eta_1(\Gamma) = \eta_\infty - C\,e^{-k\Gamma},
+    \label{ap:eq:sol_partial}
+\end{equation}
+and imposing the entry condition $\eta_1(\Gamma = 0) = \eta_{1,0}$, which gives $C = \eta_\infty - \eta_{1,0}$, the general solution is
+\begin{equation}
+    \eta_1(\Gamma) = \eta_\infty + \left(\eta_{1,0} - \eta_\infty\right)e^{-k\Gamma}.
+    \label{ap:eq:sol_general}
+\end{equation}
+The population departs from whatever order it possessed on entry and approaches the equilibrium exponentially, the initial condition being forgotten at the rate $k$. It is worth noting that \eqref{ap:eq:sol_general} does not require $\eta_{1,0} < \eta_\infty$: a population entering the mold \emph{more} aligned than the equilibrium would be disordered by the flow down to the same value, the equilibrium being an attractor from both sides.
+
+When the fibers enter from a disordered state, $\eta_{1,0} = 0$, and \eqref{ap:eq:sol_general} collapses to the two-parameter form
+\begin{equation}
+    \eta_1(\Gamma) = \eta_\infty\left(1 - e^{-k\Gamma}\right).
+    \label{ap:eq:sol_reset}
+\end{equation}
+The two parameters are now read directly from the solution rather than postulated. The asymptotic value approached as $\Gamma \to \infty$ is the maximum attainable order,
+\begin{equation}
+    \eta_{1,\max} \equiv \eta_\infty = \frac{a}{a + b},
+    \label{ap:eq:etamax}
+\end{equation}
+which is the equilibrium \eqref{ap:eq:eta_eq}, and the characteristic strain, defined so that the exponent takes the standard form $e^{-\Gamma/\Gamma^{*}}$, is the reciprocal of the total rate constant,
+\begin{equation}
+    \Gamma^{*} \equiv \frac{1}{k} = \frac{1}{a + b}.
+    \label{ap:eq:gammastar}
+\end{equation}
+Substituting \eqref{ap:eq:etamax} and \eqref{ap:eq:gammastar} into \eqref{ap:eq:sol_reset} recovers the saturation law \eqref{ap:eq:saturation_final}, completing the derivation. Neither parameter was assumed: $a/(a+b)$ arises from factoring $(a+b)$ in \eqref{ap:eq:relaxation} and is the equilibrium value of the balance, while $1/(a+b)$ is the reciprocal of the rate constant multiplying $\Gamma$ in the exponent.
+
+\subsection{The Predicted Magnitude of the Characteristic Strain}
+\label{ap:subsec:magnitude}
+
+Substituting the rates obtained in Section~\ref{ap:sec:projection}, $b = 2dC_I$ and $a$ given by \eqref{ap:eq:a_value}, places the two parameters in terms of the physical variables of the problem,
+\begin{equation}
+    \eta_{1,\max} = \left[1 + \frac{(d-1)(d+2)}{\xi}\cdot\frac{\dot{\gamma}}{D_1}\,C_I\right]^{-1},
+    \qquad
+    \Gamma^{*} = \left[\frac{2d\,\xi}{(d-1)(d+2)}\cdot\frac{D_1}{\dot{\gamma}} + 2\,d\,C_I\right]^{-1},
+    \label{ap:eq:params_physical}
+\end{equation}
+which shows explicitly that the fiber content enters both parameters, and enters both through $C_I$ alone. For slender fibers in a planar shear flow, for which $\xi \approx 1$, $d = 2$ and $D_1/\dot{\gamma} = \tfrac12$, these reduce to $\eta_{1,\max} = \left(1 + 8\,C_I\right)^{-1}$ and $\Gamma^{*} = \left(0.5 + 4\,C_I\right)^{-1}$, which places $\Gamma^{*}$ at order unity for the interaction coefficients reported for fiber suspensions \cite{bay1992fiber}.
+
+The characteristic strains fitted in this work are one to two orders of magnitude larger than that, and the discrepancy is not a numerical accident but the clearest evidence the data offer against the idealization from which \eqref{ap:eq:params_physical} descends. Since $\Gamma^{*} = 1/(a+b)$ and $b$ can only grow with the dosage, a characteristic strain far in excess of unity requires an ordering rate $a$ far below the value \eqref{ap:eq:a_value} predicts. Three of the assumptions collected in Section~\ref{ap:sec:validity} would produce exactly that. Assumption A1 fails wherever the flow turns, so the principal direction of the fibers lags behind the principal stretching direction of the flow and the deformation orders the population less efficiently than the aligned-axis estimate assumes. The estimate \eqref{ap:eq:a_value} is evaluated at the isotropic state, where the ordering is fastest, and $f(\eta_1)$ is convex rather than linear in a real suspension, so A2 overestimates the ordering supplied at every intermediate degree of alignment. And the deformation delivered in a yield-stress fluid is confined to thin sheared layers, so a fiber travelling within the plug accumulates strain that is counted in $\Gamma$ only to the extent that it passes through those layers, and the strain that reaches the fiber is a fraction of the strain the flow contains. The prediction of \eqref{ap:eq:params_physical} is therefore an upper bound on the ordering rate and a lower bound on the characteristic strain, and it is reported here as such: it establishes the scale on which the idealized model would operate, and the distance between that scale and the measured one is the measure of how far a casting departs from the flows for which the model was built.
+
+% ----------------------------------------------------------------------
+\section{Interpretation and Identifiability of the Parameters}
+\label{ap:sec:params}
+
+\paragraph{Meaning of the two parameters.}
+The maximum order $\eta_{1,\max} = a/(a+b)$ is the share of the ordering rate within the total of the ordering and randomizing rates, and it is the ceiling of the curve: the highest degree of alignment the population can reach, however long the mix continues to flow. When the flow dominates, at low fiber content, $a \gg b$ and $\eta_{1,\max}$ approaches unity; when the interactions dominate, at high fiber content, $b$ grows and $\eta_{1,\max}$ falls. The characteristic strain $\Gamma^{*} = 1/(a+b)$ is the strain scale of the saturation. At $\Gamma = \Gamma^{*}$ the population has covered a fraction $1 - e^{-1} \approx 0.63$ of the distance to $\eta_{1,\max}$, at $\Gamma = 2\Gamma^{*}$ a fraction $1 - e^{-2} \approx 0.86$, and by $\Gamma \approx 3\Gamma^{*}$ it is saturated for practical purposes. It is not a threshold below which nothing happens: the alignment grows fastest at $\Gamma = 0$ and decelerates thereafter, and $\Gamma^{*}$ marks the strain at which the approach is essentially complete rather than the strain at which it begins.
+
+\paragraph{Recovering the individual rates.}
+The two rates can be recovered algebraically from the fitted parameters. Inverting \eqref{ap:eq:etamax} and \eqref{ap:eq:gammastar} gives $a + b = 1/\Gamma^{*}$ and $\eta_{1,\max} = a\,\Gamma^{*}$, and therefore
+\begin{equation}
+    a = \frac{\eta_{1,\max}}{\Gamma^{*}},
+    \qquad
+    b = \frac{1 - \eta_{1,\max}}{\Gamma^{*}}.
+    \label{ap:eq:ab}
+\end{equation}
+These values are not reported as physical results, for three reasons. First, $a$ is an effective constant, as established in Section~\ref{ap:sec:projection}: it lumps together the shape factor, the closure, the residual violation of the axis-locking assumption, and the variation of the flow kinematics along the fiber trajectory, and it therefore has no universal interpretation. Second, \eqref{ap:eq:ab} inherits and amplifies the uncertainty of $\eta_{1,\max}$ and $\Gamma^{*}$ through the division, and is undefined wherever $\eta_{1,\max}$ is itself unidentifiable, which occurs whenever the accumulated strain available in the experiment does not reach the saturation plateau. Third, and most importantly, the two-constant form imposes a coupling between $\eta_{1,\max}$ and $\Gamma^{*}$ that the measurements do not support, as shown next.
+
+\paragraph{The two-constant form is structurally incomplete.}
+Both parameters share the denominator $(a+b)$, and this couples them. Suppose, as the model assumes, that $a$ is independent of the fiber content and that the interactions act only by raising $b = 2dC_I$. Then increasing the dosage increases $b$, which increases $(a+b)$, which lowers $\Gamma^{*} = 1/(a+b)$ and lowers $\eta_{1,\max} = a/(a+b)$ together. A richer mix would align less, but would saturate \emph{sooner}. The experimental observation that $\Gamma^{*}$ \emph{increases} with the fiber content while $\eta_{1,\max}$ decreases is therefore not merely a quantitative discrepancy but a qualitative contradiction of the constant-$a$ assumption, and it can be turned into a statement about $a$. Writing $\phi$ for the fiber volume fraction, the observation $\mathrm{d}\Gamma^{*}/\mathrm{d}\phi > 0$ requires
+\begin{equation}
+    \frac{\mathrm{d}}{\mathrm{d}\phi}\left(a + b\right) < 0
+    \qquad\Longrightarrow\qquad
+    \frac{\mathrm{d}a}{\mathrm{d}\phi} < -\,\frac{\mathrm{d}b}{\mathrm{d}\phi}
+    = -\,2\,d\,\frac{\mathrm{d}C_I}{\mathrm{d}\phi} < 0,
+    \label{ap:eq:slow_kinetics}
+\end{equation}
+since $C_I$ increases with $\phi$. The same conclusion follows more directly from \eqref{ap:eq:ab}: $a = \eta_{1,\max}/\Gamma^{*}$ has a decreasing numerator and an increasing denominator, so $a$ must decrease with the dosage, and it must decrease faster than $b$ increases. The interactions therefore do not merely randomize the population; they also \emph{degrade the effective ordering rate supplied by the flow}, so that a concentrated suspension aligns not only less but more slowly, with respect to accumulated strain, than a dilute one. This is the slow-kinetics behavior documented for concentrated fiber suspensions, and it motivated the reduced-strain-closure and anisotropic-rotary-diffusion extensions of the Folgar-Tucker model \cite{wang2008objective,phelps2009anisotropic}. The present work does not adopt those extensions, since the object here is a reduced description rather than a full constitutive model, but it inherits their diagnosis: $\eta_{1,\max}$ and $\Gamma^{*}$ are treated as independent phenomenological parameters, fitted directly to the measured orientation, and not as two functions of a single interaction coefficient.
+
+\paragraph{The dimensionless ratio.}
+Where a connection to the interaction coefficient is nevertheless required, it is made through the ratio of the two rates, which is free of the division by $\Gamma^{*}$ and therefore of its uncertainty,
+\begin{equation}
+    \frac{b}{a} = \frac{1 - \eta_{1,\max}}{\eta_{1,\max}},
+    \label{ap:eq:ratio}
+\end{equation}
+a quantity obtained from $\eta_{1,\max}$ alone. Substituting $b = 2dC_I$ and \eqref{ap:eq:a_value},
+\begin{equation}
+    \frac{b}{a} = \frac{(d-1)(d+2)}{\xi}\cdot\frac{\dot{\gamma}}{D_1}\cdot C_I ,
+    \label{ap:eq:ratio_CI}
+\end{equation}
+so that $b/a$ is proportional to $C_I$ \emph{if and only if} $a$ is independent of the fiber content. Since \eqref{ap:eq:slow_kinetics} establishes that it is not, \eqref{ap:eq:ratio_CI} must be read with care. The ratio remains a monotonically increasing measure of the interaction strength, and it is the quantity the data determine most robustly, but inverting it for $C_I$ under the constant-$a$ assumption overestimates the interaction coefficient, since the fitted $b/a = 2dC_I/a(\phi)$ carries the decrease of $a$ as well as the increase of $C_I$. Accordingly, $b/a$ is reported here as a dimensionless index of the disordering strength of the mix, and not as a determination of $C_I$.
+
+\paragraph{The entry condition.}
+The reduction to the two-parameter form \eqref{ap:eq:sol_reset} rests on the assumption $\eta_{1,0} = 0$. The general solution \eqref{ap:eq:sol_general} retains a nonzero entry order, and collapses to the two-parameter form only when $\eta_{1,0} \approx 0$. In the experiments reported here the condition is supplied by the casting procedure itself: the material falls from the outlet of the L-shape into the beam, and the impact is a disordered deformation event that the alignment carried out of the upstream geometry does not survive, so the fibers arrive in a near-isotropic state independently of the strain they accumulated before it. The consequence of the assumption failing is bounded rather than open. A nonzero entry order absorbed into a two-parameter fit is not simply an error of scale: expanding \eqref{ap:eq:sol_general} for small $\Gamma$ shows that an unmeasured $\eta_{1,0} > 0$ raises the intercept of the curve, which the fit can only accommodate by inflating the ceiling and shortening the characteristic strain, so that the fitted $\eta_{1,\max}$ is biased upward and the fitted $\Gamma^{*}$ downward. Where the reset cannot be assumed, the three-parameter form must be fitted instead, at the cost of a parameter that the data are rarely able to constrain, since $\eta_{1,0}$ and $\Gamma^{*}$ are strongly correlated in the early part of the curve, which is precisely the part a casting delivers.
+
+% ----------------------------------------------------------------------
+\section{Planar Reduction and What it Costs}
+\label{ap:sec:planar}
+
+The orientation measurements are obtained on a single imaging plane, so the model is applied in its two-dimensional form. The identity between the planar order parameter and the measured quantity was established in Section~\ref{ap:subsec:eta_identity}, and is not repeated. What the reduction changes, and what it costs, are collected here.
+
+\paragraph{What changes.}
+Three numerical factors take their planar values, and no other element of the derivation is affected. The isotropic reference becomes $\bm{A}_{\mathrm{iso}} = \tfrac12\bm{I}$ rather than $\tfrac13\bm{I}$, the unit budget of orientation being shared among two directions rather than three, and the interaction term becomes $2C_I\dot{\gamma}\left(\bm{I} - 2\bm{A}\right)$ accordingly. The order parameter is $\eta_1 = 2\lambda_1 - 1$ rather than $(3\lambda_1 - 1)/2$, from \eqref{ap:eq:order_3d_2d}. And the two rates take the planar values $b = 4\,C_I$ and $a = \xi\,D_1/\dot{\gamma}$, from \eqref{ap:eq:disorder_term} and \eqref{ap:eq:a_value}, the planar ordering rate being larger than the spatial one by a factor of $\tfrac53$, since a fiber confined to a plane has one fewer direction into which the deformation can fail to drive it. The isotropic fourth moment likewise takes $c_2 = \tfrac18$ in place of $c_3 = \tfrac{1}{15}$.
+
+The saturation law \eqref{ap:eq:saturation_final}, the first-order relaxation from which it follows, and the interpretation of $\eta_{1,\max}$ and $\Gamma^{*}$ are unchanged. The form of the curve is dimension-independent.
+
+\paragraph{Consistency of the two variables.}
+The accumulated deformation is evaluated from the in-plane velocity gradient, with the planar shear rate $\dot{\gamma} = \sqrt{2\,D_{ij}D_{ij}}$ and the indices restricted to the measurement plane, so that the dependent variable $\eta_1$ and the independent variable $\Gamma$ are defined within the same plane and the fit is internally consistent. This is not automatic and it is worth stating: a planar order parameter read against a strain computed from a three-dimensional velocity field would mix two descriptions and produce a fit whose parameters belong to neither.
+
+\paragraph{The cost: out-of-plane projection.}
+The reduction assumes that the out-of-plane component of the fiber orientation is small, which holds when the imaging plane contains the principal flow direction, and it introduces a bias whenever it does not. A fiber inclined out of the plane by an angle $\psi$ projects onto it as a shorter rod, and its projected in-plane angle is not the angle it holds in space. The bias is systematic and it has a definite sign. A rod inclined out of the plane projects toward the direction of the projection axis, which is to say that out-of-plane fibers appear more aligned with the imaging plane than they are, and the measured $\eta_1$ therefore \emph{overestimates} the alignment of the three-dimensional population. The magnitude of the effect grows with $\psi$, and it is smallest exactly where the reduction is most nearly valid.
+
+Two circumstances of the present experiment bound this. The flow is confined between two walls separated by a distance small compared with the length of the mold, so the out-of-plane velocity component is small and the fibers have little occasion to acquire a large $\psi$. And the bias, being systematic, acts in the same direction at every dosage, so it displaces the three curves of the saturation law together and does not manufacture a separation between them. It inflates $\eta_{1,\max}$; it does not produce the ordering of the dosages that the analysis reports. The reservation therefore attaches to the absolute values of the fitted ceiling and not to the comparison across fiber contents, which is the conclusion the measurements are asked to support.
+
+% ----------------------------------------------------------------------
+\section{Assumptions and Domain of Validity}
+\label{ap:sec:validity}
+
+The derivation has introduced its assumptions at the points where they are needed, and they are collected here so that the range within which the saturation law may be applied is unambiguous. Table~\ref{ap:tab:assumptions} lists them, together with the step at which each enters and the consequence of its failure.
+
+\begin{table}[htb]
+    \centering
+    \caption{Assumptions underlying the orientation saturation law.}
+    \label{ap:tab:assumptions}
+    \small
+    \begin{tabular}{p{0.24\textwidth} p{0.20\textwidth} p{0.44\textwidth}}
+        \hline
+        \textbf{Assumption} & \textbf{Enters at} & \textbf{Consequence of failure} \\
+        \hline
+        Rigid fibers of uniform aspect ratio & Eq.~\eqref{ap:eq:jeffery} & The shape factor $\xi$ is not a single constant; $a$ becomes a distribution average. \\[4pt]
+        Fibers follow the fluid, without migration or settling & Eq.~\eqref{ap:eq:A_def} & The local fiber content, and therefore $C_I$, varies with position and $b$ is no longer uniform. \\[4pt]
+        Semi-dilute regime: hydrodynamic interactions, no contact network & Eq.~\eqref{ap:eq:interaction_form} & At high dosage, direct contact and jamming introduce mechanisms that a rotary diffusion cannot represent. \\[4pt]
+        Axis locking, $\bm{v}_1 \approx \bm{e}_1$ (A1) & Eq.~\eqref{ap:eq:order_term} & The deformation term is no longer a function of $\eta_1$ alone and may transiently reduce the alignment. \\[4pt]
+        Linear interpolation of the ordering term (A2) & Eq.~\eqref{ap:eq:order_term} & $a$ acquires a dependence on $\eta_1$; the exponential form is only approximate. \\[4pt]
+        Monotone flow, no reversal of the principal stretching direction & Eq.~\eqref{ap:eq:gamma} & $\Gamma$ continues to accumulate while the alignment falls, and the law loses its monotonicity. \\[4pt]
+        Isotropic entry, $\eta_{1,0} = 0$ & Eq.~\eqref{ap:eq:sol_reset} & The fitted ceiling is biased upward and the fitted characteristic strain downward. \\[4pt]
+        Orientation confined to the imaging plane & Sec.~\ref{ap:sec:planar} & The measured $\eta_1$ overestimates the three-dimensional alignment. \\[4pt]
+        Constant $C_I$, independent of the strain history & Eq.~\eqref{ap:eq:strain_form} & The strain independence of \eqref{ap:eq:strain_form} is lost and the law is no longer rate-independent. \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Two of these deserve a closing remark, because they bound the application most tightly.
+
+The first is the requirement of a monotone flow. The independent variable $\Gamma$ accumulates the magnitude of the deformation and is insensitive to its direction, so a flow that reverses, or that turns sharply around a corner of the mold, continues to increase $\Gamma$ while the principal stretching direction rotates away from the direction in which the fibers have already been aligned. Under such conditions the deformation term ceases to order the population and begins to disorder it, assumption A1 fails, and the monotone saturation predicted by \eqref{ap:eq:saturation_final} is not to be expected. This is not a hypothetical concern in the present geometry, whose defining feature is a ninety-degree bend, and it is the reason the law is traced in the beam, downstream of the bend, rather than across the whole of the mold.
+
+The second is the semi-dilute requirement. The Folgar-Tucker diffusion represents fiber-fiber interactions as a hydrodynamic randomization, an idealization that holds while the fibers disturb one another through the fluid but do not touch. At the dosages employed in a real UHPC mix the suspension exceeds the concentration at which direct contact begins to contribute, and the alignment is limited not only by the randomizing agency represented in the model but also by the geometric obstruction of one fiber by another, a mechanism absent from \eqref{ap:eq:advani_tucker}. The dosages of the present experiment lie below that threshold, at the lower edge of the semi-dilute range, so the model is applied within its domain; but it is also applied where the mechanism it represents is weakest, which is a limitation of the experiment rather than of the model, and it is discussed as such in the main text.

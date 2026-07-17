@@ -1,0 +1,191 @@
+\chapter{PIV and PTV Block-Structure Sensitivity Analysis}
+\label{ap:block_structure}
+
+
+\label{ap:block:intro}
+
+The two optical techniques process the recorded frames in fundamentally different ways, and the block structure that governs each follows from that difference. PIV correlates a \emph{pair} of frames and returns the displacement of the tracer pattern between them, so what it must control is the separation between the two frames of a pair: too small and the displacement falls below the correlation's resolution, too large and the pattern decorrelates. PTV links a \emph{sequence} of detections and follows each fiber from frame to frame, so what it must control is the interval between consecutive analyzed frames. Both intervals must widen as the flow decelerates, because a spacing that resolves the fast onset produces motions too small to measure once the material has nearly arrested, and this appendix reports the diagnostic that fixes where each widening is placed, demonstrates that the resulting fields do not depend on the particular choice, and states the block structures adopted.
+
+The two techniques are therefore parameterized differently, and the distinction is carried through the whole appendix.
+
+For PIV, each block is defined by two quantities. The \emph{inter-pair skip} is the number of frames passed over between the two frames of a correlated pair, and it sets the time separation $\Delta t$ of the pair, and hence the tracer displacement the correlation resolves; it is raised as the flow slows so that the tracers move a measurable distance between the two frames. The \emph{final skip} is the number of frames passed over after a pair is closed and before the next pair begins, and it sets how often a velocity field is produced, that is, the temporal resolution of the series. Together with the two frames of the pair itself, these fix the block length, $\text{block} = \text{skip}_{\text{inter}} + \text{skip}_{\text{final}} + 2$, which is the spacing between the start of one pair and the start of the next, and which is chosen so that the time step $\text{block}/\text{fps}$ stays approximately constant within each velocity regime.
+
+For PTV, each block is defined by a single \emph{skip}, the number of frames passed over between two analyzed frames, since the tracking is continuous and Lagrangian and simply follows each fiber through the frames it retains.
+
+\section{PIV}
+\label{ap:block:piv}
+
+The PIV diagnostic is the rate of spurious vectors returned by the Universal Outlier Detection test of Equation~\eqref{eq:uod}. When the inter-pair separation is too small for the flow, the tracer displacement approaches the sub-pixel noise, the correlation returns incoherent vectors, and the spurious rate rises; the appropriate inter-pair skip for a given phase of the filling is the one that minimizes that rate. Figures~\ref{fig:block_piv_02} and~\ref{fig:block_piv_05} show, for camera~1 of each matrix, the average velocity recovered under four inter-pair skips together with the corresponding spurious rate. The velocity fields converge as the flow slows, so the choice of skip does not alter the measured field once the flow is in the regime for which the skip is intended, and the spurious rate of each skip is lowest over a distinct interval, moving to later times as the skip grows. The block boundaries are placed where the spurious curve of one skip crosses below that of the next.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=1\textwidth]{Ilustraciones/all_skips_overlay_02.png}
+    \caption{PIV inter-pair skip sensitivity for Carbopol~$0.2\%$, camera~1. Left: average velocity under four inter-pair skips, showing convergence as the flow stabilizes. Right: percentage of spurious vectors identified by the UOD test, on a logarithmic axis. Each skip minimizes the spurious rate over its own interval of the filling, which fixes the transition to the next.}
+    Source: Author's own elaboration.
+    \label{fig:block_piv_02}
+\end{figure}
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=1\textwidth]{Ilustraciones/all_skips_overlay_05.png}
+    \caption{PIV inter-pair skip sensitivity for Carbopol~$0.5\%$, camera~1, over the longer window the stiffer matrix requires. Axes and conventions as in Figure~\ref{fig:block_piv_02}.}
+    Source: Author's own elaboration.
+    \label{fig:block_piv_05}
+\end{figure}
+
+The onset is the exception, and it is treated separately. There the velocity is highest, so decorrelation rather than under-resolution is the risk, and the smallest inter-pair skip is retained even where a larger one returns a marginally lower spurious rate, because it is the smallest separation that keeps the tracer pattern within the interrogation window between the two frames.
+
+The block structures adopted for PIV are given in Table~\ref{tab:blocks_piv}. Cameras~1 to~3 record at $220\,\mathrm{fps}$ and camera~4, which resolves the fast reorientation at the outlet, at $660\,\mathrm{fps}$. The near-constant time step of each regime, in the final column, is the quantity the block length is chosen to hold fixed.
+
+\begin{table}[htb]
+\centering
+\footnotesize
+\caption{PIV block structure by camera and matrix. Each block is defined by its inter-pair skip $s_{\text{i}}$ (frames between the two frames of a correlated pair) and its final skip $s_{\text{f}}$ (frames between one pair and the next); the block length $s_{\text{i}}+s_{\text{f}}+2$ sets the time step $\Delta t = \text{block}/\text{fps}$. Cameras~1--3 record at $220\,\mathrm{fps}$, camera~4 at $660\,\mathrm{fps}$.}
+\label{tab:blocks_piv}
+\begin{tabular}{c c S[table-format=2.1] S[table-format=2.1] c c c S[table-format=4.1]}
+\toprule
+\textbf{Matrix} & \textbf{Cam} & {\textbf{$t_0$ [s]}} & {\textbf{$t_1$ [s]}} & {\textbf{$s_{\text{i}}$}} & {\textbf{$s_{\text{f}}$}} & \textbf{fps} & {\textbf{$\Delta t$ [ms]}} \\
+\midrule
+\multirow{14}{*}{$0.2\%$}
+ & \multirow{3}{*}{1} & 0.0 & 6.5 & 0 & 9 & 220 & 50.0 \\
+ & & 6.5 & 10.0 & 2 & 18 & 220 & 100.0 \\
+ & & 10.0 & 20.0 & 8 & 12 & 220 & 100.0 \\
+\cmidrule(l){2-8}
+ & \multirow{4}{*}{2} & 0.0 & 1.5 & 0 & 9 & 220 & 50.0 \\
+ & & 1.5 & 3.0 & 2 & 18 & 220 & 100.0 \\
+ & & 3.0 & 6.0 & 4 & 16 & 220 & 100.0 \\
+ & & 6.0 & 20.0 & 8 & 12 & 220 & 100.0 \\
+\cmidrule(l){2-8}
+ & \multirow{4}{*}{3} & 0.0 & 2.0 & 0 & 9 & 220 & 50.0 \\
+ & & 2.0 & 5.0 & 2 & 18 & 220 & 100.0 \\
+ & & 5.0 & 7.0 & 4 & 16 & 220 & 100.0 \\
+ & & 7.0 & 20.0 & 8 & 12 & 220 & 100.0 \\
+\cmidrule(l){2-8}
+ & \multirow{3}{*}{4} & 0.0 & 4.5 & 0 & 20 & 660 & 33.3 \\
+ & & 4.5 & 8.0 & 2 & 18 & 660 & 33.3 \\
+ & & 8.0 & 20.0 & 8 & 12 & 660 & 33.3 \\
+\midrule
+\multirow{15}{*}{$0.5\%$}
+ & \multirow{5}{*}{1} & 0.0 & 0.2 & 0 & 9 & 220 & 50.0 \\
+ & & 0.2 & 5.0 & 1 & 19 & 220 & 100.0 \\
+ & & 5.0 & 8.0 & 2 & 18 & 220 & 100.0 \\
+ & & 8.0 & 15.0 & 4 & 16 & 220 & 100.0 \\
+ & & 15.0 & 40.0 & 8 & 34 & 220 & 200.0 \\
+\cmidrule(l){2-8}
+ & \multirow{2}{*}{2} & 0.0 & 15.0 & 8 & 12 & 220 & 100.0 \\
+ & & 15.0 & 40.0 & 16 & 4 & 220 & 100.0 \\
+\cmidrule(l){2-8}
+ & \multirow{2}{*}{3} & 0.0 & 8.0 & 0 & 218 & 220 & 1000.0 \\
+ & & 8.0 & 40.0 & 16 & 4 & 220 & 100.0 \\
+\cmidrule(l){2-8}
+ & \multirow{4}{*}{4} & 0.0 & 1.5 & 0 & 9 & 660 & 16.7 \\
+ & & 1.5 & 7.5 & 2 & 18 & 660 & 33.3 \\
+ & & 7.5 & 20.0 & 4 & 16 & 660 & 33.3 \\
+ & & 20.0 & 40.0 & 8 & 12 & 660 & 33.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first block of camera~3 in the stiffer matrix carries no analysis: the beam it views receives no material for the first eight seconds, so the block is a placeholder spanning that dead interval, and its wide spacing reflects the absence of anything to measure rather than a resolved velocity field.
+
+\section{PTV}
+\label{ap:block:ptv}
+
+The Lagrangian analysis uses cameras~1 to~3, which view the L-shape and the beam; camera~4, dedicated to the outlet, does not enter the fiber tracking. The PTV diagnostic is the pair displacement $\Delta x$, the distance a fiber travels between two analyzed frames, against a floor of $0.25\,\mathrm{mm}$ below which the displacement can no longer be separated from the localization noise in the fiber position and the link becomes unreliable. Figures~\ref{fig:block_ptv_02} and~\ref{fig:block_ptv_05} show $\Delta x$ under a sequence of skips: each skip holds the displacement above the floor over its own interval, and the point at which a given skip approaches the floor is the point at which the next, larger skip takes over.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.75\textwidth]{Ilustraciones/pair_displacement_zones_car_02.png}
+    \caption{PTV skip sensitivity for Carbopol~$0.2\%$. Pair displacement $\Delta x$, the distance a fiber travels between analyzed frames, under four skips, against the floor of $0.25\,\mathrm{mm}$ (dashed). Each skip is drawn bold over the interval in which it is adopted; below the floor the displacement is indistinguishable from the localization noise.}
+    Source: Author's own elaboration.
+    \label{fig:block_ptv_02}
+\end{figure}
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.75\textwidth]{Ilustraciones/pair_displacement_zones_car_05.png}
+    \caption{PTV skip sensitivity for Carbopol~$0.5\%$Pair displacement $\Delta x$, the distance a fiber travels between analyzed frames, under four skips, against the floor of $0.25\,\mathrm{mm}$ (dashed). Each skip is drawn bold over the interval in which it is adopted; below the floor the displacement is indistinguishable from the localization noise.}
+    Source: Author's own elaboration.
+    \label{fig:block_ptv_05}
+\end{figure}
+
+The block structures adopted for PTV are given in Table~\ref{tab:blocks_ptv}, together with the search radius $\Delta x_{\max}$ within which a fiber is sought in the next analyzed frame, tightened as the flow slows and the displacements shorten.
+
+\begin{table}[htb]
+\centering
+\footnotesize
+\caption{PTV block structure by camera and matrix, for the three cameras used in the fiber tracking. Each block is defined by its skip (frames between analyzed frames) and the maximum linking distance $\Delta x_{\max}$. All three cameras record at $220\,\mathrm{fps}$.}
+\label{tab:blocks_ptv}
+\begin{tabular}{c c S[table-format=2.1] S[table-format=2.1] c S[table-format=1.1]}
+\toprule
+\textbf{Matrix} & \textbf{Cam} & {\textbf{$t_0$ [s]}} & {\textbf{$t_1$ [s]}} & \textbf{Skip} & {\textbf{$\Delta x_{\max}$ [mm]}} \\
+\midrule
+\multirow{13}{*}{$0.2\%$}
+ & \multirow{4}{*}{1} & 0.0 & 2.5 & 0 & 3.0 \\
+ & & 2.5 & 5.0 & 2 & 2.5 \\
+ & & 5.0 & 8.0 & 4 & 2.0 \\
+ & & 8.0 & 20.0 & 8 & 2.0 \\
+\cmidrule(l){2-6}
+ & \multirow{4}{*}{2} & 0.0 & 3.0 & 0 & 3.0 \\
+ & & 3.0 & 5.0 & 2 & 2.5 \\
+ & & 5.0 & 8.0 & 4 & 2.0 \\
+ & & 8.0 & 20.0 & 8 & 2.0 \\
+\cmidrule(l){2-6}
+ & \multirow{5}{*}{3} & 0.0 & 0.5 & 10 & 3.0 \\
+ & & 0.5 & 1.5 & 0 & 3.0 \\
+ & & 1.5 & 3.0 & 2 & 2.5 \\
+ & & 3.0 & 6.0 & 4 & 2.0 \\
+ & & 6.0 & 20.0 & 8 & 2.0 \\
+\midrule
+\multirow{12}{*}{$0.5\%$}
+ & \multirow{5}{*}{1} & 0.0 & 0.2 & 0 & 3.0 \\
+ & & 0.2 & 3.0 & 2 & 2.5 \\
+ & & 3.0 & 8.0 & 4 & 2.5 \\
+ & & 8.0 & 15.0 & 8 & 2.5 \\
+ & & 15.0 & 40.0 & 16 & 2.5 \\
+\cmidrule(l){2-6}
+ & \multirow{4}{*}{2} & 0.0 & 0.2 & 0 & 3.0 \\
+ & & 0.2 & 3.0 & 4 & 2.5 \\
+ & & 3.0 & 15.0 & 8 & 2.5 \\
+ & & 15.0 & 40.0 & 16 & 2.5 \\
+\cmidrule(l){2-6}
+ & \multirow{3}{*}{3} & 0.0 & 10.0 & 10 & 3.0 \\
+ & & 10.0 & 15.0 & 8 & 2.5 \\
+ & & 15.0 & 40.0 & 16 & 2.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Computational Cost}
+\label{ap:block:cost}
+
+The block structure reduces the computational load, but the quantity reduced differs between the two techniques, and the two are reported on their own terms rather than on a common one.
+
+For PIV the cost is the number of correlated pairs, since each pair is one cross-correlation regardless of how the frames within it are spaced. A block of length $b = s_{\text{i}} + s_{\text{f}} + 2$ produces one pair, and the next pair begins $b$ frames later, so a phase spanning $F$ frames yields $F/b$ pairs, against the $F$ that a correlation of every consecutive pair would require. It is the final skip, not the inter-pair skip, that governs this saving: widening the separation within a pair changes the displacement resolved but not the number of pairs, whereas widening the gap between pairs is what reduces their count.
+
+For PTV the cost is the number of frames analyzed, since the tracking processes each retained frame once. A block of skip $s$ over $F$ frames analyzes $F/(s+1)$ of them.
+
+Table~\ref{tab:block_cost} reports both.
+
+\begin{table}[htb]
+\centering
+\footnotesize
+\caption{Reduction in computational load relative to processing every frame: for PIV, the reduction in the number of correlated pairs; for PTV, the reduction in the number of frames analyzed. PTV uses cameras~1--3 only.}
+\label{tab:block_cost}
+\begin{tabular}{c S[table-format=2.1] S[table-format=2.1] S[table-format=2.1] S[table-format=2.1]}
+\toprule
+ & \multicolumn{2}{c}{\textbf{PIV (pairs)}} & \multicolumn{2}{c}{\textbf{PTV (frames)}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\textbf{Camera} & {\textbf{$0.2\%$ [\%]}} & {\textbf{$0.5\%$ [\%]}} & {\textbf{$0.2\%$ [\%]}} & {\textbf{$0.5\%$ [\%]}} \\
+\midrule
+1 & 94.0 & 96.9 & 73.7 & 89.0 \\
+2 & 95.1 & 95.5 & 72.0 & 91.1 \\
+3 & 95.0 & 96.3 & 81.5 & 92.7 \\
+4 & 95.5 & 95.3 & {--} & {--} \\
+\midrule
+\textbf{Overall} & \textbf{95.1} & \textbf{95.7} & \textbf{75.7} & \textbf{90.9} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The PIV analysis processes about one pair in twenty of what an exhaustive correlation would, a reduction above $94\%$ for every camera and both matrices, because even the fastest phase spaces its pairs widely and the long arrested phase spaces them wider still. The PTV reduction is smaller and more variable, between $72$ and $93\%$, and it is smallest in the softer matrix, whose filling is brief and largely fast enough to demand the smallest skips, and largest in the stiffer matrix, whose long slow arrest is tracked at the widest spacing. In both techniques and both matrices the saving is what makes the full campaign tractable without sacrificing the temporal resolution the fast early phase requires.

@@ -1,0 +1,471 @@
+% cap3.tex
+\cleardoublepage
+\chapter{Methodology}
+\label{metodo} % la etiqueta para referencias
+
+%\thispagestyle{fancy} % Cambia el estilo solo para esta página
+%\fancyhf{}
+%\fancyfoot[R]{\thepage}
+%\renewcommand{\headrulewidth}{0pt}
+
+% El asterisco (*) asegura que el fondo se aplique SOLO a esta página
+\AddToShipoutPictureBG*{%
+  \AtPageLowerLeft{%
+    % Ajustamos la imagen al ancho y alto total de la hoja física
+    \includegraphics[width=\paperwidth]{Ilustraciones/ChapterMethodology.png}%
+  }%
+}
+
+\vspace*{\fill}
+
+\begin{minipage}{0.45\textwidth}
+  \raggedright % Este comando fuerza la alineación solo a la derecha
+  \footnotesize
+   Self-developed 3D-printed\\optical table.
+\end{minipage}
+
+\newpage
+
+This chapter describes the experiment through which the deformation delivered to a fiber and the alignment it acquires are measured on the same flow and at the same instant. Section~\ref{sec:setup} presents the multi-camera arrangement and the optical table on which it is mounted, and records the resolution at which a fiber is seen, from which the uncertainty of every quantity reported in this work descends. Section~\ref{sec:fibers} specifies the steel fibers and establishes the concentration bounds their aspect ratio fixes. Section~\ref{sec:carbopol} gives the mixing protocol of the transparent analog and its rheological characterization, and locates the flow with respect to the yield stress, which is what confines the deformation to a small fraction of the domain. Sections~\ref{sec:piv_implementation} and~\ref{sec:ptv_implementation} describe the implementation of the two optical techniques, the first supplying the accumulated strain against which the saturation law is written and the second the orientation the law predicts, together with the measurement problems each poses in a transient, viscoplastic flow carrying specularly reflecting rods. Section~\ref{sec:campaign} sets out the campaign, which varies the fiber content at fixed geometry and fixed rheology, and states the dosages at which the hypothesis is put to the test and the bounds those dosages impose on what it can establish.
+
+\section{Experimental Setup}
+\label{sec:setup}
+
+A new experimental setup was designed from scratch based on the configuration proposed by \cite{maggi2023}, with modifications aimed at improving measurement repeatability, image quality, and spatial resolution. A multi-camera system was implemented to simultaneously capture both global flow patterns and localized high-speed phenomena. Figure~\ref{cameras_distribution} illustrates the camera distribution around the L-shape and beam containers.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=1\textwidth]{Ilustraciones/SetUp Simple.png}
+    \caption{Multi-camera setup for simultaneous PIV and PTV measurements. Cameras 1--3 provide wide-field coverage of the L-shape container (Cam 1) and beam container from orthogonal views (Cams 2--3). Camera 4 captures high-speed close-up footage of the L-shape outlet region to resolve initial flow development.}
+    Source: Author's own elaboration.
+    \label{cameras_distribution}
+\end{figure}
+
+Camera 1 captures the region of interest (ROI) of the L-shape container to track overall flow progression and fiber distribution, while Cameras 2 and 3 record the beam container from orthogonal angles. Camera 4 was positioned to capture a close-up view of the L-shape outlet at higher frame rate, resolving the rapid fiber reorientation occurring during the transition from vertical to horizontal flow. Table~\ref{cameras_specs} summarizes the specifications of each camera.
+
+All cameras were equipped with 24 mm $f$/1.8 lenses. The wide aperture ($f$/1.8) enables short exposure times, reducing motion blur, at the cost of reduced depth of field. The shallow depth of field is acceptable because the planar laser sheet for PIV and the narrow measurement volume for PTV ensure that only features within the focal plane are illuminated and contribute to the measurements. Because the analysis pairs the fluid and fiber fields at a common instant, the cameras were synchronized in hardware rather than by software timestamp: an external trigger signal drove the exposure of every camera, and the signals were aligned on an oscilloscope so that all cameras were triggered from a common time base. This ensures that a given frame index corresponds to the same physical instant across all views, which is the condition under which the velocity field measured by one camera and the fiber state measured by another can be compared at the same point in time.
+
+\begin{table}[htb]
+\centering
+\caption{Camera specifications and operating parameters.}
+\label{cameras_specs}
+\begin{tabular}{
+    c
+    S[table-format=3.0]
+    c
+    S[table-format=1.4]
+}
+\toprule
+\textbf{Camera} & {\textbf{Frame Rate}} & \textbf{Resolution} & {\textbf{Scale Factor}} \\
+ & {\textbf{(fps)}} & \textbf{(pixels)} & {\textbf{(mm/px)}} \\
+\midrule
+1 & 220 & 1024 $\times$ 1024 & 0.1250 \\
+2 & 220 & 1024 $\times$ 1024 & 0.1282 \\
+3 & 220 & 1024 $\times$ 1024 & 0.1282 \\
+4 & 660 & 384  $\times$ 384  & 0.0935 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The scale factors of Table~\ref{cameras_specs} fix the resolution at which a fiber is seen, and it is worth recording what they imply, since the uncertainty of every quantity reported in this work descends from them. At $0.125$~mm\,px$^{-1}$, a fiber of $13$~mm length and $0.2$~mm diameter projects onto approximately $104$~px along its axis and $1.6$~px across it. The fiber is therefore well resolved in length and barely resolved in width, which is the condition that makes its orientation recoverable to a fraction of a degree while making its detection sensitive to illumination, and it is the reason the detection stage is treated in Section~\ref{sec:ptv_implementation} as a measurement problem rather than as a preprocessing step. The distances from which these factors follow, together with the dimensions of the two containers, are given in Appendix~\ref{ap:setup}.
+
+Figure~\ref{set-up-render} shows a render of the complete experimental setup, and further views are given in Appendix~\ref{ap:sec:renders}. A custom-designed optical table was fabricated to mount the cameras, laser, LED panels, and acrylic containers, providing precise positioning control through a modular grid of threaded mounting points. This rigid platform ensures consistent component alignment between experiments, and it does more than improve repeatability.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\textwidth]{Ilustraciones/Lab1.png}
+    \caption{Render of the experimental setup, showing the multi-camera system, laser sheet configuration, and the acrylic containers for the L-shape and beam tests. The optical table allows precise positioning and alignment of all components.}
+    Source: Author's own elaboration.
+    \label{set-up-render}
+\end{figure}
+
+\section{Steel Fibers}
+\label{sec:fibers}
+
+The steel fibers used in all experiments were Dramix\textregistered{} OL 13/.20 (Bekaert), a commercially available straight steel fiber designed for fiber-reinforced concrete applications. Their physical and mechanical properties are summarized in Table~\ref{tab:fiber_properties}, and a size reference relative to a Chilean 10 peso coin is shown in Figure~\ref{fiberssizecoin}.
+
+\begin{table}[htb]
+\centering
+\caption{Physical and mechanical properties of the Dramix\textregistered{} OL 13/.20 steel fibers used in the experiments. The numerical density is the manufacturer's value and is the conversion factor by which fibers are counted by weighing.}
+\label{tab:fiber_properties}
+\begin{tabular}{
+    l
+    S[table-format=6.0]
+    l
+}
+\toprule
+\textbf{Property} & {\textbf{Value}} & \textbf{Unit} \\
+\midrule
+Total length ($L$)      & 13      & mm \\
+Diameter ($d_f$)        & 0.2     & mm \\
+Aspect ratio ($r_f = L/d_f$) & 65 & -- \\
+Elastic modulus         & 200     & GPa \\
+Tensile strength        & 2750    & MPa \\
+Numerical density       & 282556  & fibers/kg \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.4\textwidth]{Ilustraciones/FiberSizeBlueScale.png}
+    \caption{Fiber size relative to a 10 pesos chilean coin (diameter of 21 mm).}
+    Source: Author's own elaboration.
+    \label{fiberssizecoin}
+\end{figure}
+
+The aspect ratio $r_f = 65$ is the parameter that fixes the concentration regime, and it does so through the bounds established in Section~\ref{subsec:semi_dilute}. The dilute limit falls at $\phi_{sd} = r_f^{-2} = 0.024\%$ by volume and the concentrated limit at $\phi = r_f^{-1} = 1.54\%$.
+
+\section{Carbopol Mixing Protocol}
+\label{sec:carbopol}
+
+The preparation of the Carbopol Ultrez 10 polymer (Lubrizol) solutions followed the procedure described by \cite{tapia2025}. Two concentrations were prepared, $0.2\%$ and $0.5\%$ (carbopol/water), differing in yield stress by approximately a factor of two. The pair was chosen for the model the experiment is designed to validate: a CFD-DEM simulation is not verified by reproducing a single flow, since a model can be tuned to any one of them, but by reproducing the change a flow undergoes when a known property of the matrix is altered, and the yield stress is the property that governs the kinematics of a casting. The two formulations therefore supply a contrast in the one parameter against which the constitutive law of the simulated matrix must be checked. For each batch, deionized water was first measured and its initial pH verified to be approximately $7.0$. The corresponding amount of Carbopol powder was then gradually added over one minute while mixing with a mechanical stirrer at 150~rpm. Stirring was maintained for one hour to ensure complete and homogeneous dispersion of the polymer.
+
+Following dispersion, the pH was measured at five points throughout the mixture. Subsequently, the first dose of 1M NaOH solution was added and the mixture was stirred for 30 minutes. After this period, the pH was measured again and the second dose of 1M NaOH was added, followed by an additional 30 minutes of stirring. Finally, the pH was measured at five new points to confirm that the average value fell within the accepted range. The specific quantities of water, Carbopol, and NaOH for each concentration, along with the accepted final pH range, are summarized in Table~\ref{tab:carbopol_protocol}. The resulting gel was stored in a sealed container at 20\,$^{\circ}$C for 24 hours to ensure complete hydration and structural stabilization.
+
+\begin{table}[htb]
+\centering
+\caption{Preparation parameters for Carbopol Ultrez 10 solutions at 0.2\% and 0.5\% concentrations. NaOH additions are sequential: the primary dose initiates gelation and the secondary dose achieves the target pH range.}
+\label{tab:carbopol_protocol}
+\begin{tabular}{
+    l
+    S[table-format=4.0]
+    S[table-format=2.1]
+    S[table-format=2.0]
+    S[table-format=2.0]
+    l
+}
+\toprule
+\textbf{Carbopol} & {\textbf{\makecell{Water \\ (mL)}}} & {\textbf{\makecell{Carbopol \\ (g)}}} & {\textbf{\makecell{NaOH$_1$ \\ (mL)}}} & {\textbf{\makecell{NaOH$_2$ \\ (mL)}}} & \textbf{\makecell{Target \\ pH}} \\
+\midrule
+0.2\% & 1996 & 4.0  & 26 & 3  & 6.8\,--\,7.2 \\
+0.5\% & 1990 & 10.0 & 70 & 20 & 6.8\,--\,7.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Once stabilized, the gel was centrifuged in a Hettich Universal 320R centrifuge at 2000~rpm and 20\,$^{\circ}$C for 10 minutes to remove entrapped air bubbles, yielding a clear and optically homogeneous gel suitable for flow visualization experiments. The removal of bubbles is not cosmetic: an elongated bubble in a translucent gel presents to the detector of Section~\ref{sec:ptv_implementation} an object of the same aspect ratio and comparable contrast as a fiber, and is a source of false detections that no amount of training can wholly eliminate. Each prepared batch was used for a maximum of two experimental runs, and the same protocol was applied to both PIV and PTV measurements. The pH recorded at each of the three stages of the protocol, for every batch of the campaign, is given in Appendix~\ref{ap:carbopol}.
+
+\subsection{Rheological Characterization}
+\label{subsec:rheo_charac}
+
+The rheological behavior of both Carbopol formulations is described through the Herschel-Bulkley model introduced in Section~\ref{subsec:constitutive_models}, which requires three parameters: the yield stress $\tau_0$, the consistency index $K$, and the flow index $n$. Their determination is complicated by wall slip, a phenomenon in which a thin, polymer-depleted layer forms against smooth surfaces and allows the gel to slide before it yields in bulk. On the smooth walls of a conventional rheometer this effect systematically underestimates the yield stress of Carbopol suspensions \cite{younes2020slippery}, so a measurement strategy that avoids it is required for the present work.
+
+To obtain a slip-free estimate of the yield stress, $\tau_0$ was determined from the geometry of an arrested free-surface flow rather than from rotational rheometry \cite{coussot1996deposits}. When a yield-stress fluid is left to spread under gravity, it comes to rest once the gravitational driving stress can no longer overcome the yield resistance, so that the shape of the arrested deposit encodes $\tau_0$ directly and the measurement is made on the bulk material rather than at a wall. Applying the thin-film lubrication balance to the arrested layer \cite{balmforth2007viscoplastic} gives
+\begin{equation}
+    \tau_0 = \tfrac{1}{2}\,\rho\, g\, h_{\max}\,\tan\theta_{\infty},
+    \label{eq:yield_deposit}
+\end{equation}
+where $\rho$ is the fluid density, $g$ the gravitational acceleration, $h_{\max}$ the maximum height of the arrested fluid, and $\theta_{\infty}$ the inclination of the free surface at rest, the prefactor following from the balance between the gravitational driving stress and the yield resistance integrated over the depth of the layer. This procedure yields $\tau_0 = 40.6$~Pa for the $0.2\%$ formulation and $\tau_0 = 84.0$~Pa for the $0.5\%$ formulation. 
+
+With the yield stress fixed by the deposit method, the consistency index $K$ and the flow index $n$ were obtained by refitting steady-state flow-curve data to the Herschel-Bulkley model while holding $\tau_0$ at its slip-free value, so that the shear-thinning branch of the response is captured without reintroducing the bias associated with wall slip. The complete set of parameters for both formulations is summarized in Table~\ref{tab:carbopol_rheology}.
+
+\begin{table}[htb]
+\centering
+\caption{Herschel-Bulkley parameters for the two Carbopol Ultrez 10 formulations. The yield stress $\tau_0$ was determined from the arrested free-surface deposit to avoid wall-slip underestimation; the consistency index $K$ and flow index $n$ were refitted from flow-curve data with $\tau_0$ held fixed. The critical shear rate $\dot{\gamma}_c = (\tau_0/K)^{1/n}$ separates the yield-dominated from the viscous-dominated response.}
+\label{tab:carbopol_rheology}
+\begin{tabular}{
+    l
+    S[table-format=2.1]
+    S[table-format=2.2]
+    S[table-format=1.3]
+    S[table-format=2.1]
+}
+\toprule
+\textbf{Carbopol} & {\textbf{\makecell{$\tau_0$ \\ (Pa)}}} & {\textbf{\makecell{$K$ \\ (Pa$\cdot$s$^n$)}}} & {\textbf{\makecell{$n$ \\ (--)}}} & {\textbf{\makecell{$\dot{\gamma}_c$ \\ (s$^{-1}$)}}} \\
+\midrule
+0.2\% & 40.6 & 7.70  & 0.532 & 22.8 \\
+0.5\% & 84.0 & 23.96 & 0.442 & 17.1 \\
+\bottomrule
+\end{tabular}
+\\[5pt]
+Source: Research group.
+\end{table}
+
+The flow index $n$ below unity in both cases confirms the shear-thinning character of the two gels, while the higher yield stress and consistency of the $0.5\%$ formulation reflect its denser polymer network. The critical shear rate deserves particular attention, because it locates the flow with respect to the mechanism the hypothesis rests on. Below $\dot{\gamma}_c$, which is of the order of $20$~s$^{-1}$ in both formulations, the local stress remains close to $\tau_0$ and the material behaves as a near-plug that translates without deforming; above it, the power-law term dominates and the material shears.
+
+\section{PIV Implementation}
+\label{sec:piv_implementation}
+
+The role of PIV in this work is to supply the independent variable of the saturation law. The velocity field is not the object of the measurement but the means of obtaining one: differentiated in space it gives the rate of deformation and the shear rate, and integrated along the trajectories it defines it gives the strain a material element has accumulated by the time it reaches a given station of the mold. It is measured on every run, and not only on the fiber-free ones, because the strain against which the orientation is read must be the strain that same suspension delivered, and a mix carrying more fibers advances more slowly than one carrying fewer.
+
+Two features of the present flow place demands on the technique that a steady, Newtonian flow would not. The first is that the flow is transient: the material accelerates as it enters, reaches its maximum velocity in the bend, and decelerates as it spreads along the outlet until it arrests, so that a correlation interval appropriate to the first phase produces displacements too small to correlate in the last. The second is that the flow is viscoplastic: the deformation is not distributed through the domain but concentrated in the sheared layers that separate the plug from the walls, so the velocity gradient is small over most of the field and large within a narrow band. Both features are addressed below, the first through a block-analysis strategy and the second through a local, rather than global, treatment of the gradient bias.
+
+As described in Section~\ref{subsec:piv}, the PIV algorithm employs cross-correlation to estimate velocity fields by tracking tracer particle displacements between consecutive image pairs using interrogation windows. Table~\ref{tab:piv_params} summarizes the interrogation window parameters used for each camera and Carbopol concentration. Cameras 1 and 2 required a larger final window of 32\,px for the Carbopol~$0.2\%$ case due to the higher flow velocities recorded in those views, which would otherwise cause particles to exit smaller windows between frames. For all remaining configurations a final window of 16\,px was used, providing finer spatial resolution consistent with the lower velocities and the more viscous character of Carbopol~$0.5\%$.
+
+\begin{table}[htb]
+\centering
+\caption{PIV interrogation parameters by camera and Carbopol concentration. Window sizes follow a three-pass multi-pass scheme; the final window size determines spatial resolution.}
+\label{tab:piv_params}
+\begin{tabular}{
+    c
+    c
+    c
+}
+\toprule
+\textbf{Camera} & \textbf{Carbopol [\%]} & 
+\textbf{Window sizes [px]}  \\
+\midrule
+1 & 0.2 & 128 $\rightarrow$ 64 $\rightarrow$ 32  \\
+1 & 0.5 & 128 $\rightarrow$ 64 $\rightarrow$ 32  \\  
+2 & 0.2 & 128 $\rightarrow$ 64 $\rightarrow$ 32  \\
+2 & 0.5 &  64 $\rightarrow$ 32 $\rightarrow$ 16  \\
+3 & 0.2 &  64 $\rightarrow$ 32 $\rightarrow$ 16  \\
+3 & 0.5 &  64 $\rightarrow$ 32 $\rightarrow$ 16  \\
+4 & 0.2 &  64 $\rightarrow$ 32 $\rightarrow$ 16  \\
+4 & 0.5 &  64 $\rightarrow$ 32 $\rightarrow$ 16  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To address the transient nature of the gravity-driven Carbopol flow, a block-analysis approach was implemented. The recorded image sequence is divided into temporal blocks corresponding to distinct flow regimes, as illustrated in Figure~\ref{pivblocks}. During the initial rapid flow phase, characterized by high velocities and large displacements, image pairs are analyzed at short time intervals to prevent particles from exiting the interrogation windows. As the flow transitions to a slower, quasi-steady regime, the correlation time interval is progressively increased to maintain adequate particle displacement and preserve the signal-to-noise ratio of the correlation despite the reduced velocities.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=1\textwidth]{Ilustraciones/PIV Blocks.png}
+    \caption{Temporal block structure for PIV analysis. The image sequence is divided into blocks with progressively increasing correlation time intervals ($\Delta t_1 < \Delta t_2 < \Delta t_3$) to adapt to decreasing flow velocities. Intermediate frames (transparent) are skipped to reduce computational cost while preserving temporal resolution during critical flow phases.}
+    Source: Author's own elaboration.
+    \label{pivblocks}
+\end{figure}
+
+Since the Carbopol flow remains laminar throughout the experiment, with a Reynolds number below unity when evaluated with the apparent viscosity at the characteristic shear rate of the bend, intermediate frames between analyzed pairs are skipped without loss of relevant flow information. This frame-skipping strategy reduces computational cost while maintaining sufficient temporal resolution to capture the evolution of the velocity field during the critical flow transitions. The block boundaries were not chosen a priori but from the diagnostic described below.
+
+To ensure the reliability of the velocity fields under these varying conditions, a validation step based on the Universal Outlier Detection (UOD) method, also known as the Normalized Median Test, was implemented \cite{westerweel2005universal}. This metric is particularly effective for laminar flows with strong velocity gradients, such as non-Newtonian Carbopol flows, as it evaluates vector validity from local physical coherence rather than from global statistics. The algorithm computes a normalized residual $R_{i,j}$ by comparing each vector $\vec{V}_{i,j}$ with the median of its $3 \times 3$ neighborhood,
+\begin{equation}
+    R_{i,j} = \frac{|\vec{V}_{i,j} - \vec{V}_{m}|}{r_m + \epsilon},
+    \label{eq:uod}
+\end{equation}
+where $\vec{V}_{m}$ is the median vector of the neighbors, $r_m$ is the median of the absolute residuals within the neighborhood, and $\epsilon$ is a small normalization factor accounting for measurement noise. A vector is classified as spurious if $R_{i,j}$ exceeds a predefined threshold. In this study, the evolution of the percentage of spurious vectors was used as the primary criterion for locating the transitions between temporal blocks: an abrupt increase in the UOD failure rate indicates that the particle displacement has fallen below the level at which the correlation can be resolved, and triggers the transition to a larger $\Delta t$.
+
+The block structure adopted for every camera and both matrices, together with the spurious-vector diagnostic that fixes each inter-pair skip and the resulting reduction in the number of correlated pairs, is given in Appendix~\ref{ap:block_structure}.
+
+\section{PTV Implementation}
+\label{sec:ptv_implementation}
+
+Where PIV supplies the independent variable of the saturation law, PTV supplies the dependent one. The orientations of the fibers detected within a region reduce to the order parameter $\eta_1$, the quantity the law predicts, while the same rod tracked across successive frames yields in addition its angular velocity. Both quantities are recovered from the same detections, so the detection stage is treated here as a measurement problem rather than as a preprocessing step. The reason is that the fibers a detector fails to find are not a random sample of the population: a rod inclined unfavorably with respect to the illumination returns less light to the camera than one inclined favorably, so a detection rate below unity biases the measured distribution toward the orientations that are easiest to see. This section describes the implementation of the framework, covering the detection and segmentation pipeline, the training dataset, and the characterization and tracking algorithm. The framework was originally developed and validated in a companion study \cite{wolff2025ptv}.
+
+\subsection{Fiber Detection and Segmentation}
+
+As Figure~\ref{fig:nonuniformillumination} illustrates, the intensity reflected from each fiber depends on its orientation relative to the LED sources and the camera, as well as on the local surface properties of the fiber itself, resulting in spatially non-uniform brightness along the fiber length. Furthermore, owing to the small physical diameter of the steel fibers relative to the imaging resolution, the projected width of each fiber spans only approximately two pixels in the image plane, approaching the resolution limit of the imaging system. At high fiber concentrations, these effects are compounded by frequent inter-particle occlusions, where partially overlapping fibers produce ambiguous intensity patterns that further compromise detection reliability.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Ilustraciones/NonUniformIlumination.png}
+    \caption{Representative examples of non-uniform illumination along individual steel fibers. The reflected intensity varies as a function of fiber orientation relative to the LED sources and local surface characteristics, producing three distinct cases: (I) a poorly visible fiber with low overall reflectance, (II) a well-illuminated fiber with consistent brightness, and (III) a fiber with irregular brightness distribution along its length due to surface unevenness. This variability is further compounded at high fiber concentrations by inter-particle occlusion, posing significant challenges for conventional segmentation techniques.}
+    Source: Author's own elaboration.
+    \label{fig:nonuniformillumination}
+\end{figure}
+
+Case (I) of Figure~\ref{fig:nonuniformillumination} is the one that carries the measurement consequence. A fiber of low reflectance is not merely harder to detect; it is harder to detect \emph{because} of the orientation it happens to hold with respect to the illumination, and the same orientation is held by every other fiber in the same condition. Missing it therefore removes a specific direction from the measured distribution rather than a random fiber from the count. Quantifying the fraction of the population that is lost in this way, and demonstrating that the loss does not vary systematically with the fiber dosage, is a requirement of the validation reported in Section~\ref{subsec:ptv_validation_tests}, since a detection rate that fell with concentration would produce an apparent change in the orientation statistics with no change in the fibers themselves.
+
+Two deep learning models capable of instance-level segmentation were evaluated and compared against the Hough transform baseline: YOLOv11 \cite{Khanam2024} and the Segment Anything Model (SAM2) \cite{Ravi2024}. Both models were fine-tuned on the same domain-specific dataset using the Roboflow platform.
+
+\subsubsection{Training Dataset}
+
+The training dataset was constructed to reflect the two primary imaging scenarios encountered in the experiments, shown in Figure~\ref{fig:ptv_dataset}: sparse fiber distributions, where individual fibers are well-separated and clearly visible, and dense fiber distributions, where overlapping fibers, partial occlusions, and background artifacts such as elongated bubbles are prevalent. Including both scenarios was essential to ensure that the segmentation model learns to distinguish individual fibers from background noise and to handle the ambiguity introduced by fiber clustering and occlusion.
+
+A total of 267 images were manually annotated at the instance mask level using the Roboflow platform. To increase dataset diversity and improve model generalization, each image was augmented using horizontal and vertical flips, $90^\circ$ and $270^\circ$ rotations, random rotations within $\pm 15^\circ$, and horizontal and vertical shearing of $\pm 15\%$, yielding a final augmented dataset of 673 images. The dataset was partitioned into training ($90\%$), validation ($8\%$), and testing ($2\%$) subsets. Both YOLOv11 and SAM2 were fine-tuned on identical training and validation splits to ensure a fair performance comparison.
+
+Following fine-tuning, both models were evaluated on the held-out validation set using standard instance-level segmentation metrics, namely precision, recall, F1 score, and intersection over union. YOLOv11 substantially outperformed both the Hough transform baseline and SAM2, the latter failing to detect any fiber despite identical fine-tuning conditions; the detailed comparison is reported in Section~\ref{sec:segmentation_performance}. On this basis YOLOv11 was adopted as the detector for the companion study, in which the PTV framework was developed and validated.
+
+\begin{figure}[htb]
+    \centering
+    \begin{subfigure}[b]{0.25\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Ilustraciones/Dataset_1.png}
+        \caption*{(a)}
+    \end{subfigure}
+    \hspace{0pt}
+    \begin{subfigure}[b]{0.25\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Ilustraciones/Dataset_2.png}
+        \caption*{(b)}
+    \end{subfigure}
+    \caption{Representative examples from the training dataset: (a) image with a sparse distribution of well-separated fibers, and (b) image with a denser distribution where overlapping fibers and bubbles are more prominent.}
+    Source: Author's own elaboration.
+    \label{fig:ptv_dataset}
+\end{figure}
+
+The experimental campaign of this thesis reaches fiber loadings higher than any represented in the original dataset and PTV validation tests, where overlap and occlusion grow severe and detection becomes correspondingly harder. To cover this regime the training set was extended with additional frames drawn from the high-concentration runs of Section~\ref{subsec:ptv_validation_tests}, so that the dense conditions the campaign explores enter the training distribution rather than being left to extrapolation. These frames were annotated in a model-assisted loop, in which YOLOv11 produced an initial segmentation of each frame that was then verified and corrected by hand, so that the annotations rest on human judgment and not on the predictions of the earlier detector. The extended set was augmented with the same parameters as before, and the dataset used to train YOLO26 comprised 679 images partitioned into training ($90\%$), validation ($7\%$), and testing ($3\%$) subsets.
+
+On this dataset the detector was updated to YOLO26, released after the companion study and, by then, the state of the art in instance segmentation. For the densest frames a dedicated detection methodology was built around it, in which the field is upscaled and tiled before segmentation so that fibers packed into a cluster can still be resolved individually, detailed in Section~\ref{subsec:high_concentration_detection}. The high-concentration detection of the present work therefore rests on YOLO26 and the extended dataset assembled for it, while the validation of the framework reported in the companion study rests on YOLOv11 and the original dataset.
+
+\subsection{High Concentration Detection}\label{subsec:high_concentration_detection}
+
+Although the instance segmentation model performs well at low and moderate fiber concentrations, its performance degrades at high concentrations due to the increased frequency of occlusions and the resulting ambiguity in fiber boundaries, as Figure~\ref{fig:validationtest} shows. To address this, an algorithm was developed to improve the detection of individual fibers within dense clusters.
+
+Figure~\ref{fig:high_concentration_detection} illustrates the steps of the algorithm, which proceeds as follows. First, the preprocessed image is upscaled by a factor of two in resolution, thereby increasing the number of pixels spanned by each fiber and, in particular, raising the projected fiber width from approximately two pixels to approximately four, which is the dimension on which the segmentation of adjacent, partially overlapping rods depends. Subsequently, overlapping $640 \times 640$ patches are generated with a $10\%$ overlap and fed into the YOLO model for fiber segmentation, so that the network operates at a scale for which it was trained rather than on a downsampled view of the whole field. Finally, the detections are reconstructed onto the original image using a non-maximum suppression strategy to resolve the duplicate predictions arising from the patch overlap. A dedicated model was trained on a dataset processed through the same upscaling and tiling logic, so that the training and inference distributions coincide.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Ilustraciones/FiberDetectionUpScale.png}
+    \caption{Workflow of the high-concentration fiber detection algorithm. The original image is upscaled by a factor of two to enhance feature resolution, then processed through overlapping $640\times640$ pixel patches for YOLO-based segmentation. Detected fiber masks are reconstructed into the original image space to yield improved segmentation performance in dense fiber clusters.}
+    Source: Author's own elaboration.
+    \label{fig:high_concentration_detection}
+\end{figure}
+
+\subsection{Fiber Characterization and Correlation}
+\label{subsec:fiber_correlation}
+
+Once fibers are detected and segmented, their geometric properties, namely the orientation $\theta$, the length $\ell$, and the centroid $(c_x, c_y)$, are extracted to enable tracking across frames. A two-stage prediction-correction approach is employed for robust fiber association: first, an $\alpha$-$\beta$-$\gamma$ filter \cite{tenne2000optimal,welch1995introduction} predicts the position and orientation of each fiber in the next frame from its kinematic history, providing a constrained search region for potential matches and reducing ambiguity in dense suspensions; second, a cosine similarity metric evaluates the candidate pairings from their geometric feature correspondence to select the most likely matches. This combined approach maintains tracking accuracy under partial occlusion and fiber overlap, which are common in a semi-dilute suspension. Figure~\ref{fig:fiber_prediction}(b) illustrates the fiber features used for correlation.
+
+Figure~\ref{fig:fiber_prediction}(a) shows how the two stages operate on a single frame transition. From the established tracks, each carrying the kinematic history of a fiber, the $\alpha$-$\beta$-$\gamma$ filter projects the expected state of every fiber into the current frame, drawn as the predicted fibers (dashed orange). The fibers actually detected in the current frame (blue) are then matched against these predictions: each detection is compared with the predicted fibers that fall within its search region, and the cosine similarity of their geometric features selects the correspondence. A detection that matches a prediction continues the existing track, while the predicted state supplies the position and orientation of a fiber that the segmentation misses in that frame, so that a temporary occlusion interrupts neither the trajectory nor the count.
+
+\begin{figure}[htb]
+    \centering
+    \begin{subfigure}[b]{0.5\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Ilustraciones/Kalman.png}
+        \caption*{(a)}
+    \end{subfigure}
+    \hspace{10pt}
+    \begin{subfigure}[b]{0.28\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Ilustraciones/Fiber Characteristics.png}
+        \caption*{(b)}
+    \end{subfigure}
+    \caption{(a) Workflow of the $\alpha$-$\beta$-$\gamma$ filter for fiber state prediction and cosine similarity-based matching for fiber association across frames. (b) Geometric features extracted from detected fibers: orientation $\theta$, length $\ell$, and centroid coordinates $(c_x, c_y)$, which are used to construct the feature vectors for similarity evaluation.}
+    Source: Author's own elaboration.
+    \label{fig:fiber_prediction}
+\end{figure}
+
+\subsubsection{$\bm{\alpha}$-$\bm{\beta}$-$\bm{\gamma}$ Filter for Kinematic Prediction}
+
+The $\alpha$-$\beta$-$\gamma$ filter is a simplified Kalman filter that maintains a kinematic state estimate for each tracked fiber, consisting of the position $X$, the velocity $\dot{X}$, and the acceleration $\ddot{X}$, with analogous quantities for the angular coordinate. The filter alternates two steps: a correction of the current prediction using the new measurement, followed by a propagation of the corrected state to the next time step. The notation $\hat{X}_{m,n}$ denotes the estimate of the state at frame $m$ given the measurements available up to frame $n$.
+
+When a measurement $Z_n$, the detected fiber centroid or orientation, becomes available at frame $n$, the residual between it and the prediction made at the previous step is
+\begin{equation}
+    r_n = Z_n - \hat{X}_{n,n-1},
+    \label{eq:residual}
+\end{equation}
+and the state is corrected in proportion to it,
+\begin{gather}
+    \hat{X}_{n,n} = \hat{X}_{n,n-1} + \alpha\, r_n, \label{eq:alpha_correction}\\
+    \dot{\hat{X}}_{n,n} = \dot{\hat{X}}_{n,n-1} + \frac{\beta}{\Delta t}\, r_n, \label{eq:beta_correction}\\
+    \ddot{\hat{X}}_{n,n} = \ddot{\hat{X}}_{n,n-1} + \frac{\gamma}{2\,\Delta t^2}\, r_n \label{eq:gamma_correction}
+\end{gather}
+where $\alpha$, $\beta$, and $\gamma$ are gains controlling the responsiveness of the position, velocity, and acceleration estimates to the new measurement. The corrected state is then propagated forward under constant-acceleration kinematics to produce the prediction for the next frame,
+\begin{gather}
+    \hat{X}_{n+1,n} = \hat{X}_{n,n} + \dot{\hat{X}}_{n,n}\,\Delta t + \tfrac{1}{2}\,\ddot{\hat{X}}_{n,n}\,\Delta t^2, \label{eq:position_propagation}\\
+    \dot{\hat{X}}_{n+1,n} = \dot{\hat{X}}_{n,n} + \ddot{\hat{X}}_{n,n}\,\Delta t, \label{eq:velocity_propagation}\\
+    \ddot{\hat{X}}_{n+1,n} = \ddot{\hat{X}}_{n,n}. \label{eq:acceleration_propagation}
+\end{gather}
+The prediction $\hat{X}_{n+1,n}$ defines the expected state of the fiber in frame $n+1$ and hence the search region for the matching step. The same equations are applied independently to the translational coordinates $(c_x, c_y)$ and to the rotational coordinate $\theta$.
+
+\subsubsection{Cosine Similarity Metric for Fiber Matching}
+
+To associate the predicted fibers with the fibers detected in the new frame, each fiber is represented by a feature vector encoding its geometric properties,
+\begin{equation}
+    \mathbf{v} = \begin{pmatrix}
+        w_1 \cos 2\theta \\
+        w_2 \sin 2\theta \\
+        w_3\, \ell \\
+        w_4\, c_x \\
+        w_5\, c_y
+    \end{pmatrix},
+    \label{eq:feature_vector}
+\end{equation}
+in which the double-angle representation ensures continuity for the periodic orientation coordinate, since a fiber at $0^\circ$ and one at $180^\circ$ describe the same physical state, and the coefficients $w_k$ normalize each feature to a comparable scale. The similarity between a predicted fiber $\mathbf{q}_i$ and a detected fiber $\mathbf{d}_j$ is quantified by the cosine of the angle $\psi_{ij}$ between their feature vectors,
+\begin{equation}
+    s_{ij} = \frac{\mathbf{q}_i \cdot \mathbf{d}_j}{\|\mathbf{q}_i\|\,\|\mathbf{d}_j\|} = \cos\psi_{ij} \in [-1, 1],
+    \label{eq:cosine_similarity}
+\end{equation}
+where $s_{ij} = 1$ indicates identical feature vectors and $s_{ij} = 0$ indicates orthogonality. The assignment of $M$ predicted fibers to $N$ detected fibers maximizing the total similarity, subject to the constraint that each fiber match at most one counterpart, is solved with the Hungarian algorithm \cite{kuhn1955hungarian}.
+
+\subsubsection{PTV Block Structure}
+\label{sec:ptv_block_structure}
+
+A block-analysis approach analogous to that used for PIV is applied to PTV, but it means something different. PIV correlates image pairs, so its block structure sets the time interval between the two frames of a pair. PTV analyzes each frame independently and then links the detections, so its block structure sets the temporal sampling rate, that is, how many frames are skipped between the frames that are analyzed.
+
+During the initial rapid flow phase, when fibers experience high velocities and large displacements, frames are analyzed at short intervals so that the kinematic prediction of the $\alpha$-$\beta$-$\gamma$ filter remains accurate and no fiber travels beyond the search region between consecutive analyzed frames. As the flow slows, the analysis interval is progressively increased, reducing the number of segmentation and matching operations while preserving sufficient temporal resolution to follow the evolution of the fiber orientation. Figure~\ref{fig:ptvblocks} illustrates this adaptive structure.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\textwidth]{Ilustraciones/PTV Blocks.png}
+    \caption{Temporal block structure for PTV analysis. The image sequence is divided into blocks with progressively increasing frame-skipping intervals to adapt to decreasing fiber velocities and maintain tracking accuracy while reducing computational cost during less dynamic flow phases.}
+    Source: Author's own elaboration.
+    \label{fig:ptvblocks}
+\end{figure}
+
+The choice of the sampling interval is constrained from both sides, and the constraint is tighter here than in PIV. An interval too long breaks the trajectories, since a fiber that leaves the search region between analyzed frames is lost to the tracker. An interval too short reduces the fiber displacement between analyzed frames toward the localization noise, so that the change in position carries less signal than the error in measuring it, and the angular velocity computed from it degrades. The block structure adopted for every camera and both matrices, together with the displacement diagnostic that fixes each interval and the resulting reduction in computational cost, is given in Appendix~\ref{ap:block_structure}.
+
+\subsection{PTV Algorithm Validation Tests}
+\label{subsec:ptv_validation_tests}
+
+To assess the performance of the framework across the range of conditions encountered during the experiments, six fiber loadings were tested in the fixed-volume L-shaped device: 25, 50, 100, 200, 400, and 800 fibers, as shown in Figure~\ref{fig:ptvtestimages}. This range brackets the transition from sparse, well-separated fibers, for which individual detection and tracking are expected to be reliable, to dense suspensions dominated by occlusion and overlap, for which trajectory continuity is progressively challenged. Characterizing the framework across this span establishes the loadings within which Lagrangian trajectory reconstruction remains viable and identifies those at which the analysis must be restricted to frame-by-frame detection.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\textwidth]{Ilustraciones/TomasValidacionPTV.png}
+    \caption{PTV test images with varying fiber loadings: 25, 100, 200, 400 and 800 fibers respectively.}
+    Source: Author's own elaboration.
+    \label{fig:ptvtestimages}
+\end{figure}
+
+The 50-fiber test exhibited anomalously low performance metrics, departing from the monotonic degradation with density observed across the remaining loadings. This was attributed to a suboptimal fiber alignment relative to the camera viewing angle during that particular run, which left a significant fraction of the fibers poorly illuminated and of low contrast. The 50-fiber test was accordingly excluded from the quantitative performance analysis, and the validation proceeded with the remaining five loadings, namely 25, 100, 200, 400, and 800 fibers.
+
+\section{Experimental Campaign}
+\label{sec:campaign}
+
+The campaign was designed to produce the paired fluid-phase and fiber-phase data against which the CFD-DEM model of the group is to be validated, and its structure follows from what that validation requires. A model that couples the flow of the matrix to the motion of the fibers must be tested against both, and it must be tested across a change in the carrier and a change in the fiber content, so that its response to each is checked separately. The campaign therefore varies one factor at a time. The geometry and the filling procedure are held fixed, and within each series the rheology is fixed as well, so that the fiber content is the only quantity that changes between runs and any difference in the orientation it produces is attributable to it. Two series are conducted, one in each Carbopol formulation, supplying the contrast in yield stress against which the model is checked. Fiber-free runs are included in both, providing the carrier reference against which the perturbation the fibers exert on the flow is measured, as well as the fluid-phase data for the validation of the same model.
+
+The concentration regime of Section~\ref{subsec:semi_dilute} sets the dosages. With $r_f = 65$ the dilute limit falls at $\phi_{sd} = r_f^{-2} = 0.024\%$ by volume, and the design places one dosage below it and two above, bracketing the onset of the interaction mechanism rather than probing a single point of it. Each Carbopol batch is prepared to a nominal $2$~L and loses approximately $198$~mL during dispersion, neutralization, centrifugation, and transfer, leaving a working suspension of $1.802$~L, at which volume the dilute limit corresponds to some $1023$ fibers. The device is filled to a height of $22.4$~mm and receives a fixed fraction, about $73\%$, of each batch, the remainder staying in the reservoir, so the number deposited within the measurement domain follows from the nominal count by that same fraction and is reported alongside it in Table~\ref{tab:fiber_concentrations}. Fibers were counted by weighing, using the numerical density of Table~\ref{tab:fiber_properties} as the conversion factor and a balance whose resolution is at least an order of magnitude finer than the mass of a single fiber, approximately $3.5$~mg.
+
+\begin{table}[htb]
+\centering
+\footnotesize
+\caption{Fiber dosages of the experimental campaign, set against the boundaries of the concentration regimes and against the dosages of a real UHPC mix. The number in the L-shape is the subset deposited within the device at a fill height of $22.4$~mm, about $73\%$ of each batch, and is informative only; the volume fractions and their ratios are computed over the full working suspension of $1.802$~L, from the nominal fiber volume of $0.408$~mm$^{3}$. Two regime boundaries follow from the aspect ratio $r_f = 65$: the dilute limit $\phi_{sd} = r_f^{-2}$, below which the fibers do not interact, and the concentrated limit $\phi_{c} = r_f^{-1}$, above which they are in permanent contact; the semi-dilute regime lies between them. The campaign occupies the lower edge of that regime, while a real UHPC mix sits at or above its upper edge. Reference rows are not tested conditions.}
+\label{tab:fiber_concentrations}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{
+    l
+    S[table-format=5.0]
+    S[table-format=2.3]
+    S[table-format=1.3]
+    S[table-format=5.0]
+    S[table-format=2.2]
+    S[table-format=1.3]
+}
+\toprule
+& {\textbf{\makecell{N° of \\ Fibers}}}
+& {\textbf{\makecell{Weight \\ Fract. (\%)}}}
+& {\textbf{\makecell{Volume \\ Fract. $\phi$ (\%)}}}
+& {\textbf{\makecell{N° in \\ L-shape}}}
+& {\textbf{\makecell{$\phi/\phi_{sd}$ \\ (--)}}}
+& {\textbf{\makecell{$\phi/\phi_{c}$ \\ (--)}}} \\
+\midrule
+\multicolumn{7}{l}{\textit{Experimental campaign}} \\
+\midrule
+$N_0$ &    0 & 0.000 & 0.000 &    0 & 0.00 & 0.000 \\
+$N_1$ &  750 & 0.140 & 0.017 &  547 & 0.72 & 0.011 \\
+$N_2$ & 1500 & 0.270 & 0.035 & 1094 & 1.48 & 0.023 \\
+$N_3$ & 3000 & 0.500 & 0.069 & 2188 & 2.92 & 0.045 \\
+\midrule
+\multicolumn{7}{l}{\textit{Regime boundaries} ($r_f = 65$)} \\
+\midrule
+Dilute limit $\phi_{sd} = r_f^{-2}$      &  1023 & 0.185 & 0.024 &   746 &  1.00 & 0.015 \\
+Concentrated limit $\phi_{c} = r_f^{-1}$ & 66525 & 12.00 & 1.538 & 48509 & 65.0 & 1.000 \\
+\midrule
+\multicolumn{7}{l}{\textit{Real UHPC mix}} \\
+\midrule
+UHPC ($1\%$ vol.) & 43241 & 7.800 & 1.000 & 31531 & 42.3 & 0.650 \\
+UHPC ($2\%$ vol.) & 86482 & 15.60 & 2.000 & 63062 & 84.5 & 1.300 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The reference rows place the campaign on the map of concentration regimes, and the distance they reveal is the context for a result that recurs throughout this work. A practical UHPC mix carries $1$ to $2\%$ of fibers by volume, $0.65$ to $1.30$ times the concentrated limit $\phi_c = r_f^{-1}$ \cite{luo2023fiber}: the fibers of a real element are in near-permanent contact, at the boundary of the concentrated regime or already within it. The dosages of this campaign reach at most $0.045$ times that limit, one to two orders of magnitude lower, at the lower edge of the semi-dilute regime and barely across the dilute limit below which the fibers would not interact at all. The interaction mechanism the experiment sets out to observe is therefore present but faint: the fibers are just close enough to disturb one another, and no closer.
+
+This distance is not a shortcoming of the design but a constraint it cannot escape, and it has a definite consequence for the results. The interactions are weakest at these dosages, so the effect of the fiber content on every quantity measured here is the smallest it can be while remaining nonzero. This is why the concentration effects reported in Chapter~\ref{partial_results} are modest in size even where they are systematic in direction, and why any effect recovered at all is a lower bound on what a real mix would produce. The constraint is optical. A suspension dense enough to reproduce a real element is one in which the fibers occlude one another and can no longer be resolved individually, so raising the dosage to close the gap would defeat the measurement itself. The gap is the price of seeing the fibers at all. Closing it is left to the CFD-DEM simulation these data are gathered to validate, which resolves each fiber without needing to see it and can be run at the concentrations the experiment cannot image.
+
+Each formulation-dosage combination was replicated with two independently prepared batches, so that the batch-to-batch variability of the gel is separated from the effect of the fibers, and every batch supplies two acquisitions, the limit imposed by the mixing protocol of Section~\ref{sec:carbopol}. In the runs carrying fibers the two acquisitions are a PTV followed by a PIV: the fiber dynamics are recorded first, tracer particles are then seeded into the same gel, and the pour is repeated, so that the velocity field and the fiber orientations are obtained on the same batch and under identical conditions. In the fiber-free runs, the replicates of $N_0$, both acquisitions are PIV. Across the four dosages each series therefore comprises eight batches and sixteen acquisitions, yielding ten PIV and six PTV datasets: four PIV from the two $N_0$ batches, and one PIV and one PTV from each of the six batches carrying fibers.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=1\textwidth]{Ilustraciones/ValidationTakes.png}
+    \caption{The L-shaped device prior to an experimental run at each fiber dosage, 750, 1500, and 3000 fibers, shown for both Carbopol formulations. The images illustrate the increase in fiber density and spatial overlap with the loading.}
+    Source: Author's own elaboration.
+    \label{fig:validationtest}
+\end{figure}
+
+The runs are referred to throughout this work by their nominal fiber count, 0, 750, 1500, and 3000 fibers, although the number effectively present within the measurement domain is lower, since the gel is not poured in its entirety into the device. The values of Table~\ref{tab:fiber_concentrations} are the ones used in every calculation.

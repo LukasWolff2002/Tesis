@@ -1,0 +1,309 @@
+% cap2.tex
+\cleardoublepage
+\chapter{Theoretical Background}
+\label{litRev}
+
+
+% El asterisco (*) asegura que el fondo se aplique SOLO a esta página
+\AddToShipoutPictureBG*{%
+  \AtPageLowerLeft{%
+    % Ajustamos la imagen al ancho y alto total de la hoja física
+    \includegraphics[width=\paperwidth,height=\paperheight]{Ilustraciones/ChapterLiteratura.png}%
+  }%
+}
+
+\vspace*{\fill}
+
+\begin{minipage}{0.45\textwidth}
+  \raggedright % Este comando fuerza la alineación solo a la derecha
+  \footnotesize
+  Fiber tracking example.
+\end{minipage}
+
+\newpage
+
+This chapter assembles the theoretical elements required to understand the design of the experiment and the results that follow from it. The material is presented in the order in which it is needed. Section~\ref{sec:uhpc} establishes why the orientation of the fibers governs the mechanical response of UHPC and why that orientation is decided during casting rather than during mix design, which is what makes the flow the object of study. Section~\ref{sec:rheology} introduces the constitutive models that describe the fresh state of the material, justifies the use of Carbopol as a transparent analog for it, and delimits the concentration regime in which the fibers of this study operate. Section~\ref{sec:validation_techniques} presents the two optical techniques employed, PIV for the kinematics of the flow and PTV for the state of the fiber population, together with the error sources that bound each measurement and the metrics through which the raw output of both is reduced to interpretable quantities. Section~\ref{sec:lshape} describes the geometry in which the flow is produced and the reasons it was adopted. The dynamics of the fibers themselves, and the models that predict their reorientation under a given flow, are developed separately in Chapter~\ref{fiber_dynamics}.
+
+\section{Ultra High Performance Concrete}
+\label{sec:uhpc}
+
+UHPC is an advanced cementitious composite that attains compressive strengths above 150\,MPa and, through the incorporation of short steel fibers, a tensile capacity that persists after cracking \cite{richard1995composition,wille2011ultra,graybeal2014ultra}. It is that post-cracking tensile response, and not the compressive strength, that the fibers govern, and this section establishes how far it is decided by their orientation and spatial arrangement, and how far these in turn are decided during casting rather than during mix design.
+
+\subsection{Fiber Influence on Mechanical Performance}
+\label{subsec:fiber_influence}
+
+The tensile behavior of UHPC is controlled by the fibers that bridge the crack, and the contribution of a single fiber to that bridging depends on the angle it forms with the crack plane. Fibers lying close to the direction of the applied tension transfer stress across the crack efficiently, whereas fibers inclined at large angles carry a smaller share of the load and are more prone to matrix spalling at the exit point, so a population that is well aligned with the loading direction develops a higher tensile strength and a more pronounced strain-hardening response than one that is not \cite{abrishambaf2017influence,zhou2017fiber,kang2011tensile}. Figure~\ref{fig:fiber_influence}(a) illustrates this dependence for specimens of identical composition that differ only in the orientation of their fibers. The magnitude of the effect is substantial: variations in casting procedure alone, with no change in mix design or dosage, have been reported to alter the post-cracking tensile strength by a factor of two or more \cite{ferrara2011method,wille2012effect}. Orientation is therefore not a secondary characteristic of the cast element but a property of the same order of importance as the dosage itself.
+
+The dosage, in turn, does not act on the composite in isolation. Increasing the fiber content raises the yield stress and the plastic viscosity of the fresh mix, since the fibers obstruct the flow of the paste and, above a certain content, begin to interfere with one another and to form clusters that the flow can no longer disperse \cite{ravichandran2022influence,martinie2010rheology,roussel2006thixotropy}. Figure~\ref{fig:fiber_influence}(b) shows this effect for a UHPC mix over a range of fiber dosages. The consequence is that the dosage reaches the mold through the flow it has itself modified, so that a higher fiber content is placed under a fresh state that is less able to orient it. The gain in tensile capacity that a higher dosage promises is thus partially offset by the loss of alignment that the accompanying change in rheology produces, and the two effects act against one another rather than in series \cite{ferrara2011method,alberti2017fibre}.
+
+\begin{figure}[htb]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Ilustraciones/tensile_stress_strain_improved.png}
+        \caption*{(a)}
+    \end{subfigure}
+    \hspace{10pt}
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Ilustraciones/uhpc_fiber_dosage_improved.png}
+        \caption*{(b)}
+    \end{subfigure}
+    \caption{(a) Tensile stress-strain curves of UHPC specimens with different fiber orientations. (b) Effect of fiber dosage on the rheological properties of UHPC.}
+    Source: \cite{abrishambaf2017influence} and \cite{ravichandran2022influence}.
+    \label{fig:fiber_influence}
+\end{figure}
+
+Two consequences follow, and together they frame the experimental problem addressed in this work. The first is that the orientation of the fibers is a design variable and not an incidental outcome, since the same mix, the same dosage, and the same mold yield different tensile capacities depending on how the material was placed \cite{ferrara2011method,wille2012effect,alberti2017fibre}. The second is that the dosage cannot be raised indefinitely in the expectation of a proportional gain, because the fiber content modifies the rheology of the fresh mix and, through it, the orientation the fibers acquire while the mold is being filled \cite{martinie2010rheology,alberti2017fibre}. Both consequences point to the same object, namely the flow that carries the fibers into the mold. It is that flow, and the deformation it imposes on the fibers as they travel through it, that the experiments of this work set out to measure.
+
+\section{Rheology of UHPC and Carbopol Analog}
+\label{sec:rheology}
+
+The flow behavior of fresh UHPC and its interaction with embedded fibers is governed by the rheological properties of the cementitious matrix. To investigate fiber dynamics in a controlled experimental setting, Carbopol, a transparent shear-thinning viscoplastic fluid, is employed as an analog for UHPC \cite{auernhammer2020transparent}. This section reviews the constitutive models used to describe viscoplastic fluids, examines the rheological characteristics of both materials, and establishes the concentration regime in which the fibers of this study operate.
+
+\subsection{Viscoplastic Constitutive Models}
+\label{subsec:constitutive_models}
+
+Viscoplastic materials exhibit a yield stress $\tau_0$ below which the material behaves as a solid and above which it flows as a viscous fluid \cite{bingham1922fluidity,bonn2017yield}. The Bingham model represents the simplest viscoplastic behavior, assuming a linear relationship between shear stress $\tau$ and shear rate $\dot{\gamma}$ after yielding,
+\begin{equation}
+    \tau = \tau_0 + \mu_p \dot{\gamma} \quad \text{for } \tau > \tau_0,
+    \label{eq:bingham}
+\end{equation}
+where $\mu_p$ is the plastic viscosity. This model is widely used to characterize fresh cementitious materials, since it captures the essential yielding behavior with two parameters and both of them can be extracted from a standard rheometer test \cite{delarrard1998fresh,roussel2006rheology}. It does not, however, reproduce the curvature of the flow curve that fresh pastes exhibit at the shear rates encountered during placement, and fitting a straight line to a curved response can return a yield stress that depends on the range of shear rates over which the fit is performed \cite{delarrard1998fresh}.
+
+The Herschel-Bulkley model extends this formulation by incorporating shear-thinning behavior through a power-law exponent $n$,
+\begin{equation}
+    \tau = \tau_0 + K \dot{\gamma}^n \quad \text{for } \tau > \tau_0,
+    \label{eq:herschel_bulkley}
+\end{equation}
+where $K$ is the consistency index and $n$ is the flow behavior index \cite{herschel1926konsistenzmessungen}. This is the form that has been shown to describe fresh cementitious pastes over the range of shear rates encountered during placement \cite{delarrard1998fresh}. The two ingredients of the model have distinct physical consequences for the flow. The yield stress $\tau_0$ divides the material into two coexisting states: wherever the local stress exceeds $\tau_0$ the material yields and flows with a finite shear rate, whereas wherever the stress remains below $\tau_0$ the material does not deform and moves as a rigid unyielded block, commonly referred to as a plug \cite{balmforth2014yielding}. The exponent $n$ governs the post-yield response: when $n < 1$ the effective viscosity decreases as the shear rate increases, a shear-thinning behavior characteristic of Carbopol solutions, while $n = 1$ recovers the linear Bingham response. Equating the two terms of Equation~\eqref{eq:herschel_bulkley} defines a shear rate $\dot{\gamma}_c = (\tau_0/K)^{1/n}$ at which the viscous contribution matches the yield stress, below which the local stress stays close to $\tau_0$ and the material behaves as a near-plug, and above which the power-law term dominates.
+
+The coexistence of yielded and unyielded regions is the feature of this constitutive law with the most direct bearing on the present work. In a Newtonian fluid the deformation is distributed throughout the domain, and every fluid element accumulates strain as it flows. In a yield-stress fluid it is not. The deformation concentrates in the sheared regions near the walls and around the obstacles, while the core of the material translates as a solid body and accumulates almost no strain \cite{coussot2014yield,balmforth2014yielding}. Two fibers that travel the same distance through the same mold may therefore experience histories of deformation that differ by an order of magnitude, depending on whether they traveled through the shear layers or within the plug. Since it is the deformation accumulated along the path, and not the distance traveled, that governs the orientation the fibers acquire, the strain history becomes a quantity that must be measured rather than inferred from the trajectory.
+
+\subsection{Rheological Properties of Carbopol}
+\label{subsec:carbopol_rheology}
+
+Carbopol is a cross-linked polyacrylic acid polymer that, once dispersed in water and neutralized with a base such as NaOH, forms a transparent gel whose consistency can be tuned through the polymer concentration \cite{piau2007carbopol}. At rest the neutralized microgel behaves as a soft jammed solid, and it begins to flow only once the applied stress exceeds a finite yield stress, above which it exhibits shear-thinning behavior consistent with the Herschel-Bulkley description introduced in the previous section \cite{piau2007carbopol,dinkgreve2016different}. This combination of a well-defined yield stress and a shear-thinning response is what makes Carbopol a suitable analog for the fresh state of cementitious materials such as UHPC.
+
+Beyond its rheological similarity, Carbopol offers two experimental advantages. The first is optical transparency: unlike opaque cementitious pastes, a neutralized Carbopol gel allows light to pass through it, enabling the direct visualization of embedded fibers and seeded tracer particles and therefore the application of optical techniques such as PIV and PTV \cite{auernhammer2020transparent}. The second is temporal stability: because the gel does not undergo hydration or setting, its rheological properties remain essentially constant over the duration of an experiment, so the time-dependent evolution that complicates the testing of fresh concrete is absent. These two properties allow the flow of a yield-stress fluid to be characterized under controlled and repeatable conditions, which is not feasible with the opaque and continuously evolving cementitious system it represents.
+
+The substitution is not free of cost, and its limits should be stated alongside its advantages. Carbopol is a homogeneous microgel, whereas fresh UHPC is a suspension of aggregate particles in a cement paste, so the analog reproduces the continuum rheology of the mix but not its granular structure. It carries no aggregate, so the interference between the fibers and the coarse particles of the matrix is absent, and it does not set, so the thixotropic build-up that stiffens a cementitious paste at rest has no counterpart \cite{roussel2006thixotropy}. A further limitation concerns the boundary condition: Carbopol is prone to slip at smooth walls, where a thin solvent layer forms and the gel translates rather than shears, so the near-wall velocity gradient measured in a smooth mold may be smaller than the one the constitutive law would predict \cite{meeker2004slip,dinkgreve2016different}. What the analog does preserve is the pair of features that govern the kinematics of the flow, namely the existence of a yield stress that separates the plug from the sheared regions, and a shear-thinning response above it. Since it is the kinematics of the flow, and not the chemistry of the matrix, that reorients the fibers, the substitution is legitimate for the purpose at hand, and its validity is bounded by the fidelity with which the rheological parameters of the gel are matched to those of the mix it represents.
+
+\subsection{Concentration Regimes and the Semi-Dilute Limit}
+\label{subsec:semi_dilute}
+
+The behavior of a suspension of rods is not determined by the volume fraction alone. A slender rod occupies a volume far smaller than the sphere it sweeps out when it rotates about its center, and it is the overlap of these swept volumes, rather than the overlap of the fibers themselves, that decides whether a fiber can turn without meeting a neighbor \cite{doi1986theory}. A fiber of length $L$ and diameter $d_f$ has a volume of order $\pi d_f^2 L/4$ and sweeps a rotation volume of order $\pi L^3/6$, so the ratio between the two grows as the square of the aspect ratio $r_f = L/d_f$. For the slender fibers used in fiber-reinforced concrete this ratio is of the order of several thousand, which means that the rotation volumes begin to overlap at volume fractions at which the suspension would still be considered extremely dilute by any measure based on volume alone \cite{martinie2010rheology}.
+
+This observation is made quantitative by counting the number of fibers whose centers fall within the rotation volume of a given fiber. Writing $n$ for the number density and $\phi$ for the fiber volume fraction, so that $n = 4\phi/(\pi d_f^2 L)$, the number of neighbors within a volume $L^3$ is
+\begin{equation}
+    n\,L^3 = \frac{4}{\pi}\,\phi\, r_f^2,
+    \label{eq:neighbours}
+\end{equation}
+which shows that the relevant grouping is the product $\phi\, r_f^2$ and not $\phi$ by itself. The onset of the semi-dilute regime is conventionally placed where this count reaches unity, that is, where a fiber first acquires a neighbor within the volume it needs in order to rotate \cite{doi1986theory,petrie1999rheology},
+\begin{equation}
+    \phi_{sd} = \frac{1}{r_f^{2}},
+    \label{eq:phi_sd}
+\end{equation}
+and the upper bound of the regime is placed where the mean separation between fibers falls to the order of the fiber diameter, at $\phi \approx 1/r_f$ \cite{doi1986theory,petrie1999rheology}. The three resulting regimes are summarized in Table~\ref{tab:regimes}.
+
+\begin{table}[htb]
+    \centering
+    \caption{Concentration regimes for a suspension of rigid rods of aspect ratio $r_f$.}
+    \label{tab:regimes}
+    \small
+    \begin{tabular}{p{0.16\textwidth} p{0.18\textwidth} p{0.52\textwidth}}
+        \toprule
+        \textbf{Regime} & \textbf{Condition} & \textbf{Physical picture} \\
+        \midrule
+        Dilute & $\phi < r_f^{-2}$ & Fewer than one neighbor within the rotation volume. Each fiber turns as though alone in the fluid, and its motion is fixed by the local velocity gradient. \\[4pt]
+        Semi-dilute & $r_f^{-2} < \phi < r_f^{-1}$ & The rotation volumes overlap. Fibers disturb one another through the fluid they displace, but the mean separation stays large compared with the fiber diameter and direct contact is not the governing mechanism. \\[4pt]
+        Concentrated & $\phi > r_f^{-1}$ & The mean separation approaches the fiber diameter. Direct contact, excluded volume, and the formation of a contact network govern the response. \\
+        \bottomrule
+    \end{tabular}
+    \\[5pt]
+    Source: \cite{doi1986theory} and \cite{petrie1999rheology}.
+\end{table}
+
+\section{Non-Intrusive Experimental Techniques}
+\label{sec:validation_techniques}
+
+The experiment must deliver two quantities of different nature. The first is Eulerian and belongs to the fluid: the velocity field, from which the local rate of deformation, the shear rate, and the deformation accumulated along a material trajectory are obtained. The second is Lagrangian and belongs to the fibers: the position and the orientation of each rod, from which the orientation state of the population is constructed. The first characterizes what the flow does to the fibers; the second characterizes the state the fibers reach as a result.
+
+Two complementary techniques are employed. PIV resolves the velocity field of the fluid by correlating the collective displacement of tracer particles seeded within the gel, supplying the kinematics of the flow. PTV resolves the trajectory and the orientation of each fiber individually, supplying the state of the fiber population. Figure~\ref{validation_techniques} illustrates both configurations as applied to the L-shape geometry discussed in Section~\ref{sec:lshape}.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Ilustraciones/PIV and PTV basic.png}
+    \caption{Experimental setups: (left) PIV configuration with planar laser illumination and tracer particles seeding the Carbopol solution for velocity field measurement; (right) PTV configuration with volumetric LED illumination for tracking individual fiber motion in three dimensions.}
+    Source: Author's own elaboration.
+    \label{validation_techniques}
+\end{figure}
+
+\subsection{Particle Image Velocimetry}
+\label{subsec:piv}
+
+PIV measures instantaneous velocity fields by tracking the displacement of neutrally-buoyant tracer particles between consecutive image pairs \cite{adrian1991particle,raffel2018particle}. A laser sheet illuminates a planar cross-section of the flow, and a high-speed camera captures the scattered light from the suspended particles at controlled time intervals $\Delta t$. Cross-correlation algorithms applied to small sub-regions of the image, called interrogation windows, determine the most probable particle displacement vector within each region, yielding a two-dimensional velocity field $\mathbf{u}(x,y,t)$ whose spatial resolution is set by the window size and overlap, and whose temporal resolution is determined by the camera frame rate \cite{raffel2018particle}. Figure~\ref{piv_workflow} shows the workflow.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Ilustraciones/PIV Methodology.png}
+    \caption{PIV workflow: (i) image pre-processing (background subtraction and contrast enhancement), (ii) dynamic masking (Carbopol boundary detection), (iii) multi-pass cross-correlation for velocity-vector calculation, and (iv) post-processing (outlier removal and interpolation).}
+    Source: Author's own elaboration.
+    \label{piv_workflow}
+\end{figure}
+
+\subsubsection{Multi-Pass Cross-Correlation}
+\label{subsubsec:multipass}
+
+The core of any PIV algorithm is the normalized cross-correlation function between two interrogation windows $I_1$ and $I_2$ extracted from consecutive frames,
+\begin{equation}
+    C(\mathbf{s}) =
+    \frac{\displaystyle\iint I_1(\mathbf{X})\,I_2(\mathbf{X}-\mathbf{s})\,\mathrm{d}\mathbf{X}}
+         {\displaystyle\sqrt{\iint I_1^2(\mathbf{X})\,\mathrm{d}\mathbf{X}\;
+                              \iint I_2^2(\mathbf{X})\,\mathrm{d}\mathbf{X}}},
+    \label{eq:xcorr}
+\end{equation}
+where $\mathbf{s}$ is a trial displacement and $\mathbf{X}$ denotes the spatial coordinates within the window. The peak of $C(\mathbf{s})$ gives the integer-pixel displacement, and sub-pixel accuracy is recovered by fitting a two-dimensional Gaussian to the neighborhood of the peak \cite{westerweel1997fundamentals,raffel2018particle}.
+
+A multi-pass strategy with successively decreasing window sizes is adopted to improve spatial resolution and reduce measurement bias \cite{scarano2002iterative,raffel2018particle}. In the first pass, a coarse window (for example, $128\times128$\,px) yields a reliable first estimate of the displacement field, which is then used as a predictor offset for the next, finer pass. This hierarchical approach allows the algorithm to handle a broader dynamic range of velocities while converging toward the finest spatial scales accessible with the seeding density available.
+
+\subsubsection{Error Analysis}
+\label{subsubsec:error}
+
+Three independent error sources are quantified for each PIV measurement. The sub-pixel displacement error arises from the finite precision of the Gaussian peak fit to the correlation maximum. Its magnitude depends on the diameter of the particle image, and it is bounded by $\varepsilon_\mathrm{px} \approx 0.1$\,px when that diameter spans two pixels or more; below that value the fit collapses toward integer displacements and the error becomes a systematic bias rather than a random one \cite{westerweel1997fundamentals,raffel2018particle}. It propagates into velocity space as
+\begin{equation}
+    \delta u_\mathrm{subpx} = \frac{\varepsilon_\mathrm{px}\,S_c}{\Delta t},
+    \label{eq:err_subpixel}
+\end{equation}
+where $S_c$\,[mm\,px$^{-1}$] is the spatial scale factor and $\Delta t$\,[s] is the inter-frame time. The calibration error stems from the uncertainty $\delta r_\mathrm{px}$ in the pixel span $r_\mathrm{px}$ of a reference target of known physical length $\ell_\mathrm{ref}$, giving $\delta S_c = (\ell_\mathrm{ref}/r_\mathrm{px}^2)\,\delta r_\mathrm{px}$, which propagates as
+\begin{equation}
+    \delta u_\mathrm{cal} = \frac{|\overline{\Delta x}_\mathrm{px}|\,\delta S_c}{\Delta t},
+    \label{eq:err_cal}
+\end{equation}
+where $\overline{\Delta x}_\mathrm{px} = \bar{u}\,\Delta t/S_c$ is the mean particle displacement in pixels. The velocity-gradient bias error arises when non-uniform flow within an interrogation window of physical size $d_I$ broadens and shifts the correlation peak; following \cite{westerweel2008gradients}, its leading-order term is
+\begin{equation}
+    \varepsilon_\mathrm{grad} = \frac{1}{24}\,d_I^2\,\left|\frac{\partial^2 u}{\partial x^2}\right|,
+    \label{eq:err_gradient}
+\end{equation}
+where the second derivative is estimated by central differences from the measured velocity field. The three contributions are of different nature and are combined accordingly: the two random terms are added in quadrature, since they are statistically independent, and the systematic bias is added linearly, since it does not average out over repeated measurements \cite{coleman2018experimentation},
+\begin{equation}
+    \delta u_\mathrm{total} = \sqrt{\delta u_\mathrm{subpx}^2 + \delta u_\mathrm{cal}^2} \;+\; |\varepsilon_\mathrm{grad}|.
+    \label{eq:total_error}
+\end{equation}
+As a complementary diagnostic, the criterion of Keane and Adrian \cite{keane1992theory} is applied at each vector location, requiring that the displacement variation across the window satisfy $M\,|\Delta u|\,\Delta t / d_I < 0.03$, where $M$ is the optical magnification of the imaging system; vectors exceeding this threshold are flagged as potentially invalid.
+
+The gradient bias of Equation~\eqref{eq:err_gradient} requires particular attention in a yield-stress fluid, for a reason that is specific to the material rather than to the technique. The deformation in such a fluid is not distributed but concentrated in the sheared layers that separate the plug from the walls, so the velocity gradient is small over most of the domain and large within a narrow band. The second derivative in Equation~\eqref{eq:err_gradient} is largest within that band, which is where the interrogation window is least able to resolve the field it is averaging. The bias is therefore not uniform across the image. It concentrates in the regions where the strain is being accumulated, which are the regions the measurement most needs to resolve, and for this reason its magnitude is estimated locally rather than reported as a single figure for the field as a whole.
+
+\subsubsection{From the Velocity Field to the Strain History}
+\label{subsubsec:strain_history}
+
+The velocity field is not the final object of the PIV measurement but the means of obtaining one. Differentiating $\mathbf{u}(x,y,t)$ with respect to the spatial coordinates gives the velocity gradient, whose symmetric part is the rate-of-deformation tensor $\mathbf{D}$ and whose antisymmetric part is the vorticity tensor $\mathbf{W}$, and from the former follows the scalar shear rate $\dot{\gamma} = \sqrt{2\,\mathbf{D}\!:\!\mathbf{D}}$ at every point and instant of the flow \cite{macosko1994rheology}. Integrating $\dot{\gamma}$ along the pathlines reconstructed from the same field yields the deformation accumulated by a material element as it travels through the geometry,
+\begin{equation}
+    \Gamma = \int_0^t \dot{\gamma}\left(\mathbf{x}(t'),\,t'\right)\,\mathrm{d}t',
+    \label{eq:accumulated_strain}
+\end{equation}
+which is a Lagrangian quantity, attached to the material and not to the point through which it happens to pass. The accumulated strain is the variable against which the orientation of the fibers is examined in Chapter~\ref{fiber_dynamics}, and Equation~\eqref{eq:accumulated_strain} is how the experiment supplies it.
+
+Three limitations bound this reconstruction. The first is that PIV in the planar configuration resolves two components of the velocity in a single plane, so the out-of-plane contributions to $\mathbf{D}$ are not measured and $\dot{\gamma}$ is evaluated from the in-plane components alone. Since the omitted terms enter the double contraction $\mathbf{D}\!:\!\mathbf{D}$ as squares, their exclusion lowers the value of $\dot{\gamma}$, so the planar estimate is a lower bound on the true shear rate rather than an unbiased estimate of it \cite{raffel2018particle}. The measurement plane is therefore chosen to contain the principal direction of the flow, where the out-of-plane contribution is smallest, and the resulting bias is assessed rather than assumed to be negligible. The second is that Equation~\eqref{eq:accumulated_strain} requires the trajectory and not merely the instantaneous field, so its accuracy depends on the temporal resolution with which the field is sampled, and a pathline integrated from a sparsely sampled sequence accumulates the integration error along with the strain. The third is that $\Gamma$ is a scalar, so it records the magnitude of the deformation but not the direction in which it was applied. Two material elements that accumulate the same $\Gamma$ under velocity gradients oriented differently are not equivalent, and this restricts the interpretation of $\Gamma$ as a control variable to flows in which the direction of the deformation does not change substantially along the path.
+
+\subsection{Particle Tracking Velocimetry}
+\label{subsec:ptv}
+
+While PIV provides Eulerian velocity fields averaged over interrogation windows, PTV tracks individual particles in a Lagrangian frame, resolving the motion of each particle with high temporal resolution \cite{maas1993particle,ouellette2006quantitative}. This distinction is essential when the particle behavior deviates from the bulk fluid motion owing to anisotropic geometry, inertia, or preferential alignment, as is the case for the steel fibers studied in this work. A fiber is not a tracer. It has a length and an orientation, and the orientation is the quantity of interest, so a technique that returns a velocity field averaged over a window cannot supply it. The PTV workflow consists of three core stages: particle detection and segmentation, feature extraction of the centroid, orientation, and length of each fiber, and particle linking across frames to reconstruct trajectories. Unlike the neutrally-buoyant tracer particles used in PIV, PTV tracks the steel fibers themselves through their light-reflective properties. Figure~\ref{ptv_workflow} illustrates the workflow, from image preprocessing through fiber detection, feature extraction, and trajectory reconstruction.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Ilustraciones/PTV Methodology.png}
+    \caption{PTV workflow, from image preprocessing (background subtraction and contrast enhancement) to fiber detection, feature extraction, and trajectory reconstruction.}
+    Source: Author's own elaboration.
+    \label{ptv_workflow}
+\end{figure}
+
+\subsubsection{Fiber Detection and Segmentation}
+\label{subsubsec:detection}
+
+The detection stage is the most critical determinant of PTV performance, since a fiber that is not segmented in a given frame cannot be tracked. Conventional image-processing techniques, such as the Hough transform, intensity thresholding, and Canny edge detection, rely on manually tuned parameters and deterministic geometric assumptions, which make them sensitive to noise, particle overlap, and illumination variability \cite{plaksyvyi2023comparative}. These limitations are particularly severe for steel fibers in a translucent gel: their reflected intensity varies along the fiber length depending on orientation and surface properties, their projected width approaches the resolution limit of the imaging system, on the order of two pixels, and inter-particle occlusions become increasingly frequent as fiber concentration rises. Under these conditions, classical methods either miss a large fraction of the fibers or generate numerous false detections.
+
+The bias introduced by a missed detection is not random, and this is what makes the detection stage a measurement problem rather than a preprocessing step. A fiber lying at an unfavorable angle to the illumination reflects less light toward the camera than one lying favorably, so the fibers a detector fails to find are not a random sample of the population but are drawn preferentially from certain orientations. A detection rate below unity therefore distorts the orientation distribution itself, and it distorts it toward the orientations that are easiest to see. Any metric computed from the detected population inherits that bias, including the order parameter of Section~\ref{subsubsec:orientation_tensor}, which is why the segmentation stage is treated here on the same footing as the quantities derived from it.
+
+To overcome these limitations, deep learning-based instance segmentation has emerged as a robust alternative, capable of detecting elongated, low-contrast features under noisy and non-uniformly illuminated conditions \cite{qamar2024segmentation}. Instance-level architectures assign a distinct mask to each detected object, which is a requirement for separating individual fibers within dense clusters. Two families of models are relevant in this context: single-stage detectors such as YOLOv11 \cite{Khanam2024}, which integrate boundary delineation and classification within a unified network optimized for real-time inference, and prompt-driven foundation models such as the Segment Anything Model \cite{Ravi2024}, pretrained on large-scale generic datasets to generalize across imaging domains. The relative performance of these approaches for rod-like particle detection, together with their adaptation to the specific optical conditions of this study, is developed in the methodology (Section~\ref{sec:ptv_implementation}).
+
+\subsubsection{Particle Correlation}
+\label{subsubsec:tracking}
+
+Once fibers are detected and characterized, they must be linked across consecutive frames to reconstruct their trajectories. This correspondence problem becomes increasingly ambiguous as fiber concentration rises, since multiple fibers within a small spatial neighborhood may present similar geometric features, and temporary occlusions interrupt otherwise continuous trajectories \cite{jaqaman2008robust}. A fixed-radius nearest-neighbor search is inadequate under these conditions, because fibers accelerate, rotate, and follow curved paths, violating the assumption of uniform inter-frame motion \cite{crocker1996methods}.
+
+To address this, predictive tracking schemes estimate the expected state of each fiber in the subsequent frame from its kinematic history, constraining the search region and reducing correspondence ambiguity. Filters of the Kalman family, and their simplified $\alpha$-$\beta$-$\gamma$ variant, are suited to this task, as they simultaneously estimate position, velocity, and acceleration while suppressing high-frequency segmentation noise \cite{tenne2000optimal,welch1995introduction}. The combination of deep learning-based instance segmentation with such a predictive filter constitutes the core of the PTV framework employed in this work. Its complete formulation, parameter selection, and validation are presented in the methodology and in the companion study where the framework was originally developed \cite{wolff2025ptv}.
+
+\subsection{Order and Dispersion Metrics}
+\label{subsec:order_dispersion_metrics}
+
+The output of the PTV stage is a list of fibers, each carrying a centroid $\mathbf{x}_i$ and an in-plane angle $\theta_i$, within a given region of interest and at a given instant. This list is not itself a result. It must be reduced to a small number of quantities that summarize how the fibers are oriented and how they are arranged in space, and that can be compared across regions, across dosages, and against the prediction of a model. Two complementary families of metrics serve this purpose, one describing the orientation of the population and one describing its spatial arrangement.
+
+\subsubsection{Orientational Order}
+\label{subsubsec:orientation_tensor}
+
+The orientation of a fiber is defined modulo $180^\circ$, since a rod has no distinguishable head or tail and the angles $\theta$ and $\theta + 180^\circ$ describe the same physical state. Any summary of the orientation of a population must respect this symmetry, and an ordinary arithmetic mean of the angles does not. A set of fibers all lying horizontally, half of them recorded as pointing left and half as pointing right, would average to a direction that no fiber occupies and would be reported as disordered when it is perfectly aligned. The symmetry is enforced by doubling the angle before averaging, which maps $\theta$ and $\theta + 180^\circ$ onto the same point of the unit circle \cite{mardia2000directional}, and the resulting quantity is the nematic order parameter,
+\begin{equation}
+    \eta_1 = \bigl\lvert \left\langle e^{i2\theta} \right\rangle \bigr\rvert
+    = \sqrt{\left\langle \cos 2\theta \right\rangle^2 + \left\langle \sin 2\theta \right\rangle^2},
+    \label{eq:eta1}
+\end{equation}
+where the angular brackets denote the average over the fibers detected within the region \cite{degennes1993physics}. The parameter $\eta_1$ is bounded between zero, corresponding to an isotropic distribution of orientations with no preferred direction, and one, corresponding to perfect alignment of all fibers along a common axis. It is the planar reduction of the second-order orientation tensor of Advani and Tucker \cite{advani1987use}, and its identification with the scalar order parameter of that framework is established in Chapter~\ref{fiber_dynamics}. Here it is introduced as a measured quantity, computed directly from the angles returned by the tracking stage.
+
+The same complex average supplies the direction about which the population is ordered, the local director, obtained from the argument rather than the modulus and halved to undo the doubling,
+\begin{equation}
+    \theta_{\mathrm{dir}} = \tfrac12 \arg \left\langle e^{i2\theta} \right\rangle
+    = \tfrac12 \operatorname{atan2}\!\left(\left\langle \sin 2\theta \right\rangle,\; \left\langle \cos 2\theta \right\rangle\right).
+    \label{eq:director}
+\end{equation}
+While $\eta_1$ summarizes the strength of the orientational order and $\theta_{\mathrm{dir}}$ its direction, neither describes how the individual fibers are distributed about that direction. For this purpose an angular deviation $\delta$ is defined for each fiber with respect to the local director,
+\begin{equation}
+    \delta = \left| \left( \left(\theta - \theta_{\mathrm{dir}} + 90^\circ\right) \bmod 180^\circ \right) - 90^\circ \right|,
+    \label{eq:delta}
+\end{equation}
+where the modular wrapping accounts for the same $180^\circ$ periodicity used in the definition of $\eta_1$. This formulation bounds $\delta$ between $0^\circ$, indicating perfect alignment with the local director, and $90^\circ$, indicating an orientation perpendicular to it, and provides a per-fiber measure of orientational coherence that complements the population-level summary given by $\eta_1$. The distribution of $\delta$ across the fibers of a region distinguishes two situations that a single value of $\eta_1$ cannot: a population in which every fiber deviates moderately from the director, and one in which most fibers lie close to it while a minority lies far from it.
+
+\subsubsection{Spatial Dispersion}
+\label{subsubsec:spatial_dispersion}
+
+Beyond orientation, the spatial arrangement of fibers within a given region provides additional information on flow-induced clustering or segregation. A common approach in point pattern analysis is to compare an observed spatial distribution against the null hypothesis of complete spatial randomness, under which points are assumed to be uniformly distributed across the domain of interest \cite{baddeley2015spatial}. Departures from this null hypothesis indicate either clustering, when observed points are more concentrated than expected under uniformity, or regularity, when points are more evenly spread than expected \cite{diggle2013statistical}. The statistic adopted here is the radius of gyration of the fiber centroids within a region,
+\begin{equation}
+    R_g = \sqrt{\frac{1}{N} \sum_{i=1}^{N} \left\| \mathbf{x}_i - \bar{\mathbf{x}} \right\|^2},
+    \label{eq:radius_gyration}
+\end{equation}
+where $\mathbf{x}_i$ is the centroid of fiber $i$, $\bar{\mathbf{x}}$ is the mean centroid position over the $N$ fibers in the region, and $\|\cdot\|$ denotes the Euclidean norm. Taken alone, $R_g$ is not interpretable, since it grows with the size of the region regardless of how the fibers are arranged within it, and it must therefore be referred to the value that a uniform filling of the same region would produce. For a rectangular region of width $w$ and height $h$ this reference value follows from the variance of a uniform distribution along each side,
+\begin{equation}
+    R_g^{\mathrm{unif}} = \sqrt{\frac{w^2 + h^2}{12}},
+    \label{eq:rg_unif}
+\end{equation}
+and is computed independently for each geometry considered, so that the resulting index is comparable across regions of different size and shape without being biased by the geometry of the region itself.
+
+The comparison requires one further correction, of the same nature as the one applied to $\eta_1$. Equation~\eqref{eq:radius_gyration} measures the dispersion about the sample mean $\bar{\mathbf{x}}$ rather than about the true center of the region, and the sample mean is itself displaced toward the points it summarizes, so a finite uniform sample yields a radius of gyration systematically smaller than Equation~\eqref{eq:rg_unif}
+\begin{equation}
+    \Lambda = \frac{R_g}{R_g^{\mathrm{unif}}}\,\sqrt{\frac{N}{N-1}},
+    \label{eq:dispersion_index}
+\end{equation}
+which is unity in expectation for a uniform filling of the region, falls below unity when the fibers occupy a smaller effective area than expected and are therefore clustered, and rises above unity when they are displaced toward the periphery of the region.
+
+Two limitations of Equation~\eqref{eq:dispersion_index} should be recorded, since together they bound the conclusions that may be drawn from it. The first is that the radius of gyration is a single-scale summary of the point pattern, so it does not distinguish a single dense cluster from several smaller ones dispersed across the region, and both may return the same value of $\Lambda$. The index is therefore used here to detect the presence of clustering and to compare its severity across regions and dosages, and not to characterize its structure, for which a scale-resolved statistic such as the Ripley $K$ function would be required \cite{baddeley2015spatial,diggle2013statistical}. The second is that $\Lambda$ is computed from the fibers the detector returns and not from the fibers present, so the orientation-dependent detection bias described in Section~\ref{subsubsec:detection} propagates into the spatial statistic as well, and a region whose fibers are predominantly oriented unfavorably with respect to the illumination will yield a point pattern thinned in a manner that is not spatially uniform.
+
+\section{L-Shape Model}
+\label{sec:lshape}
+
+The flow must be produced in a geometry that satisfies three requirements simultaneously. It must impose on the fibers a kinematic history rich enough to be informative, which is to say a sequence of flow conditions that varies along the path rather than a uniform shear that every fiber experiences identically. It must be optically accessible along the whole of that path, so that the velocity field and the fiber orientations can be measured wherever the material goes. It must also be reproducible, so that the effect of varying the fiber dosage can be separated from the effect of varying the flow.
+
+The L-shape geometry proposed by Huang et al. \cite{huang2018improvement} satisfies these three requirements. It induces preferential fiber alignment at the outlet through the change in flow direction and the velocity gradients that accompany it, and it provides a scenario in which the effect of the rheological properties and of the fiber concentration on the final orientation distribution can be examined under conditions representative of casting. Figure~\ref{fig:lshapemodel} illustrates the model, which consists of a vertical inlet channel transitioning into a horizontal outlet channel through a ninety-degree bend, with the entire container tilted thirty degrees from vertical so that the flow is driven by gravity alone and no pump or piston introduces a disturbance of its own.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Ilustraciones/ModeloAcrilico.png}
+    \caption{L-shape benchmark geometry showing the vertical inlet channel, ninety-degree bend, and horizontal outlet channel. The container is tilted thirty degrees from vertical to induce flow via gravity, and the rear face is finished in matte black to provide a dark-field background for the optical measurements.}
+    Source: Author's own elaboration.
+    \label{fig:lshapemodel}
+\end{figure}
+
+\subsection{Optical Configuration of the Mold}
+\label{subsec:mold_optics}
+
+The mold is built from transparent acrylic, and a matte black PLA sheet is inserted within the container, behind the volume through which the flow is observed, so that it forms the rear boundary of the fluid. The reason is optical rather than structural. Both techniques of Section~\ref{sec:validation_techniques} operate in dark-field, the tracer particles of the PIV and the steel fibers of the PTV being visible because they return the incident light to the camera while everything else in the scene is background, and a transparent mold placed in front of a bright or structured background transmits that background into the image, raising its mean gray level and reducing the contrast on which both measurements rest. The black sheet removes it, since light that is not returned by a particle or a fiber is absorbed rather than transmitted, and the matte finish rather than a polished one suppresses the specular reflections that the walls and the surrounding room would otherwise return as stationary bright artifacts. What this preserves is not merely the appearance of the images but the quantities extracted from them: the correlation of Equation~\eqref{eq:xcorr} is computed from the intensity fluctuation about the local mean, so a bright background enters its denominator without contributing to its peak, while the detection of a fiber depends on the contrast it holds against its surroundings, and steel fibers are specular reflectors whose apparent brightness falls with their inclination to the light source.

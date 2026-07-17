@@ -1,0 +1,621 @@
+\chapter{Appendix 2} 
+
+\section{Carbopol Preparation Mixtures}
+
+\begin{table}[htb]
+\centering
+\caption{Average pH values measured during the three phases of Carbopol formation for both concentrations. Each value corresponds to the average of 5 samples per phase.}
+\label{tab:ph_carbopol_all}
+\begin{tabular}{
+    l
+    l
+    S[table-format=1.2]
+    S[table-format=1.2]
+    S[table-format=1.2]
+}
+\toprule
+\textbf{Carbopol} & \textbf{Mixture No.} & {\textbf{Avg. pH$_1$}} & {\textbf{Avg. pH$_2$}} & {\textbf{Avg. pH$_3$}} \\
+\midrule
+0.2\% & M70 & 3.56 & 6.89 & 7.07 \\
+      & M71 & 3.59 & 6.43 & 6.80 \\
+      & M73 & 3.57 & 6.76 & 6.98 \\
+      & M74 & 3.56 & 6.75 & 6.90 \\
+      & M75 & 3.57 & 6.79 & 6.93 \\
+      & M77 & 3.67 & 6.68 & 6.81 \\
+      & M80 & 3.59 & 6.93 & 7.08 \\
+      & M82 & 3.53 & 6.60 & 6.90 \\
+\midrule
+0.5\% & M83 & 3.37 & 6.39 & 7.10 \\
+      & M86 & 3.27 & 6.30 & 7.01 \\
+      & M87 & 3.24 & 6.37 & 6.99 \\
+      & M91 & 3.28 & 6.33 & 6.90 \\
+      & M92 & 3.24 & 6.23 & 6.96 \\
+      & M93 & 3.33 & 6.28 & 6.99 \\
+      & M94 & 3.28 & 6.28 & 6.91 \\
+      & M95 & 3.31 & 6.30 & 6.95 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Dynamic Masks}
+
+\textcolor{red}{REDACTAR ESTA SECCION}
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Ilustraciones/MascarasDinamicasPIV.png}
+    \caption{Example of dynamic mask generation for carbopol on PIV}
+    \label{fig:dynamic_masks}
+\end{figure}
+
+\section{ANCOVA PIV}
+\label{appendix:ancova_piv}
+
+\textcolor{red}{REDACTAR ESTA SECCION, DONDE SE MUESTRA UN DESGLOCE DE LOS RESULTADOS DE ANCOVA}
+
+% ============================================================
+%  ANEXO — Tablas ANCOVA PIV por zona de flujo × zona espacial
+%  Variable: covariable temporal (t), factor: concentración C(N)
+%  Métrica: η² (eta cuadrado parcial). * = η² ≥ 0.02 (relevante).
+%  '-' = sin datos (B_r1c3 fuera del FOV del PIV).
+%  Paquetes requeridos: booktabs, siunitx, multirow
+% ============================================================
+
+% ------------------------------------------------------------------
+% TABLE 1: CONCENTRACIÓN — Carbopol 0.2 % — Velocidad lineal (speed)
+% ------------------------------------------------------------------
+\begin{table}[htb]
+\centering
+\caption{ANCOVA results for linear velocity ($|\mathbf{u}|$) as a function of fiber
+         concentration $C(N)$ with time as covariate — PIV, Carbopol 0.2\,\%.
+         Values are partial $\eta^{2}$; $^{*}$~indicates $\eta^{2} \geq 0.02$.
+         \textemdash\, = zone outside PIV field of view.}
+\label{tab:piv_ancova_speed_car02}
+\begin{tabular}{
+    l
+    S[table-format=1.3]
+    S[table-format=1.3]
+    S[table-format=1.3]
+}
+\toprule
+\textbf{Zone} & {\textbf{Onset}} & {\textbf{Transition}} & {\textbf{Quasi-steady}} \\
+\midrule
+\multicolumn{4}{l}{\textit{L-Shape}} \\
+Z1      & 0.004       & 0.057$^{*}$ & 0.021$^{*}$ \\
+Z2      & 0.049$^{*}$ & 0.102$^{*}$ & 0.049$^{*}$ \\
+Z3      & 0.015       & 0.010       & 0.010       \\
+\midrule
+\multicolumn{4}{l}{\textit{Beam}} \\
+B\_r1c1 & 0.165$^{*}$ & 0.021$^{*}$ & 0.020       \\
+B\_r1c2 & 0.012       & 0.022$^{*}$ & 0.023$^{*}$ \\
+B\_r1c3 & {---}       & {---}       & {---}        \\
+B\_r2c1 & 0.057$^{*}$ & 0.031$^{*}$ & 0.014       \\
+B\_r2c2 & 0.003       & 0.017       & 0.015       \\
+B\_r2c3 & 0.022$^{*}$ & 0.045$^{*}$ & 0.048$^{*}$ \\
+\midrule
+\textbf{Full domain} & 0.002 & 0.004 & 0.005 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ------------------------------------------------------------------
+% TABLE 2: CONCENTRACIÓN — Carbopol 0.2 % — Vorticidad (|ω|)
+% ------------------------------------------------------------------
+\begin{table}[htb]
+\centering
+\caption{ANCOVA results for vorticity magnitude ($|\zeta|$) as a function of
+         fiber concentration $C(N)$ with time as covariate —
+         PIV, Carbopol 0.2\,\%.
+         Values are partial $\eta^{2}$; $^{*}$~indicates $\eta^{2} \geq 0.02$.
+         \textemdash\, = zone outside PIV field of view.}
+\label{tab:piv_ancova_vort_car02}
+\begin{tabular}{
+    l
+    S[table-format=1.3]
+    S[table-format=1.3]
+    S[table-format=1.3]
+}
+\toprule
+\textbf{Zone} & {\textbf{Onset}} & {\textbf{Transition}} & {\textbf{Quasi-steady}} \\
+\midrule
+\multicolumn{4}{l}{\textit{L-Shape}} \\
+Z1      & 0.283$^{*}$ & 0.228$^{*}$ & 0.020$^{*}$ \\
+Z2      & 0.015       & 0.036$^{*}$ & 0.004       \\
+Z3      & 0.001       & 0.004       & 0.000       \\
+\midrule
+\multicolumn{4}{l}{\textit{Beam}} \\
+B\_r1c1 & 0.005       & 0.004       & 0.001       \\
+B\_r1c2 & 0.032$^{*}$ & 0.003       & 0.042$^{*}$ \\
+B\_r1c3 & {---}       & {---}       & {---}        \\
+B\_r2c1 & 0.003       & 0.019       & 0.003       \\
+B\_r2c2 & 0.002       & 0.005       & 0.002       \\
+B\_r2c3 & 0.015       & 0.065$^{*}$ & 0.061$^{*}$ \\
+\midrule
+\textbf{Full domain} & 0.000 & 0.000 & 0.001 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ------------------------------------------------------------------
+% TABLE 3: CONCENTRACIÓN — Carbopol 0.5 % — Velocidad lineal (speed)
+% ------------------------------------------------------------------
+\begin{table}[htb]
+\centering
+\caption{ANCOVA results for linear velocity ($|\mathbf{u}|$) as a function of fiber
+         concentration $C(N)$ with time as covariate — PIV, Carbopol 0.5\,\%.
+         Values are partial $\eta^{2}$; $^{*}$~indicates $\eta^{2} \geq 0.02$.
+         \textemdash\, = zone outside PIV field of view.}
+\label{tab:piv_ancova_speed_car05}
+\begin{tabular}{
+    l
+    S[table-format=1.3]
+    S[table-format=1.3]
+    S[table-format=1.3]
+}
+\toprule
+\textbf{Zone} & {\textbf{Onset}} & {\textbf{Transition}} & {\textbf{Quasi-steady}} \\
+\midrule
+\multicolumn{4}{l}{\textit{L-Shape}} \\
+Z1      & 0.070$^{*}$ & 0.116$^{*}$ & 0.013       \\
+Z2      & 0.292$^{*}$ & 0.434$^{*}$ & 0.150$^{*}$ \\
+Z3      & 0.097$^{*}$ & 0.044$^{*}$ & 0.024$^{*}$ \\
+\midrule
+\multicolumn{4}{l}{\textit{Beam}} \\
+B\_r1c1 & 0.037$^{*}$ & 0.131$^{*}$ & 0.525$^{*}$ \\
+B\_r1c2 & {---}       & {---}       & {---}        \\
+B\_r1c3 & {---}       & {---}       & {---}        \\
+B\_r2c1 & 0.027$^{*}$ & 0.070$^{*}$ & 0.142$^{*}$ \\
+B\_r2c2 & 0.050$^{*}$ & 0.017       & 0.067$^{*}$ \\
+B\_r2c3 & {---}       & {---}       & {---}        \\
+\midrule
+\textbf{Full domain} & 0.007 & 0.004 & 0.008 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ------------------------------------------------------------------
+% TABLE 4: CONCENTRACIÓN — Carbopol 0.5 % — Vorticidad (|ω|)
+% ------------------------------------------------------------------
+\begin{table}[htb]
+\centering
+\caption{ANCOVA results for vorticity magnitude ($|\zeta|$) as a function of
+         fiber concentration $C(N)$ with time as covariate —
+         PIV, Carbopol 0.5\,\%.
+         Values are partial $\eta^{2}$; $^{*}$~indicates $\eta^{2} \geq 0.02$.
+         \textemdash\, = zone outside PIV field of view.}
+\label{tab:piv_ancova_vort_car05}
+\begin{tabular}{
+    l
+    S[table-format=1.3]
+    S[table-format=1.3]
+    S[table-format=1.3]
+}
+\toprule
+\textbf{Zone} & {\textbf{Onset}} & {\textbf{Transition}} & {\textbf{Quasi-steady}} \\
+\midrule
+\multicolumn{4}{l}{\textit{L-Shape}} \\
+Z1      & 0.084$^{*}$ & 0.047$^{*}$ & 0.077$^{*}$ \\
+Z2      & 0.009       & 0.062$^{*}$ & 0.011       \\
+Z3      & 0.094$^{*}$ & 0.095$^{*}$ & 0.070$^{*}$ \\
+\midrule
+\multicolumn{4}{l}{\textit{Beam}} \\
+B\_r1c1 & 0.005       & 0.005       & 0.098$^{*}$ \\
+B\_r1c2 & {---}       & {---}       & {---}        \\
+B\_r1c3 & {---}       & {---}       & {---}        \\
+B\_r2c1 & 0.005       & 0.034$^{*}$ & 0.108$^{*}$ \\
+B\_r2c2 & 0.052$^{*}$ & 0.030$^{*}$ & 0.160$^{*}$ \\
+B\_r2c3 & {---}       & {---}       & {---}        \\
+\midrule
+\textbf{Full domain} & 0.001 & 0.001 & 0.003 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ------------------------------------------------------------------
+% TABLE 5: REPRODUCIBILIDAD — ambas variables, ambos carbopoles
+% ------------------------------------------------------------------
+\begin{table}[htb]
+\centering
+\caption{Reproducibility ANCOVA for the PIV measurements
+         (\textit{var} $\sim t + C(\text{take})$), comparing the two takes of
+         each mixture. Only the fiber free ($N = 0$) mixtures were recorded
+         twice, so the check is restricted to them and reflects the
+         repeatability of the flow measurement itself, free of the fibers.
+         $N_{\text{cells}}$: total zone $\times$ stage combinations tested;
+         $N_{\eta^{2} \geq 0.02}$: cells showing relevant differences between
+         takes; $\eta^{2}_{\max}$: largest observed effect size.}
+\label{tab:piv_ancova_repro}
+\begin{tabular}{
+    l
+    l
+    S[table-format=2.0]
+    S[table-format=2.0]
+    S[table-format=1.3]
+}
+\toprule
+\textbf{Carbopol} & \textbf{Variable}
+  & {$\boldsymbol{N_{\text{cells}}}$}
+  & {$\boldsymbol{N_{\eta^{2} \geq 0.02}}$}
+  & {$\boldsymbol{\eta^{2}_{\max}}$} \\
+\midrule
+\multirow{2}{*}{0.2\,\%}
+  & $|\mathbf{u}|$ & 48 &  7 & 0.110 \\
+  & $|\zeta|$   & 48 &  7 & 0.219 \\
+\midrule
+\multirow{2}{*}{0.5\,\%}
+  & $|\mathbf{u}|$ & 36 & 10 & 0.417 \\
+  & $|\zeta|$   & 36 & 16 & 0.797 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{ANCOVA PTV}
+\label{appendix:ancova_ptv}
+
+\textcolor{red}{REDACTAR ESTA SECCION, DONDE SE MUESTRA UN DESGLOCE DE LOS RESULTADOS DE ANCOVA}
+
+% ============================================================
+%  ANEXO — Tablas ANCOVA PTV por zona de flujo × zona espacial
+%  Variable: covariable temporal (t), factor: concentración C(N)
+%  Métrica: η² (eta cuadrado parcial). * = η² ≥ 0.02 (relevante).
+%  '-' = sin datos suficientes.
+%  Paquetes requeridos: booktabs, siunitx, multirow
+% ============================================================
+
+% ------------------------------------------------------------------
+% TABLE 1: CONCENTRACIÓN — Carbopol 0.2 % — Velocidad lineal (speed)
+% ------------------------------------------------------------------
+\begin{table}[htb]
+\centering
+\caption{ANCOVA results for linear velocity ($|\mathbf{v}|$) as a function of fiber
+         concentration $C(N)$ with time as covariate — Carbopol 0.2\,\%.
+         Values are partial $\eta^{2}$; $^{*}$~indicates $\eta^{2} \geq 0.02$.}
+\label{tab:ancova_speed_car02}
+\begin{tabular}{
+    l
+    S[table-format=1.3]
+    S[table-format=1.3]
+    S[table-format=1.3]
+}
+\toprule
+\textbf{Zone} & {\textbf{Onset}} & {\textbf{Transition}} & {\textbf{Quasi-steady}} \\
+\midrule
+\multicolumn{4}{l}{\textit{L-Shape}} \\
+Z1      & 0.043$^{*}$ & 0.279$^{*}$ & 0.031$^{*}$ \\
+Z2      & 0.018       & 0.145$^{*}$ & 0.020$^{*}$ \\
+Z3      & 0.037$^{*}$ & 0.044$^{*}$ & 0.012       \\
+\midrule
+\multicolumn{4}{l}{\textit{Beam}} \\
+B\_r1c1 & 0.072$^{*}$ & 0.093$^{*}$ & 0.068$^{*}$ \\
+B\_r1c2 & 0.146$^{*}$ & 0.017       & 0.133$^{*}$ \\
+B\_r1c3 & 0.072$^{*}$ & 0.010       & 0.037$^{*}$ \\
+B\_r2c1 & 0.020       & 0.221$^{*}$ & 0.046$^{*}$ \\
+B\_r2c2 & 0.165$^{*}$ & 0.086$^{*}$ & 0.173$^{*}$ \\
+B\_r2c3 & 0.020       & 0.075$^{*}$ & 0.396$^{*}$ \\
+\midrule
+\textbf{Full domain} & 0.001 & 0.032$^{*}$ & 0.022$^{*}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ------------------------------------------------------------------
+% TABLE 2: CONCENTRACIÓN — Carbopol 0.2 % — Velocidad angular (omega)
+% ------------------------------------------------------------------
+\begin{table}[htb]
+\centering
+\caption{ANCOVA results for angular velocity ($\omega$) as a function of fiber
+         concentration $C(N)$ with time as covariate — Carbopol 0.2\,\%.
+         Values are partial $\eta^{2}$; $^{*}$~indicates $\eta^{2} \geq 0.02$.
+         \textemdash\, = insufficient data.}
+\label{tab:ancova_omega_car02}
+\begin{tabular}{
+    l
+    S[table-format=1.3]
+    S[table-format=1.3]
+    S[table-format=1.3]
+}
+\toprule
+\textbf{Zone} & {\textbf{Onset}} & {\textbf{Transition}} & {\textbf{Quasi-steady}} \\
+\midrule
+\multicolumn{4}{l}{\textit{L-Shape}} \\
+Z1      & 0.426$^{*}$ & 0.502$^{*}$ & 0.054$^{*}$ \\
+Z2      & 0.143$^{*}$ & 0.178$^{*}$ & 0.054$^{*}$ \\
+Z3      & 0.093$^{*}$ & 0.007       & 0.031$^{*}$ \\
+\midrule
+\multicolumn{4}{l}{\textit{Beam}} \\
+B\_r1c1 & 0.003 & 0.090$^{*}$ & 0.239$^{*}$ \\
+B\_r1c2 & 0.019 & 0.015       & 0.203$^{*}$ \\
+B\_r1c3 & {---} & {---}       & {---}        \\
+B\_r2c1 & 0.086$^{*}$ & 0.201$^{*}$ & 0.071$^{*}$ \\
+B\_r2c2 & 0.183$^{*}$ & 0.089$^{*}$ & 0.358$^{*}$ \\
+B\_r2c3 & 0.026$^{*}$ & 0.226$^{*}$ & 0.323$^{*}$ \\
+\midrule
+\textbf{Full domain} & 0.051$^{*}$ & 0.050$^{*}$ & 0.062$^{*}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ------------------------------------------------------------------
+% TABLE 3: CONCENTRACIÓN — Carbopol 0.2 % — Orientación η₁
+% ------------------------------------------------------------------
+\begin{table}[htb]
+\centering
+\caption{ANCOVA results for fiber orientation ($\eta_{1}$) as a function of fiber
+         concentration $C(N)$ with time as covariate — Carbopol 0.2\,\%.
+         Values are partial $\eta^{2}$; $^{*}$~indicates $\eta^{2} \geq 0.02$.
+         \textemdash\, = insufficient data.}
+\label{tab:ancova_eta1_car02}
+\begin{tabular}{
+    l
+    S[table-format=1.3]
+    S[table-format=1.3]
+    S[table-format=1.3]
+}
+\toprule
+\textbf{Zone} & {\textbf{Onset}} & {\textbf{Transition}} & {\textbf{Quasi-steady}} \\
+\midrule
+\multicolumn{4}{l}{\textit{L-Shape}} \\
+Z1      & 0.180$^{*}$ & 0.141$^{*}$ & 0.069$^{*}$ \\
+Z2      & 0.284$^{*}$ & 0.082$^{*}$ & 0.015       \\
+Z3      & 0.140$^{*}$ & 0.006       & 0.053$^{*}$ \\
+\midrule
+\multicolumn{4}{l}{\textit{Beam}} \\
+B\_r1c1 & 0.015       & 0.002       & 0.278$^{*}$ \\
+B\_r1c2 & 0.173$^{*}$ & 0.007       & 0.105$^{*}$ \\
+B\_r1c3 & {---}       & {---}       & {---}        \\
+B\_r2c1 & 0.076$^{*}$ & 0.161$^{*}$ & 0.713$^{*}$ \\
+B\_r2c2 & 0.046$^{*}$ & 0.015       & 0.359$^{*}$ \\
+B\_r2c3 & 0.234$^{*}$ & 0.057$^{*}$ & 0.187$^{*}$ \\
+\midrule
+\textbf{Full domain} & 0.017 & 0.000 & 0.045$^{*}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ------------------------------------------------------------------
+% TABLE 4: CONCENTRACIÓN — Carbopol 0.5 % — Velocidad lineal (speed)
+% ------------------------------------------------------------------
+\begin{table}[htb]
+\centering
+\caption{ANCOVA results for linear velocity ($|\mathbf{v}|$) as a function of fiber
+         concentration $C(N)$ with time as covariate — Carbopol 0.5\,\%.
+         Values are partial $\eta^{2}$; $^{*}$~indicates $\eta^{2} \geq 0.02$.}
+\label{tab:ancova_speed_car05}
+\begin{tabular}{
+    l
+    S[table-format=1.3]
+    S[table-format=1.3]
+    S[table-format=1.3]
+}
+\toprule
+\textbf{Zone} & {\textbf{Onset}} & {\textbf{Transition}} & {\textbf{Quasi-steady}} \\
+\midrule
+\multicolumn{4}{l}{\textit{L-Shape}} \\
+Z1      & 0.161$^{*}$ & 0.091$^{*}$ & 0.083$^{*}$ \\
+Z2      & 0.050$^{*}$ & 0.005       & 0.022$^{*}$ \\
+Z3      & 0.018       & 0.004       & 0.000       \\
+\midrule
+\multicolumn{4}{l}{\textit{Beam}} \\
+B\_r1c1 & 0.003       & 0.030$^{*}$ & 0.280$^{*}$ \\
+B\_r1c2 & 0.081$^{*}$ & 0.004       & 0.038$^{*}$ \\
+B\_r1c3 & 0.037$^{*}$ & 0.035$^{*}$ & 0.042$^{*}$ \\
+B\_r2c1 & 0.000       & 0.057$^{*}$ & 0.368$^{*}$ \\
+B\_r2c2 & 0.029$^{*}$ & 0.007       & 0.029$^{*}$ \\
+B\_r2c3 & 0.006       & 0.011       & 0.004       \\
+\midrule
+\textbf{Full domain} & 0.006 & 0.005 & 0.007 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ------------------------------------------------------------------
+% TABLE 5: CONCENTRACIÓN — Carbopol 0.5 % — Velocidad angular (omega)
+% ------------------------------------------------------------------
+\begin{table}[htb]
+\centering
+\caption{ANCOVA results for angular velocity ($\omega$) as a function of fiber
+         concentration $C(N)$ with time as covariate — Carbopol 0.5\,\%.
+         Values are partial $\eta^{2}$; $^{*}$~indicates $\eta^{2} \geq 0.02$.}
+\label{tab:ancova_omega_car05}
+\begin{tabular}{
+    l
+    S[table-format=1.3]
+    S[table-format=1.3]
+    S[table-format=1.3]
+}
+\toprule
+\textbf{Zone} & {\textbf{Onset}} & {\textbf{Transition}} & {\textbf{Quasi-steady}} \\
+\midrule
+\multicolumn{4}{l}{\textit{L-Shape}} \\
+Z1      & 0.333$^{*}$ & 0.327$^{*}$ & 0.285$^{*}$ \\
+Z2      & 0.219$^{*}$ & 0.126$^{*}$ & 0.234$^{*}$ \\
+Z3      & 0.110$^{*}$ & 0.025$^{*}$ & 0.060$^{*}$ \\
+\midrule
+\multicolumn{4}{l}{\textit{Beam}} \\
+B\_r1c1 & 0.015       & 0.230$^{*}$ & 0.247$^{*}$ \\
+B\_r1c2 & 0.004       & 0.018       & 0.138$^{*}$ \\
+B\_r1c3 & 0.227$^{*}$ & 0.372$^{*}$ & 0.764$^{*}$ \\
+B\_r2c1 & 0.009       & 0.138$^{*}$ & 0.430$^{*}$ \\
+B\_r2c2 & 0.025$^{*}$ & 0.018       & 0.026$^{*}$ \\
+B\_r2c3 & 0.088$^{*}$ & 0.179$^{*}$ & 0.040$^{*}$ \\
+\midrule
+\textbf{Full domain} & 0.039$^{*}$ & 0.050$^{*}$ & 0.110$^{*}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ------------------------------------------------------------------
+% TABLE 6: CONCENTRACIÓN — Carbopol 0.5 % — Orientación η₁
+% ------------------------------------------------------------------
+\begin{table}[htb]
+\centering
+\caption{ANCOVA results for fiber orientation ($\eta_{1}$) as a function of fiber
+         concentration $C(N)$ with time as covariate — Carbopol 0.5\,\%.
+         Values are partial $\eta^{2}$; $^{*}$~indicates $\eta^{2} \geq 0.02$.
+         \textemdash\, = insufficient data.}
+\label{tab:ancova_eta1_car05}
+\begin{tabular}{
+    l
+    S[table-format=1.3]
+    S[table-format=1.3]
+    S[table-format=1.3]
+}
+\toprule
+\textbf{Zone} & {\textbf{Onset}} & {\textbf{Transition}} & {\textbf{Quasi-steady}} \\
+\midrule
+\multicolumn{4}{l}{\textit{L-Shape}} \\
+Z1      & 0.407$^{*}$ & 0.354$^{*}$ & 0.012       \\
+Z2      & 0.186$^{*}$ & 0.378$^{*}$ & 0.384$^{*}$ \\
+Z3      & 0.095$^{*}$ & 0.105$^{*}$ & 0.000       \\
+\midrule
+\multicolumn{4}{l}{\textit{Beam}} \\
+B\_r1c1 & 0.039$^{*}$ & 0.109$^{*}$ & 0.306$^{*}$ \\
+B\_r1c2 & {---}       & {---}       & {---}        \\
+B\_r1c3 & {---}       & {---}       & {---}        \\
+B\_r2c1 & 0.048$^{*}$ & 0.523$^{*}$ & 0.340$^{*}$ \\
+B\_r2c2 & 0.010       & 0.009       & 0.052$^{*}$ \\
+B\_r2c3 & 0.025$^{*}$ & 0.016       & {---}        \\
+\midrule
+\textbf{Full domain} & 0.035$^{*}$ & 0.028$^{*}$ & 0.009 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ------------------------------------------------------------------
+% TABLE 7: DOMINIO COMPLETO — ambos carbopoles
+% ------------------------------------------------------------------
+\begin{table}[htb]
+\centering
+\caption{ANCOVA results for the full flow domain — effect of fiber concentration
+         $C(N)$ with time as covariate. Values are partial $\eta^{2}$;
+         $^{*}$~indicates $\eta^{2} \geq 0.02$.}
+\label{tab:ancova_dominio}
+\begin{tabular}{
+    l
+    l
+    S[table-format=1.4]
+    S[table-format=1.4]
+    S[table-format=1.4]
+    S[table-format=6.0]
+}
+\toprule
+\textbf{Carbopol} & \textbf{Variable} &
+  {\textbf{Onset}} & {\textbf{Transition}} & {\textbf{Quasi-steady}} &
+  {\textbf{$n_{\max}$}} \\
+\midrule
+\multirow{3}{*}{0.2\,\%}
+  & $|\mathbf{v}|$ & 0.0013       & 0.0320$^{*}$ & 0.0220$^{*}$ & 22715 \\
+  & $\omega$ & 0.0508$^{*}$ & 0.0503$^{*}$ & 0.0618$^{*}$ & 22497 \\
+  & $\eta_{1}$ & 0.0169   & 0.0002       & 0.0446$^{*}$ & 22027 \\
+\midrule
+\multirow{3}{*}{0.5\,\%}
+  & $|\mathbf{v}|$ & 0.0065       & 0.0050       & 0.0066       & 15244 \\
+  & $\omega$ & 0.0392$^{*}$ & 0.0500$^{*}$ & 0.1096$^{*}$ & 11351 \\
+  & $\eta_{1}$ & 0.0351$^{*}$ & 0.0280$^{*}$ & 0.0093     & 9681  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Momento Final}
+
+\textcolor{red}{REDACTAR}
+
+\begin{figure}[htb]
+    \centering
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Ilustraciones/fotosM70.png}
+        \caption*{(a)}
+    \end{subfigure}
+    \hspace{0pt}
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Ilustraciones/fotosM73.png}
+        \caption*{(b)}
+    \end{subfigure}
+    \caption{\textcolor{red}{REDACTAR}}
+    Source: Author's own elaboration.
+    \label{pivresults}
+\end{figure}
+
+\begin{figure}[htb]
+    \centering
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Ilustraciones/fotosM74.png}
+        \caption*{(a)}
+    \end{subfigure}
+    \hspace{0pt}
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Ilustraciones/fotosM83.png}
+        \caption*{(b)}
+    \end{subfigure}
+    \caption{\textcolor{red}{REDACTAR}}
+    Source: Author's own elaboration.
+    \label{pivresults}
+\end{figure}
+
+\begin{figure}[htb]
+    \centering
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Ilustraciones/fotosM86.png}
+        \caption*{(a)}
+    \end{subfigure}
+    \hspace{0pt}
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Ilustraciones/fotosM94.png}
+        \caption*{(b)}
+    \end{subfigure}
+    \caption{\textcolor{red}{REDACTAR}}
+    Source: Author's own elaboration.
+    \label{pivresults}
+\end{figure}
+
+\section{Flow Stages by Zone Details}
+\label{appendix:flow_stages}
+
+\begin{table}[htb]
+\centering
+\caption{Flow stage boundaries by zone and Carbopol matrix, expressed in seconds from the start of filling. $t_{\text{trans}}$ marks the end of onset and the start of transition; $t_{\text{qs}}$ marks the end of transition and the start of the quasi-steady stage, which extends to the end of the recorded run.}
+\label{tab:flow_stages_appendix}
+\begin{tabular}{
+    l
+    S[table-format=2.1]
+    S[table-format=2.1]
+    S[table-format=4]
+}
+\toprule
+\textbf{Zone} & {$t_{\text{trans}}$ [s]} & {$t_{\text{qs}}$ [s]} & {$n$ frames} \\
+\midrule
+\multicolumn{4}{l}{\textit{Carbopol 0.2\%}} \\
+\midrule
+Z1     & 1.2 & 3.1  & 665 \\
+Z2     & 1.6 & 4.5  & 665 \\
+Z3     & 1.6 & 5.0  & 665 \\
+B\_r1c1 & 2.4 & 6.5  & 636 \\
+B\_r1c2 & 4.5 & 12.3 & 559 \\
+B\_r1c3 & 2.0 & 5.1  & 655 \\
+B\_r2c1 & 1.7 & 4.7  & 655 \\
+B\_r2c2 & 2.8 & 7.0  & 639 \\
+B\_r2c3 & 5.1 & 12.9 & 569 \\
+\midrule
+\multicolumn{4}{l}{\textit{Carbopol 0.5\%}} \\
+\midrule
+Z1     & 3.0  & 13.3 & 1245 \\
+Z2     & 7.9  & 15.1 & 1245 \\
+Z3     & 7.1  & 14.9 & 1245 \\
+B\_r1c1 & 18.6 & 38.4 & 1063 \\
+B\_r1c2 & 16.6 & 31.4 & 1144 \\
+B\_r1c3 & 16.6 & 31.4 & 1144 \\
+B\_r2c1 & 15.9 & 29.0 & 1144 \\
+B\_r2c2 & 16.2 & 31.2 & 897 \\
+B\_r2c3 & 16.6 & 31.4 & 1144 \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\footnotesize Note: for cells with an insufficient number of measurement points, stage boundaries were instead derived from the aggregated velocity series of the entire beam geometry.
+\end{table}

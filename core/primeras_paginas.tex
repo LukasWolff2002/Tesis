@@ -1,0 +1,253 @@
+% Paginas de titulo, derechos de autor y otras mas.
+
+% Jaime Cisternas, julio 2004, agosto 2010
+
+% declaracion especifica de pdfLaTeX
+% permite incluir figuras con \includegraphics[...]{figurename}
+\DeclareGraphicsExtensions{.jpg,.pdf,.mps,.png}
+
+\definecolor{colorportada}{HTML}{171C2B}     % cámbialo por tu color
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\pagenumbering{roman}
+% \setcounter{page}{1}
+
+% Escribe la pagina de titulo, incluyendo el autor y la facultad
+
+  % ---- PORTADA ----
+\thispagestyle{empty}
+\AddToShipoutPictureBG*{%
+  \AtPageLowerLeft{\color{colorportada}\rule{\paperwidth}{\paperheight}}%
+}
+\AddToShipoutPictureBG*{%
+  \AtPageLowerLeft{%
+    \includegraphics[width=\paperwidth,height=\paperheight]{Ilustraciones/Portada.png}%
+  }%
+}
+\vspace*{\fill}\mbox{}
+\newpage
+
+% ---- CONTRAPORTADA ----
+\thispagestyle{empty}
+\AddToShipoutPictureBG*{%
+  \AtPageLowerLeft{%
+    \includegraphics[width=\paperwidth,height=\paperheight]{Ilustraciones/ContraPortada.png}%
+  }%
+}
+
+\vspace*{\fill}\mbox{}
+\clearpage
+
+
+
+  %\textsc{
+  %\vspace*{0cm}
+  %\begin{center}
+  %  \Large
+  %   Universidad de los Andes \\
+  %   Facultad de Ingeniería y Ciencias Aplicadas\\
+  %\end{center}
+  %   \vspace{0.5cm}%1
+  %\begin{center}
+  %   \includegraphics[angle=0,height=5cm]{logos/Logo-UANDES.png}
+  %\end{center}
+  %   \vspace{0.4cm}%0.8
+  %\begin{center}
+  %   \Large
+  %   \titulo
+  %\end{center}
+  %\vspace{0.15cm} %0.25
+  %\begin{center}
+  %  \Large
+  %  \nombreautor
+  %\end{center}
+  %\vspace{0.15 cm} %0.25
+  %\begin{center}
+  %  Tesis para optar al grado de \\
+  %  MAGÍSTER EN CIENCIAS DE LA INGENIERÍA\\
+  %  \vspace{0.5cm}
+  %  Profesor Guía: \nombreprofuno \\
+  %  Profesor Co-Guía: \nombreprofdos \\
+  %  Profesor Co-Guía: \nombreproftres \\
+  %  \vspace{0.25cm} %0.5
+% %   \codigo \\
+  %  \vspace{0.25cm}
+  %  Santiago, Julio de 2026
+  %\end{center}  
+  %}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newpage
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{center}
+
+\begin{minipage}{0.75\textwidth}
+\centering
+\itshape
+Design is not just what it looks like and feels like. \\Design is how it works.
+\end{minipage}
+
+\vspace{0.5cm}
+
+{\normalfont Steve Jobs}
+
+\vspace{3.5em}
+
+\begin{minipage}{0.75\textwidth}
+\centering
+\itshape
+The grand aim of all science is to cover the greatest number of empirical facts by logical deduction from the smallest number of hypotheses or axioms.
+\end{minipage}
+
+\vspace{0.5cm}
+
+{\normalfont Albert Einstein}
+
+\vspace{3.5em}
+
+\begin{minipage}{0.75\textwidth}
+\centering
+\itshape
+All models are wrong, but some are useful.
+\end{minipage}
+
+\vspace{0.5cm}
+
+{\normalfont George Box}
+
+\end{center}
+\vspace*{\fill}
+
+% Escribe la segunda pagina de titulo para ser firmada por la comision
+
+\cleardoublepage
+\thispagestyle{empty}
+
+\begin{center}
+
+%\vspace*{1cm}
+\parbox{12cm}{
+\noindent
+I certify that I have read this thesis and that in my opinion its scope and quality are completely to be considered a thesis leading to the Master of Science in Engineering Degree.
+\vspace{1.5cm}
+
+\begin{center}
+\begin{tabular}{c}
+\hspace{8cm} \\
+\hline
+Patricio Moreno Casas, Ph.D. %\\ (Advisor)
+\end{tabular}
+
+\vspace*{1.5cm}
+
+\begin{tabular}{c}
+\hspace{8cm} \\
+\hline
+Álvaro Paul Quiroz, Ph.D. %\\ (Co-Advisor)
+\end{tabular}
+
+\vspace*{1.5cm}
+
+\begin{tabular}{c}
+\hspace{8cm} \\
+\hline
+Jorge Gómez Mir, Ph.D. %\\ (Co-Advisor)
+\end{tabular}
+
+\vspace*{1.5cm}
+
+\begin{tabular}{c}
+\hspace{8cm} \\
+\hline
+José Abell Mena, Ph.D.
+\end{tabular}
+
+\vspace*{1.5cm}
+
+\begin{tabular}{c}
+\hspace{8cm} \\
+\hline
+Jaime Cisternas Elgueta, Ph.D. 
+\end{tabular}
+
+\vspace*{1.5cm}
+
+\begin{tabular}{c}
+\hspace{8cm} \\
+\hline
+Ultimo Profesor, Ph.D. 
+\end{tabular}
+\end{center}
+}
+
+\end{center}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Espaciado entre lineas
+  \onehalfspacing
+  %\doublespacing
+
+% Hace pagina de derechos de autor
+
+\cleardoublepage
+\thispagestyle{empty}
+\vspace*{0in}
+\begin{center}
+  \copyright\ \nombreautor\ 2026 \\
+  All rights reserved.
+\end{center}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+% Genera dedicatoria leyendo definicion de agradecimientos
+
+  \cleardoublepage \addcontentsline{toc}{section}{Devotion}
+  \begin{center} \Large \textbf{Devotion} \end{center}
+  \dedicatoria
+
+% % Genera resumen leyendo definicion de resumen
+
+%   \cleardoublepage
+%   \refstepcounter{dummy} \addcontentsline{toc}{section}{Resumen}
+%   \begin{center} \Large \textbf{Resumen} \end{center}
+%   \resumen
+
+% Genera resumen leyendo definicion de abstract
+  \cleardoublepage
+  \refstepcounter{dummy} \addcontentsline{toc}{section}{Abstract}
+  \begin{center} \Large \textbf{Abstract} \end{center}
+  \resumenIngles
+
+
+
+% Genera agradecimientos leyendo definicion de agradecimientos
+
+  \cleardoublepage \addcontentsline{toc}{section}{Acknowledgements}
+  \begin{center} \Large \textbf{Acknowledgements} 
+  
+  \end{center}
+  \agradecimientos
+
+
+% Produce indice general, listas de figuras y de tablas
+
+  \cleardoublepage
+  \tableofcontents
+  \cleardoublepage
+  \listoffigures
+  \cleardoublepage
+  \listoftables
+  \cleardoublepage
+
+  \normalsize
+  \pagenumbering{arabic}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

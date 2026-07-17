@@ -1,0 +1,92 @@
+% cap1.tex
+\cleardoublepage
+\chapter{Introduction}
+\label{intro} % la etiqueta para referencias
+
+% El asterisco (*) asegura que el fondo se aplique SOLO a esta página
+\AddToShipoutPictureBG*{%
+  \AtPageLowerLeft{%
+    % Ajustamos la imagen al ancho y alto total de la hoja física
+    \includegraphics[width=\paperwidth]{Ilustraciones/ChapterIntroduction.png}%
+  }%
+}
+
+\vspace*{\fill}
+
+\begin{minipage}{0.45\textwidth}
+  \raggedright % Este comando fuerza la alineación solo a la derecha
+  \footnotesize
+  PTV vector field \\over the 800-fiber test.
+\end{minipage}
+
+\newpage
+Concrete is ubiquitous: it can be found in every house, town, city, and country, regardless of the level of development, wealth, or political foundation of the region. It is such a versatile material, initially fluid, but hardening over time into a rock like solid, that it can be used in countless applications, from the foundation of a small house to the construction of bridges and skyscrapers. Concrete is composed of three main components: cement, water, and aggregates (such as sand, gravel, or stone). Together, these elements constitute the most widely used construction material worldwide, with global demand projected to increase by approximately $12\%$-$23\%$ by 2050 \cite{iea2018technology}.
+
+Although concrete exhibits high compressive strength, its tensile strength is relatively weak. Consequently, steel reinforcement is added to improve the tensile capacity of concrete structures \cite{guo2014principles}. However, durability issues arise due to the corrosion of steel reinforcement, which can lead to structural failure and reduced service life. Chlorides can penetrate the porous structure and microcracks of the concrete, leading to steel corrosion, reduction in structural integrity, and increased maintenance costs \cite{liu2020chloride,angst2009critical}. In fact, developed countries allocate approximately 40-50\% of their construction budgets solely to the maintenance and repair of existing structures \cite{chang2022lifecycle}. Thus, the construction industry not only seeks to develop more environmentally sustainable materials and methodologies, but also aims to improve the durability and mechanical properties of structures and materials to reduce long-term maintenance and repair costs \cite{habert2020environmental}.
+
+Ultra-High-Performance Concrete (UHPC) has been developed to address these challenges, with the aim of improving durability and extending the lifespan of concrete structures. UHPC is characterized by very high compressive strength (around 150 MPa) \cite{bahmani2024enhancing}, extremely low permeability, extended service life exceeding 200 years with minimum maintenance\cite{li2020durability}, and excellent resistance to environmental factors such as freeze-thaw cycles and chemical attacks \cite{kang2025study}. These properties are achieved by incorporating high-quality materials such as silica fume, superplasticizers, and steel fibers, which greatly enhance the mechanical and durability performance of the composite. Figure \ref{fig:UHPCvsCC} shows a comparison between UHPC and conventional concrete.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Ilustraciones/UHPC Comparison.png}
+    \caption{Comparison between UHPC and conventional concrete in terms of compressive strength, tensile strength, durability, $\text{CO}_2$ emissions, and material requirements. While $\text{CO}_2$ emissions increase per unit, as the required material is reduced and the service life is extended, the overall environmental impact of UHPC is lower than that of conventional concrete.}
+    Source: Author's own elaboration.
+    \label{fig:UHPCvsCC}
+\end{figure}
+
+Fibers are considered the most essential component of UHPC \cite{shi2024ultra}. They do not merely replace steel reinforcement but also provide distributed reinforcement throughout the matrix, improving the tensile behavior of UHPC (typically around 15 MPa) and enhancing the post-cracking performance of the material \cite{wille2011ultra}. This generates strain-hardening behavior, allowing UHPC to sustain higher loads and larger deformations without brittle failure. Moreover, fibers prevent explosive failure and enhance durability by bridging microcracks and reducing crack widths, which limits the ingress of harmful substances such as chlorides and moisture, thereby protecting embedded steel reinforcement from corrosion \cite{wang2015review}. Nevertheless, the effectiveness of steel fibers strongly depends on their orientation and dispersion within the cementitious matrix. Undesirable alignment or clustering can significantly limit their contribution, reducing the tensile strength and overall efficiency of UHPC \cite{kang2010tensile}. Figure \ref{fig:example_fibers} illustrates the expected fiber distribution and alignment versus the anticipated failure mode of the element.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=1.0\textwidth]{Ilustraciones/UHPC Fibers Dispertion.png}
+    \caption{Expected fiber distribution and alignment versus anticipated failure mode of the element.}
+    Source: Author's own elaboration.
+    \label{fig:example_fibers}
+\end{figure}
+
+In fact, several studies have shown that fiber concentration and alignment can significantly influence the mechanical properties of UHPC, with higher fiber content and better alignment leading to improved tensile strength and durability \cite{abrishambaf2017influence}. Furthermore, fiber concentration and geometry significantly influence the rheological properties of the fresh mixture, which in turn affects the flow behavior and final fiber orientation \cite{ravichandran2022influence}. Therefore, a four-way coupling system emerges between rheology, flow, fiber orientation, and mechanical performance: the rheological properties of the mixture influence fiber behavior, fibers modify the rheological properties of the mixture, and fibers interact with one another \cite{ferrara2008correlation}. Thus, it is essential to understand not only how individual fibers interact with the surrounding fluid but also how their collective behavior alters the global flow dynamics and, consequently, the final orientation of the fibers.
+
+Fiber behavior in UHPC is studied today almost entirely in the hardened state, by sectioning specimens for mechanical testing or by scanning them with X-ray computed tomography \cite{zhang2021synthesis,konrad2025analysis}. Both record the arrangement the fibers came to occupy, and neither records the process by which they came to occupy it: the orientation is set during the seconds in which the material is placed, and the flow responsible for it has long stopped by the time an element can be cut or scanned. Coupled computational fluid dynamics-discrete element method (CFD-DEM) simulation offers the route the hardened state cannot, since it resolves the flow of the matrix together with the motion of each individual fiber and therefore delivers the whole history rather than its endpoint, and it does so at a cost that full-scale casting cannot approach, opening the range of mixes, placement techniques, and mold geometries that can be explored. A CFD-DEM model of UHPC is under development in parallel by the research group, and the simulation itself lies outside the present scope. What lies within it is what the simulation requires before it can be trusted. A model that reproduces a history cannot be validated against the arrangement the fibers finally reached, since many histories terminate in the same arrangement, and it must therefore be confronted with the flow and the fibers as they move. The paired fluid-phase and fiber-phase data produced in this thesis are the measurements against which that model will be validated.
+
+Observing the fibers as they move is what no opaque material permits, since fibers travelling inside fresh UHPC cannot be seen at all. Carbopol, a transparent viscoplastic shear-thinning fluid, therefore replaces the mixture as the matrix of the experiment, reproducing the yield stress and the shear-thinning response that govern the kinematics of a casting while allowing light to pass through it \cite{auernhammer2020transparent}. Particle Image Velocimetry (PIV) recovers the velocity field of the fluid, and from it the rate of deformation at every point and instant, and therefore the strain a material element accumulates along its path. A deep learning-enhanced Particle Tracking Velocimetry (PTV) framework, reported in a companion study currently under review \cite{wolff2025ptv}, recovers the position, the orientation, and the rotation of each individual fiber. Thus, the deformation delivered to a fiber and the alignment it acquired become known together.
+
+Connecting the deformation to the alignment it produces requires a description of how flow orients the fibers, and the one adopted here rests on a competition.. The flow orders: its deformation tilts each fiber toward the direction along which the material is being stretched \cite{jeffery1922motion}. The fibers disorder: once packed closely enough to disturb one another, every encounter deflects both in a direction the flow does not determine, eroding the alignment the flow has imposed \cite{folgar1984orientation}. Neither prevails, because the ordering is strongest when the population is disordered and the randomizing is strongest when it is aligned. Both therefore balance at a partially aligned state, which the population approaches exponentially. Reducing the tensorial orientation model of Advani and Tucker \cite{advani1987use} to a single scalar, as developed in Chapter~\ref{fiber_dynamics} and derived in Appendix~\ref{ap:saturation}, gives the law that organizes the whole of the present analysis,
+
+\begin{equation}
+    \eta_1(\Gamma) = \eta_{1,\max}\left(1 - e^{-\Gamma/\Gamma^{*}}\right),
+    \label{eq:intro_saturation}
+\end{equation}
+
+where $\eta_1$ is the alignment of a group of fibers, running from zero at complete disorder to one at perfect alignment, and $\Gamma$ is the shear strain accumulated along the path the material has travelled. The law compresses the orientation problem into two numbers: how far the fibers can align, $\eta_{1,\max}$, and how much deformation they need in order to get there, $\Gamma^{*}$.
+
+Neither had ever been measured in a cementitious material. The law was built for polymer melts and calibrated in rheometers, on flows that are steady, homogeneous, and Newtonian, and where the deformation reaches every fiber evenly \cite{eberle2010kinetics,cieslinski2016fiber,egelmeers2025situ}. A casting is none of these. It is transient and heterogeneous, and its matrix is viscoplastic and shear-thinning: it carries a yield stress that must be exceeded before it flows at all, and a viscosity that falls as it is sheared. Whether a law calibrated under those conditions can survive their absence is the question this thesis examines. To that end it recovers, on the same flow and at the same instant, the strain delivered to a fiber and the alignment it acquires, across a range of fiber concentrations spanning the upper dilute and the lower semi-dilute regimes, and confronts the resulting orientation with the law. The paired velocity and fiber data, and the two constants recovered from them, are the contribution of this work.
+
+\section*{Hypothesis}
+
+In an unsteady viscoplastic shear-thinning fluid, two groups of fibers may accumulate entirely different strains even as they travel the same path. The yield stress splits the material into a sheared region and an unyielded plug that gathers almost no deformation, and the shear-thinning response makes the local viscosity fall where the shear rate is high, so the strain delivered to a fiber is set by the part of the flow it crosses and not by the distance it covers. The final alignment of a group of fibers, and the final angle at which it settles, therefore depend not on the accumulated strain alone but on the deformation history that produced it, and on the fiber content of the suspension, which alters the dynamics of the multiphase flow through the fiber interactions the Folgar-Tucker model represents.
+
+On this premise rests the hypothesis of this thesis: 
+\\
+\textit{The law of exponential approach to equilibrium, obtained by reducing the Advani-Tucker orientation model to a single scalar, represents the final angular state of the fibers in an unsteady viscoplastic shear-thinning flow, so that its two parameters, the attainable alignment $\eta_{1,\max}$ and the characteristic strain $\Gamma^*$, are enough to predict the state a group of fibers concentrated in a region reaches from the deformation history that group is expected to experience.}
+\\
+Behind these two parameters lies the interaction coefficient of the Folgar-Tucker model, and with it the hypothesis carries a definite prediction of how the final state responds to the fiber content: as the concentration rises, the encounters between fibers grow more frequent, the attainable alignment $\eta_{1,\max}$ falls, and the population comes to rest more dispersed and less aligned with the principal direction of the deformation. The test follows from a single asymmetry. The deformation a fiber accumulates can be read from the flow before any fibers are added, whereas the alignment it reaches can only be read from the fibers themselves, so the two are measured apart: PIV recovers the strain field of the fiber-free flow, and the angles the reduced model predicts from it are confronted with those PTV measures at fiber concentrations spanning the upper dilute and the lower semi-dilute regimes.
+
+\section*{General Objective}
+
+Develop a two-parameter reduced model, derived from the Advani-Tucker orientation model, to predict the final orientation of the fibers in a Carbopol casting used as a UHPC analog, from experimental measurements.
+
+\section{Specific Objectives}
+
+\begin{enumerate}
+    \item Develop a low-cost experimental setup that standardizes the simultaneous acquisition of Carbopol flow recordings for both PIV and PTV.
+    \item Develop a PTV framework that contends with the occlusion, fiber overlap, and non-uniform illumination produced by the three-dimensional rotation the fibers undergo.
+    \item Optimize the PIV methodology for the recovery of velocity fields in an unsteady free-surface flow.
+    \item Test the applicability of the Folgar-Tucker and Advani-Tucker models to an unsteady viscoplastic shear-thinning flow across a range of fiber concentrations.
+    \item Determine the coefficients $\eta_{1,\max}$ and $\Gamma^*$ of the reduced Advani-Tucker model in an unsteady viscoplastic shear-thinning flow, at different fiber concentrations.
+    \item Determine the coefficient $\delta_\infty$ arising from the angular decomposition of the reduced model, and through it interpret the final angle of the fibers relative to a global axis.
+    \item Validate the angle prediction of the reduced model against the orientations measured by PTV for the several fiber groups and concentrations, using the deformations recovered by PIV in the fiber-free flow, over the concentration range reaching up to the lower limit of the semi-dilute regime.
+\end{enumerate}
+
+\section{Thesis Structure}
+
+This thesis is organized into seven chapters. The present chapter has set out the problem, the hypothesis, and the objectives that frame the work. Chapter~\ref{litRev} assembles the theoretical background, from the role of fiber orientation in the mechanical response of UHPC to the constitutive models, the use of Carbopol as a transparent analog, and the optical techniques employed. Chapter~\ref{metodo} describes the methodology, covering the experimental setup, the Carbopol matrices, and the implementation of the Particle Image Velocimetry and Particle Tracking Velocimetry frameworks. Chapter~\ref{partial_results} reports the measurements that precede the test of the law, bounding what the tracking can recover, fixing the partition of the domain and the statistical protocol, and establishing how the fiber content acts on the flow and on the fibers it carries. Chapter~\ref{fiber_dynamics} develops the dynamics of the fibers and reduces the orientation tensor to the two-parameter law of exponential approach to equilibrium that organizes the analysis. Chapter~\ref{chap:saturation_test} tests that law, confronting the orientation it predicts from the fiber-free flow with the orientation measured across the range of fiber concentrations the experiment reaches. Chapter~\ref{chap:conclusions} draws the conclusions and sets out the limits of the measurement together with what the CFD-DEM simulation these data were gathered to validate is positioned to lift. The derivation of the saturation law and the supporting analyses are collected in the appendices.

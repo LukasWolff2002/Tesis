@@ -1,0 +1,41 @@
+\cleardoublepage
+\chapter{Conclusions}
+\label{chap:conclusions}
+
+\AddToShipoutPictureBG*{%
+  \AtPageLowerLeft{%
+    \includegraphics[width=\paperwidth]{Ilustraciones/ChapterConclusions.png}%
+  }%
+}
+
+\vspace*{\fill}
+\noindent\hfill
+\begin{minipage}{0.45\textwidth}
+  \raggedleft
+  \footnotesize
+  24 mm $f$/1.8 lens.
+\end{minipage}
+
+\newpage
+
+\section{The Model and What It Predicts}
+
+When this work began, no compact model was available to predict the orientation a population of fibers acquires in an unsteady, non-Newtonian, viscoplastic shear-thinning flow. The difficulty is intrinsic to the material rather than incidental to the measurement. The yield stress divides the flow into thin sheared layers and an unyielded plug that carries almost no deformation; the fibers act back on the carrier that transports them; and once packed closely enough to disturb one another they randomize their own orientation. The result is a coupled, nonlinear system whose state cannot be read from the motion of a single fiber, and it is this that has kept the orientation of fibers in a fresh cementitious flow a quantity measured after the fact rather than predicted before it.
+
+Taking the Folgar-Tucker and Advani-Tucker description of fiber reorientation as its basis, and reducing it to a single scalar, this work proposed a two-parameter law of exponential approach to equilibrium for the final orientation of the population. The two constants carry the whole of the problem: the alignment the fibers can reach, and the deformation they must accumulate in order to reach it. The law was traced over the dilute regime and the lower edge of the semi-dilute one, the range within which the optical techniques employed, Particle Image Velocimetry for the flow and Particle Tracking Velocimetry for the fibers, can still resolve each fiber individually.
+
+The central conclusion is that this reduced law predicts the final orientation of the fibers in the flow described, taking as its input the deformation accumulated by the flow alone, measured without fibers. Fed the strain field of the fiber-free flow, the law reproduces the angle at which the fibers come to rest, and the degree to which they are aligned, within a few degrees across the whole range examined. What it predicts is precisely this, the final angle of a group of fibers and how tightly it is ordered, and not the trajectory, the speed, or the spatial arrangement, which lie outside its two constants. That the fiber-free flow suffices as input is itself a result: the feedback of the fibers on the deformation that carries them is small enough, in this regime, that the flow measured without them stands in for the flow that carries them.
+
+\section{The Effect of the Fiber Content}
+
+The models locate the effect of the fiber content in a single coefficient, the interaction coefficient, which grows in direct proportion to the concentration. As the dosage rises, the randomizing action of the encounters between fibers gains weight against the ordering action of the flow, and the orientation of the population evolves faster: the fibers reorient more, not less, and their angular velocity is the variable most strongly affected by the fiber content. This additional rotation is supplied by the fibers themselves and not inherited from the carrier, which the measurements show directly. The vorticity of the fluid is left almost untouched by the fiber content, while the angular velocity of the fibers rises with it, and the sense in which a fiber turns is uncorrelated with the local vorticity, the fibers turning with the surrounding fluid only about half of the time. This is a direct observation, in a cementitious analog, of the rotary randomizing agency that Folgar and Tucker introduced as a hypothesis, measured on the fibers themselves rather than inferred from the arrangement they leave behind.
+
+Because this added rotation randomizes rather than orders, its consequence is a loss of alignment: the denser the population, the lower the equilibrium alignment it reaches and the further from the flow direction it settles. The measurements bear this out and the model predicts it, the ceiling of the law falling monotonically with the fiber content across the three dosages tested. The second constant, the deformation required to approach that ceiling, is resolved less completely. Over the range in which both constants are fixed by the data it grows with the dosage, so that a denser population not only aligns less but takes more deformation to do so; at the highest dosage, however, no cell accumulates enough strain for the population to approach its ceiling, so that ceiling is extrapolated rather than measured and the strain scale is left conditional upon it. The fall of the attainable alignment with the fiber content is therefore the firm result, while the response of the strain scale is established over the lower two dosages and remains to be fixed at the highest.
+
+\section{Limits of the Measurement}
+
+Three limitations bound these conclusions, and all three follow from the optical access rather than from the law. The velocity field recovered by PIV is that of the central plane of the domain, whereas the fibers tracked by PTV move in three dimensions and are recovered as their projection onto that plane, so the deformation delivered to a fiber is taken to lie in the plane in which it is measured, and the depth of each fiber, together with any motion across the plane, is not resolved. The number of fibers that can be followed is likewise bounded by what the illumination and the concentration allow to be detected. Against this background a decoupling is observed between the linear velocities of the fluid and of the fibers, which may be an artifact of comparing measurements taken at different depths, or may reflect a genuine lag of the fibers behind the carrier; the distinction cannot be settled optically, and it is separate in kind from the rotational decoupling reported above, which is a physical finding and not a limitation.
+
+\section{What the Simulation Lifts}
+
+These are the limitations the coupled CFD-DEM simulation, for whose validation the present measurements were gathered, is positioned to lift. A simulation checked against these data resolves the motion of each fiber in three dimensions, so that the projected angle measured here is recovered as the full reorientation it stands for; it separates the linear velocities of the two phases in the depth the optical measurement collapses, and so settles whether their decoupling is real; and it can be run at fiber contents no optical method can image, so that the displacement of the two constants can be traced from the lower margin of the regime studied here toward the concentrations of a real mix. Whether, as that limit is approached, the orientation the fibers acquire tends toward what a structural UHPC element requires is the question this work leaves open and equips the simulation to answer, closing the chain from the flow that places the material, through the deformation that orients its fibers, to the strength of the element they reinforce.
